@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "EVOKE — Capture the feeling. Create the story.",
+  "short_name": "EVOKE",
+  "description": "Discover events, share how they felt, and turn memories into beautiful stories.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f5f1e9",
+  "theme_color": "#f5f1e9",
+  "orientation": "portrait-primary",
+  "icons": [
+    {"src": "assets/evoke-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/evoke-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/evoke-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

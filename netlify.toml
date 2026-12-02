@@ -1,0 +1,5 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+[functions."sync-events"]
+  schedule = "0 */6 * * *"
