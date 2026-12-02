@@ -11,7 +11,7 @@
   const image = (id, width = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
   const baseEvents = [
     { id: "swmm-2027", title: "Sound Waves Music Meeting 2027", shortTitle: "SWMM 2027", category: "Music", date: "January 21–23, 2027", city: "Winnipeg, Manitoba", venue: "Venue to be confirmed", image: image("photo-1516280440614-37939bbacd81"), description: "Music industry conference focused on community connections and career development.", tags: ["Music", "Conference", "Upcoming"], source: "FACTOR / Manitoba Film and Music", sourceUrl: "https://www.factor.ca/news-and-events/manitoba-music-sound-waves-music-meeting/" },
-    { id: "swmm-2026", title: "Sound Waves Music Meeting 2026", shortTitle: "SWMM 2026", category: "Music", date: "January 22–24, 2026", city: "Winnipeg, Manitoba", venue: "The Forks", image: image("photo-1516280440614-37939bbacd81"), description: "Music industry conference with workshops, networking and a showcase in partnership with Winterruption. The application notice contains conflicting showcase dates; exact showcase date is not confirmed here.", tags: ["Music", "Conference", "Past event"], source: "Manitoba Music", sourceUrl: "https://www.manitobamusic.com/news/read,article/9265/showcase-opportunity-sound-waves-music-meeting-swmm" },
+    { id: "swmm-2026", title: "Sound Waves Music Meeting 2026", shortTitle: "SWMM 2026", category: "Music", date: "January 22–24, 2026", city: "Winnipeg, Manitoba", venue: "The Forks", image: "assets/swmm-2026.svg", description: "Manitoba Music’s industry conference connects Manitoba artists with more than ten visiting music professionals from Canada, the US and beyond. Conference programming at The Forks and a showcase in partnership with Winterruption. Past event; exact showcase date was not confirmed in the notice.", tags: ["Music", "Conference", "Past event"], source: "Manitoba Music", sourceUrl: "https://www.manitobamusic.com/news/read,article/9265/showcase-opportunity-sound-waves-music-meeting-swmm" },
     {
       id: 'juno-2027', title: 'JUNO Week — Winnipeg', shortTitle: 'JUNO Week', category: 'Music',
       date: 'April 1–4, 2027', venue: 'Various venues', city: 'Winnipeg, Manitoba',
@@ -53,8 +53,8 @@
   function manualEvents() { try { const data = JSON.parse(localStorage.getItem(manualKey) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
   const syncKey = 'evoke.importedEvents.v3';
   let snapshot; try { snapshot=JSON.parse(localStorage.getItem(syncKey)||'null'); } catch {}
-  const normalizeImported = e => ({...e,image:image('photo-1516280440614-37939bbacd81'),tags:['Music','Live']});
-  const events = [...baseEvents, ...manualEvents(), ...(snapshot?.events||[]).map(normalizeImported)];
+  const normalizeImported = e => ({...e,image: /^https:\/\/www\.manitobamusic\.com\//.test(e.image||'') ? e.image : (e.id==='swmm-2026'?'assets/swmm-2026.svg':image('photo-1516280440614-37939bbacd81')),tags:Array.isArray(e.tags)?e.tags:['Music','Live']});
+  const events = [...new Map([...baseEvents, ...manualEvents(), ...(snapshot?.events||[]).map(normalizeImported)].map(e=>[e.id,e])).values()];
   let syncing=false;
   async function refreshEvents(){
     if(syncing)return; syncing=true;
@@ -64,7 +64,7 @@
       const r=await fetch('./.netlify/functions/events',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
       const data=await r.json();if(!Array.isArray(data.events))throw Error('Invalid response');
       if(!data.lastSuccess){status.textContent='Waiting for first scheduled import.';return;}
-      const valid=data.events.filter(e=>/^mbmusic-\d+$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+$/.test(e.sourceUrl));
+      const valid=data.events.filter(e=> (e.id==='swmm-2026' && e.sourceUrl===baseEvents[1].sourceUrl && typeof e.title==='string') || /^mbmusic-\d+$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+$/.test(e.sourceUrl));
       const merged=new Map((snapshot?.events||[]).map(e=>[e.id,e]));valid.forEach(e=>merged.set(e.id,e));snapshot={...data,events:[...merged.values()]};
       try{localStorage.setItem(syncKey,JSON.stringify(snapshot));}catch{}
       for(const e of snapshot.events){const i=events.findIndex(x=>x.id===e.id);if(i<0)events.push(normalizeImported(e));else events[i]=normalizeImported(e);}
@@ -119,7 +119,7 @@
   const stars = value => value ? '★'.repeat(value) + '☆'.repeat(5 - value) : 'No rating';
 
   function renderDiscover() {
-    const featured = getEvent('swmm-2027');
+    const featured = getEvent('swmm-2026');
     $('#featuredEvent').innerHTML = `
       <article class="featured-card" data-event="${featured.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(featured.title)}">
         <div class="featured-art"><img src="${featured.image}" alt="Music and cultural event atmosphere" loading="lazy"></div>
@@ -134,7 +134,7 @@
     $('#eventGrid').innerHTML = filtered.map(event => `
       <article class="event-card" data-event="${event.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
         <div class="event-art"><img src="${event.image}" alt="${escapeHtml(event.title)} event photography" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
-        <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.date)}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
+        <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.date)}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}</p><p>${escapeHtml(event.description)}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
       </article>`).join('');
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
@@ -164,7 +164,7 @@
       <div class="event-cover"><img src="${event.image}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
       <div class="event-detail-meta"><span>◷ ${escapeHtml(event.date)}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
       <p class="event-description">${escapeHtml(event.description)}</p>
-      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · Illustrative cover image</p>${event.sourceUrl ? `<p><a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a></p>` : ''}
+      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · ${event.id==='swmm-2026' && event.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image'}</p>${event.sourceUrl ? `<p><a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a></p>` : ''}
       <div class="action-row"><button class="button" data-action="write-review" data-event-id="${event.id}">Write a review</button><button class="button button-outline" data-action="create-story" data-event-id="${event.id}">Create a story</button></div>
       <section class="content-section"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Attendee reviews</h2></div><span class="muted small">${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}</span></div>
         ${avg ? `<p class="muted small">${avg} average rating · Based on ${reviews.filter(r=>r.rating).length} rated reviews</p>` : ''}
