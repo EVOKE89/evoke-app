@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v31';
+const CACHE_NAME = 'evoke-shell-v4';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -30,7 +30,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  if (new URL(request.url).pathname.includes('/.netlify/functions/')) return;
+  if (new URL(request.url).pathname.endsWith('/events.json')) return;
   event.respondWith(
     fetch(request).then(response => {
       if (response && response.ok) {

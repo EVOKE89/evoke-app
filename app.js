@@ -61,7 +61,7 @@
     const button=document.getElementById('refreshEvents'), status=document.getElementById('syncStatus');
     button.disabled=true; status.textContent='Checking event directory...';
     try{
-      const r=await fetch('./.netlify/functions/events',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
+      const r=await fetch('./events.json',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
       const data=await r.json();if(!Array.isArray(data.events))throw Error('Invalid response');
       if(!data.lastSuccess){status.textContent='Waiting for first scheduled import.';return;}
       const valid=data.events.filter(e=> (e.id==='swmm-2026' && e.sourceUrl===baseEvents[1].sourceUrl && typeof e.title==='string') || /^mbmusic-\d+$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+$/.test(e.sourceUrl));
