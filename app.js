@@ -64,7 +64,7 @@
       const r=await fetch('./events.json',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
       const data=await r.json();if(!Array.isArray(data.events))throw Error('Invalid response');
       if(!data.lastSuccess){status.textContent='Waiting for first scheduled import.';return;}
-      const valid=data.events.filter(e=> (e.id==='swmm-2026' && e.sourceUrl===baseEvents[1].sourceUrl && typeof e.title==='string') || /^mbmusic-\d+$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+$/.test(e.sourceUrl));
+      const valid=data.events.filter(e=> (e.id==='swmm-2026' && e.sourceUrl===baseEvents[1].sourceUrl && typeof e.title==='string') || /^mbmusic-\d+(?:-\d{4}-\d{2}-\d{2})?$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+(?:\/[^?#]*)?$/.test(e.sourceUrl));
       const merged=new Map((snapshot?.events||[]).map(e=>[e.id,e]));valid.forEach(e=>merged.set(e.id,e));snapshot={...data,events:[...merged.values()]};
       try{localStorage.setItem(syncKey,JSON.stringify(snapshot));}catch{}
       for(const e of snapshot.events){const i=events.findIndex(x=>x.id===e.id);if(i<0)events.push(normalizeImported(e));else events[i]=normalizeImported(e);}

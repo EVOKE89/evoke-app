@@ -1,1 +1,4148 @@
-{"events":[],"lastSuccess":null}
+{
+  "events": [
+    {
+      "id": "mbmusic-113586-2026-12-07",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-07",
+      "startDate": "2026-12-07",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113274-2026-12-07",
+      "title": "Zachary Lucky",
+      "shortTitle": "Zachary Lucky",
+      "category": "Music",
+      "date": "2026-12-07",
+      "startDate": "2026-12-07",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Doors 7PM Music 8PM Fully seated show",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113274",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113594-2026-12-08",
+      "title": "An Acoustic Cowboy Christmas: George Canyon , Aaron Pritchett",
+      "shortTitle": "An Acoustic Cowboy Christmas: George Canyon , Aaron Pritchett",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "George Canyon & Aaron Pritchett are heading across Canada on their first Christmas Tour show! Don't miss this one-of-a-kind “up close and personal” acoustic performance with two of Canada's greatest country artists. George and Aaron will be playing their hits, some Christmas songs and telling stories about all the above!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113594/an-acoustic-cowboy-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113027-2026-12-08",
+      "title": "Jann Arden and Her Holiday Orchestra: Jann Arden",
+      "shortTitle": "Jann Arden and Her Holiday Orchestra: Jann Arden",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Jann Arden is a multi-platinum, award-winning singer, songwriter, actor and best selling author of six books. Arden has released 16 albums with 19 top ten singles. Arden’s accolades include 8 JUNO Awards, 10 SOCAN Awards and 4 Western Canadian Music Awards to name a few. In 2020, she was announced as an inductee into the Canadian Music Hall of Fame joining the ranks of Canadian music icons including Joni Mitchell, Sh",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113027/jann-arden-and-her-holiday-orchestra",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113121-2026-12-08",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Elkhorn Resort Spa & Conference Centre",
+      "city": "Onanole",
+      "address": "3 Mooswa Dr E",
+      "description": "Live music at Elkhorn Resort Spa & Conference Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113121",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113481-2026-12-08",
+      "title": "Open Mic Tuesdays",
+      "shortTitle": "Open Mic Tuesdays",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Live music at The Osborne Taphouse. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113275-2026-12-08",
+      "title": "Run the Sound | Urban Music Showcase: YK the Mayor, KNG JMZ, Santaklara, Stun, Ruiz, Jospin",
+      "shortTitle": "Run the Sound | Urban Music Showcase: YK the Mayor, KNG JMZ, Santaklara, Stun, Ruiz, Jospin",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Free food nad Dope Music Doors and Event 7PM-10:30PM This is a FREE event, but feel free to donate! ALL AGES",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113275/run-the-sound-urban-music-showcase",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113517-2026-12-08",
+      "title": "Tuesday Night Jazz Jam",
+      "shortTitle": "Tuesday Night Jazz Jam",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Tuesday! Winnipeg jazz players and fans are invited to Park Alleys in South Osborne. Hosted by a rotating cast of Winnipeg's finest jazz musicians, this jam is swinging, cats. All day Happy hour. $1 off TCB beers",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113517/tuesday-night-jazz-jam",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112035-2026-12-09",
+      "title": "Gene Simmons Band",
+      "shortTitle": "Gene Simmons Band",
+      "category": "Music",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Media Mogul | Entrepreneur | Philanthropist | Rock Legend Gene Simmons is a world-renowned rock icon and co-founder of KISS, the RIAA’s #1 gold record award-winning group. A formidable serial entrepreneur, he transformed KISS into a global merchandising powerhouse with over 5,000 licensed products. His career is defined by historic honors, including the 2025 Kennedy Center Honors, induction into the Rock & Roll Hall ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112035",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113121-2026-12-09",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "venue": "Elkhorn Resort Spa & Conference Centre",
+      "city": "Onanole",
+      "address": "3 Mooswa Dr E",
+      "description": "Live music at Elkhorn Resort Spa & Conference Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113121",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113518-2026-12-09",
+      "title": "Open Mic: Cary Bilcowski",
+      "shortTitle": "Open Mic: Cary Bilcowski",
+      "category": "Music",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Wednesday... Open Mic! First Wednesday of every month is full band jam. Our very own Cary Bilcowski hosts Open Mic Night from 7:30-10pm every Wednesday. Fancy yourself a songwriter? Or maybe just been working on a cover song or two that you'd like to share on our stage. Come on down to listen or step on stage! No cover.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113518/open-mic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111826-2026-12-09",
+      "title": "Perpetual Motion: Manitoba Chamber Orchestra, Stéphane Tétreault, William Eddins",
+      "shortTitle": "Perpetual Motion: Manitoba Chamber Orchestra, Stéphane Tétreault, William Eddins",
+      "category": "Music",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "Fresh off a JUNO-nominated recording, cellist Stéphane Tétreault brings his dynamic presence to Airat Ichmouratov’s emotionally gripping Cello Concerto No. 1 — transforming paintings into sound with lush lyricism, folk colour, theatrical surprise, and virtuosic flair. Airat Ichmouratov Cello Concerto No. 1 Karen Sunabacka Born by the River (MCO commission reprise) Anna Clyne Within Her Arms Subscription packages of 8",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111826/perpetual-motion",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113593-2026-12-09",
+      "title": "Whitehorse: A Winter Classic: Whitehorse",
+      "shortTitle": "Whitehorse: A Winter Classic: Whitehorse",
+      "category": "Music",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "A seasonal concert featuring tracks from Whitehorse's holiday album A Whitehorse Winter Classic, festive favourites, and songs from their catalogue.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113593/whitehorse-a-winter-classic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113452-2026-12-10",
+      "title": "New Music Night: Shannon Chapman, Fabbeeo, Linds Sais",
+      "shortTitle": "New Music Night: Shannon Chapman, Fabbeeo, Linds Sais",
+      "category": "Music",
+      "date": "2026-12-10",
+      "startDate": "2026-12-10",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Meet us at Park Alleys for New Music Night! 7:00 PM Shannon Chapman 7:45 PM Fabbeeo 8:30 PM Linds Sais Free / All Ages New Music Night is all about highlighting new local music and features three Manitoba Music members on the first Thursday of each month. It's a great night for music fans to discover new local bands! It's an opportunity for up-and-coming artists and bands playing in ANY genre to try out new tunes and",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113452/new-music-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113593-2026-12-10",
+      "title": "Whitehorse: A Winter Classic: Whitehorse",
+      "shortTitle": "Whitehorse: A Winter Classic: Whitehorse",
+      "category": "Music",
+      "date": "2026-12-10",
+      "startDate": "2026-12-10",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "A seasonal concert featuring tracks from Whitehorse's holiday album A Whitehorse Winter Classic, festive favourites, and songs from their catalogue.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113593/whitehorse-a-winter-classic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113568-2026-12-11",
+      "title": "BRÓN, Meadows, Flush",
+      "shortTitle": "BRÓN, Meadows, Flush",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "BRÓN with MEADOWS FLUSH Doors at 8pm // Show at 9pm $15+fees Advance // $20 at the Door brón contends with the corruptible human mind and life’s inevitable suffering through post-rock/hardcore.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113568",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112811-2026-12-11",
+      "title": "Bicycle Face Christmas: Bicycle Face",
+      "shortTitle": "Bicycle Face Christmas: Bicycle Face",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112811/bicycle-face-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113546-2026-12-11",
+      "title": "Colour By Numbers",
+      "shortTitle": "Colour By Numbers",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Shannons Irish Pub and Eatery",
+      "city": "Winnipeg",
+      "address": "175 Carlton Street",
+      "description": "Live music at Shannons Irish Pub and Eatery. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113546",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112748-2026-12-11",
+      "title": "JV & the Cold City Duo",
+      "shortTitle": "JV & the Cold City Duo",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Interlake Brewing Co.",
+      "city": "Gimli",
+      "address": "72-A 1 Ave",
+      "description": "Straight out of Winnipeg, this dynamic duo, led by guitarist Jordan, and drummer Dan, brings a refreshing twist to your favorite 90s, 2000s, and timeless hits. With Jordan's acoustic wizardry and Dan's rhythmic finesse, they will be transforming the stage into a sonic oasis at Interlake Brewery. From mellow acoustic ballads to upbeat anthems, JV and The Cold City Duo brew up a concoction of melodies that will keep yo",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112748",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113362-2026-12-11",
+      "title": "Jazz Winnipeg's Big Winter Warm-Up, Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Daniel Roy, Zachary Rushing, Kevin Waters, Lindsay Woolgar",
+      "shortTitle": "Jazz Winnipeg's Big Winter Warm-Up, Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Daniel Roy, Zachary Rushing, Kevin Waters, Lindsay Woolgar",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Chase away the winter blues with an unforgettable night of live music at Jazz Winnipeg’s first annual fundraising concert, the Big Winter Warm-Up! Join us Friday, December 11 at the Park Theatre for a special fundraiser for the 2027 Winnipeg International Jazz Festival. Winnipeg’s jazz community is coming together to celebrate the city’s remarkable musical talent and help bring the festival back next summer. The Big ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113362",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113548-2026-12-11",
+      "title": "Kris Rendina, Shanias",
+      "shortTitle": "Kris Rendina, Shanias",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Folks, this'll be one you don't wanna miss. Tickets will be $20 at the door so get them in advance.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113548",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113125-2026-12-11",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Smitty’s Westwood",
+      "city": "Winnipeg",
+      "address": "477 Westwood Drive",
+      "description": "Live music at Smitty’s Westwood. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113125",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113554-2026-12-11",
+      "title": "Moonlit Melodies: Lana Winterhalt",
+      "shortTitle": "Moonlit Melodies: Lana Winterhalt",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "FortWhyte Alive, Blue Crossing Visitor Centre",
+      "city": "Winnipeg",
+      "address": "2505 McGillivray Blvd",
+      "description": "Cozy up in the stunning venue of Buffalo Crossing for a magical holiday edition of the Moonlit Melodies Concert Series! Winnipeg-based singer-songwriter and producer Lana Winterhalt brings her signature lush, indie-pop sound to FortWhyte Alive, performing festive favorites and sparkling original holiday tracks from her acclaimed Christmas album, Diamonds. Known for her captivating grandiose harmonies and bright stage",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113554/moonlit-melodies",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113595-2026-12-11",
+      "title": "Sounds of the Season : Royal Canadian Air Force Band",
+      "shortTitle": "Sounds of the Season : Royal Canadian Air Force Band",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Desautels Concert Hall",
+      "city": "Winnipeg",
+      "address": "150 Dafoe Rd W, University of Manitoba",
+      "description": "This annual event is a fun and memorable evening featuring the talented RCAF Band performing a mix of classic holiday favourites and new holiday hits. Admission is free, with rush seating available at the door. Please register through Eventbrite. Donations will be gratefully accepted in support of United Way Winnipeg. Every single dollar makes a difference in supporting United Way Winnipeg’s network of 125+ agencies,",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113595/sounds-of-the-season",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113374-2026-12-11",
+      "title": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
+      "shortTitle": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "JP Hoe is back spreading Winnipeg’s favourite holiday joy for the 20th time! Don’t miss your chance to grab tickets to one of TWO NIGHTS of the annual JP Hoe Hoe Hoe Holiday Show at the Burton Cummings Theatre! A beloved tradition for two decades, this festive event promises an unforgettable night of music, special guests, and holiday spirit. Tickets are on sale Thursday, October 22.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113414-2026-12-12",
+      "title": "Austin Baxter",
+      "shortTitle": "Austin Baxter",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Belle's Kitchen + Music Hall",
+      "city": "Winnipeg",
+      "address": "1212 Nairn Avenue",
+      "description": "Live music at Belle's Kitchen + Music Hall. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113414",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113564-2026-12-12",
+      "title": "CC Trubiak, Daisy Spencer, Evelyn Mitchellll, Wildewomen, Kevin Imrie, Imrieanna Jones, Gordi Munro, Janeve Mason, Natalie Milligan, Elsaida Wazney, Kat Tremblay, Rob Mote & The Usual Suspects",
+      "shortTitle": "CC Trubiak, Daisy Spencer, Evelyn Mitchellll, Wildewomen, Kevin Imrie, Imrieanna Jones, Gordi Munro, Janeve Mason, Natalie Milligan, Elsaida Wazney, Kat Tremblay, Rob Mote & The Usual Suspects",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Johnny's Social Club",
+      "city": "Flin Flon",
+      "address": "Johnny's Social Club, Flin Flon, Manitoba, Canada",
+      "description": "Coat of Many Colours: A Dolly Parton Tribute and Imagination Library Fundraiser Copy Join us for Coat of Many Colours: A Dolly Parton Tribute and Imagination Library Fundraiser, an evening celebrating the timeless music of Dolly Parton while supporting a wonderful cause. Hosted by CC Trubiak, the event will feature an exciting lineup of local musicians performing in tribute to one of country music's most iconic artis",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113564",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113612-2026-12-12",
+      "title": "Christmas Spectacular: Red Moon Road's Simple Kind of Christmas: Red Moon Road",
+      "shortTitle": "Christmas Spectacular: Red Moon Road's Simple Kind of Christmas: Red Moon Road",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Trinity United Church",
+      "city": "Portage La Prairie",
+      "address": "15 Tupper St. S",
+      "description": "On December 12th, get ready to experience the magic of the season at Whoop & Hollar's \"Christmas Spectacular\" show, set in the decorated sanctuary of a historic church with great acoustics. Manitoba's Red Moon Road will take the stage with their signature charm and musical mastery, presenting their iconic and highly popular \"Simple Kind of Christmas\" concert. This special holiday performance will feature an all-star ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113612/christmas-spectacular-red-moon-road-s-simple-kind-of-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112812-2026-12-12",
+      "title": "Concurso de salsa: Curubande Allstars",
+      "shortTitle": "Concurso de salsa: Curubande Allstars",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112812/concurso-de-salsa",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113604-2026-12-12",
+      "title": "Dinner & A Symphony: Winnipeg Symphony Orchestra",
+      "shortTitle": "Dinner & A Symphony: Winnipeg Symphony Orchestra",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Join fellow symphony lovers at shared tables of 8 for a delicious dinner catered by Bergmann's on Lombard. Don't forget to add your concert tickets if you have not yet selected them, this is the dinner add on only. Menu Max’s Merry Bread Basket Fresh Baked Dinner Breads & Butter *~*~* Salad The Whoville Holiday Garden w/Merry Bright Vinaigrette Salad of Mixed Lettuce w/Dried Cranberries/Mandarins Vine Tomato/Pomegran",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113604/dinner-a-symphony",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113578-2026-12-12",
+      "title": "How The Grinch Stole Christmas In Concert: Winnipeg Symphony Orchestra",
+      "shortTitle": "How The Grinch Stole Christmas In Concert: Winnipeg Symphony Orchestra",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Discover the Magic of the Mean One this holiday season. Dr. Seuss’ How the Grinch Stole Christmas(2000 film) is a celebration of the holiday spirit no home should be without! Why is the Grinch such a grouch? No one seems to know, until little Cindy Lou Who takes matters into her own hands and turns both Whoville and the Grinch’s world upside down, inside out and funny side up in her search for the true meaning of Chr",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113578/how-the-grinch-stole-christmas-in-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113464-2026-12-12",
+      "title": "JP Hoe Hoe Hoe After Party : JP Hoe",
+      "shortTitle": "JP Hoe Hoe Hoe After Party : JP Hoe",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "The JP Hoe Hoe Hoe After Party Doors 10:15 pm 11 pm til Late $10 plus fees or $15 at the doors Maybe you missed out on tickets at the Burt for the Main Event, or perhaps you just want to keep the Party Going, the Park Theatre Presents the JP Hoe Hoe Hoe After Party What has now become an annual tradition, all the musicians rush from the stage at the Burt, to the Park Theatre Stage, and perform a couple hours of fun t",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113464/jp-hoe-hoe-hoe-after-party",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113569-2026-12-12",
+      "title": "Kris Ulrich, Silas Presley, Xander Boulard",
+      "shortTitle": "Kris Ulrich, Silas Presley, Xander Boulard",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "The Handsome Daughter Presents... KRIS ULRICH with SILAS PRESLEY XANDER BOULARD ALL AGES Saturday, December 12, 2026 Doors at 7:00pm // Show at 7:30pm Advance $20+fees // Door $25 Kris’ songs are built with a new sonic palette: production and songwriting built on driving drum machines, woozy synth layers, dogged hooks, and a clear lyrical voice. The songs are hopeful and melancholic, simultaneously holding reflection",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113569",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113549-2026-12-12",
+      "title": "Mel-o-Tones",
+      "shortTitle": "Mel-o-Tones",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Join the fantastic Harmonica driven blues band the Mel-o-Tones for an evening of music. $1 off kilter beers.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113549",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113542-2026-12-12",
+      "title": "Peg City Sound Off Podcast: Holiday Special: Five More Miles, Pure Entry, Valley Narrow, Deidra and the Echoes",
+      "shortTitle": "Peg City Sound Off Podcast: Holiday Special: Five More Miles, Pure Entry, Valley Narrow, Deidra and the Echoes",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Live music at The Osborne Taphouse. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113542/peg-city-sound-off-podcast-holiday-special",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113374-2026-12-12",
+      "title": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
+      "shortTitle": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "JP Hoe is back spreading Winnipeg’s favourite holiday joy for the 20th time! Don’t miss your chance to grab tickets to one of TWO NIGHTS of the annual JP Hoe Hoe Hoe Holiday Show at the Burton Cummings Theatre! A beloved tradition for two decades, this festive event promises an unforgettable night of music, special guests, and holiday spirit. Tickets are on sale Thursday, October 22.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113603-2026-12-12",
+      "title": "Winter Concert: The Regimental Band of The Royal Winnipeg Rifles, Elmwood High School, The Pipes & Drums of the Queen's Own Cameron Highlanders of Canada",
+      "shortTitle": "Winter Concert: The Regimental Band of The Royal Winnipeg Rifles, Elmwood High School, The Pipes & Drums of the Queen's Own Cameron Highlanders of Canada",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Jubilee Place",
+      "city": "Winnipeg",
+      "address": "181 Riverton Ave",
+      "description": "Live music at Jubilee Place. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113603/winter-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113616-2026-12-13",
+      "title": "Doug McArthur, David Alpert, Amber Rose",
+      "shortTitle": "Doug McArthur, David Alpert, Amber Rose",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Sun Dogs Music",
+      "city": "Winnipeg",
+      "address": "",
+      "description": "Join David Alpert, Amber Rose (sweet alibi) and Doug McArthur for a cozy and intimate evening of songs & stories at the first-ever Sun Dogs Music house concert. Located at a private home in Fort Richmond in the south end of Winnipeg. Tickets $15 or PWYC.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113616",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113573-2026-12-13",
+      "title": "Ella's Swingin' Christmas: The Stray Horns",
+      "shortTitle": "Ella's Swingin' Christmas: The Stray Horns",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Fort Garry Hotel",
+      "city": "Winnipeg",
+      "address": "222 Broadway",
+      "description": "SOLD OUT Get into the holiday spirit with The Stray Horns and the timeless swing of Ella Fitzgerald! Following their hugely popular Duke Ellington & Ella Fitzgerald program last season, the Stray Horns return to the Fort Garry Hotel with a festive celebration of one of the greatest holiday jazz recordings of all time: Ella Fitzgerald’s Ella Wishes You a Swingin’ Christmas. Expect beloved seasonal favourites including",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113573/ella-s-swingin-christmas",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113578-2026-12-13",
+      "title": "How The Grinch Stole Christmas In Concert: Winnipeg Symphony Orchestra",
+      "shortTitle": "How The Grinch Stole Christmas In Concert: Winnipeg Symphony Orchestra",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Discover the Magic of the Mean One this holiday season. Dr. Seuss’ How the Grinch Stole Christmas(2000 film) is a celebration of the holiday spirit no home should be without! Why is the Grinch such a grouch? No one seems to know, until little Cindy Lou Who takes matters into her own hands and turns both Whoville and the Grinch’s world upside down, inside out and funny side up in her search for the true meaning of Chr",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113578/how-the-grinch-stole-christmas-in-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2026-12-13",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113361-2026-12-13",
+      "title": "Jazz at the Fort Garry Hotel, CEC, Esteban Seunarine, Danny Carroll, Sol James, Niall Cade, Chet Breau, Adele M. Wilding, SoulBear, Ken Whiteley, David Wall, Marilyn Lerner, Daniel Koulack, Gentiane MG, Anthony D'Alessandro, MIGRANTES w/ Mauro Sigura + Andrea Manzoni, The Stray Horns",
+      "shortTitle": "Jazz at the Fort Garry Hotel, CEC, Esteban Seunarine, Danny Carroll, Sol James, Niall Cade, Chet Breau, Adele M. Wilding, SoulBear, Ken Whiteley, David Wall, Marilyn Lerner, Daniel Koulack, Gentiane MG, Anthony D'Alessandro, MIGRANTES w/ Mauro Sigura + Andrea Manzoni, The Stray Horns",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Fort Garry Hotel",
+      "city": "Winnipeg",
+      "address": "222 Broadway",
+      "description": "Every Sunday evening from September to May, the Club Room on the lower level of the historic Fort Garry Hotel becomes Winnipeg's most intimate jazz room. Jazz at the Fort Garry Hotel is presented by Jazz Winnipeg and Fort Garry Hotel, with support from Long & McQuade 2026 Fall Season Schedule: Jazz at the Fort Garry Hotel Select a date and an artist below to view more information or buy available tickets on the Jazz ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113361",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113596-2026-12-13",
+      "title": "Pride & Joy: Rainbow Harmony Project, RHP Youth Choir",
+      "shortTitle": "Pride & Joy: Rainbow Harmony Project, RHP Youth Choir",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Canadian Museum for Human Rights",
+      "city": "Winnipeg",
+      "address": "85 Israel Asper Way",
+      "description": "Winnipeg's 2SLGBTQIA+ choral community invites you to Pride and Joy, a winter concert celebrating queer resilience, connection, and joy. Featuring Rainbow Harmony Project and the RHP Youth Choir, this year's concert shines a spotlight on the voices, stories, and artistry of trans and gender-expansive composers as part of our Trans Voices Forward project this season. Through a vibrant collection of choral music, we ho",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113596/pride-joy",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113393-2026-12-13",
+      "title": "Rockin Elvis Christmas: Rory Allen",
+      "shortTitle": "Rockin Elvis Christmas: Rory Allen",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Rory Allen and his fabulous 11-piece band will Rock you into the holidays with Christmas and Vegas hits of the King! 6pm doors / 7pm show / All Ages",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113393/rockin-elvis-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113586-2026-12-14",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-14",
+      "startDate": "2026-12-14",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113481-2026-12-15",
+      "title": "Open Mic Tuesdays",
+      "shortTitle": "Open Mic Tuesdays",
+      "category": "Music",
+      "date": "2026-12-15",
+      "startDate": "2026-12-15",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Live music at The Osborne Taphouse. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113517-2026-12-15",
+      "title": "Tuesday Night Jazz Jam",
+      "shortTitle": "Tuesday Night Jazz Jam",
+      "category": "Music",
+      "date": "2026-12-15",
+      "startDate": "2026-12-15",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Tuesday! Winnipeg jazz players and fans are invited to Park Alleys in South Osborne. Hosted by a rotating cast of Winnipeg's finest jazz musicians, this jam is swinging, cats. All day Happy hour. $1 off TCB beers",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113517/tuesday-night-jazz-jam",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112219-2026-12-15",
+      "title": "Un-Silent Night: An EPIC Holiday Sing-Along!: Choir! Choir! Choir!",
+      "shortTitle": "Un-Silent Night: An EPIC Holiday Sing-Along!: Choir! Choir! Choir!",
+      "category": "Music",
+      "date": "2026-12-15",
+      "startDate": "2026-12-15",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Choir! Choir! Choir! is the fully interactive, participatory show that turns audience into performer! So get ready to laugh, dance and SING! your hearts out with hundreds of other music-lovers just like you. It’s like a big birthday party for the greatest songs of all time and you’re invited! So grab a friend (or ten), and come out ready to GIVE IT ALL YOU’VE GOT! – all voices welcome, no experience necessary. They T",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112219/un-silent-night-an-epic-holiday-sing-along",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113248-2026-12-16",
+      "title": "Cara Luft's Not So Christmas-y Christmas Show: Cara Luft, Ego Spank",
+      "shortTitle": "Cara Luft's Not So Christmas-y Christmas Show: Cara Luft, Ego Spank",
+      "category": "Music",
+      "date": "2026-12-16",
+      "startDate": "2026-12-16",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Join Cara Luft + Ego Spank + Very Special Guests for a Not So Christmas-y Christmas Show - a yuletide romp chock-full of surprises celebrating Peace, Love, and Community. Collecting new socks for shelters. Doors 7pm Music 8pm",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113248/cara-luft-s-not-so-christmas-y-christmas-show",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113507-2026-12-16",
+      "title": "Marshal Riley, eden keziah, Fortune Fable, Jennifer Tessier, Doug McArthur",
+      "shortTitle": "Marshal Riley, eden keziah, Fortune Fable, Jennifer Tessier, Doug McArthur",
+      "category": "Music",
+      "date": "2026-12-16",
+      "startDate": "2026-12-16",
+      "venue": "The Clubhouse",
+      "city": "Winnipeg",
+      "address": "203-245 McDermot Ave",
+      "description": "This workshop-style writers' round features the jazzy indie folk of Marshal Riley, Eden Keziah's cutting and beautiful balladry, the foot-stomping mythical folk-rock of Fortune Fable, and Jennifer Tessier's joyful country singalongs. Doors 7PM | Show 7:30PM | Tickets $15 or PWYC https://www.zeffy.com/en-CA/ticketing/sun-dogs-music-songwriter-showcase-6",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113507",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113518-2026-12-16",
+      "title": "Open Mic: Cary Bilcowski",
+      "shortTitle": "Open Mic: Cary Bilcowski",
+      "category": "Music",
+      "date": "2026-12-16",
+      "startDate": "2026-12-16",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Wednesday... Open Mic! First Wednesday of every month is full band jam. Our very own Cary Bilcowski hosts Open Mic Night from 7:30-10pm every Wednesday. Fancy yourself a songwriter? Or maybe just been working on a cover song or two that you'd like to share on our stage. Come on down to listen or step on stage! No cover.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113518/open-mic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113575-2026-12-16",
+      "title": "Songwriter Showcase 6: Marshal Riley, Jennifer Tessier, eden keziah, Fortune Fable",
+      "shortTitle": "Songwriter Showcase 6: Marshal Riley, Jennifer Tessier, eden keziah, Fortune Fable",
+      "category": "Music",
+      "date": "2026-12-16",
+      "startDate": "2026-12-16",
+      "venue": "The Clubhouse",
+      "city": "Winnipeg",
+      "address": "245 McDermot Ave Unit 203",
+      "description": "This workshop-style writers’ round features the jazzy indie folk of Marshal Riley, Eden Keziah’s cutting and beautiful balladry, the foot-stomping mythical folk-rock of Fortune Fable, and Jennifer Tessier’s joyful country singalongs. Wednesday December 16 The Clubhouse, 245 McDermot Ave. Doors 7PM | Show 7:30PM Tickets $15 or PWYC (link in bio) Artists @marshalofthelaw @edenkeziahmusic @kaleidoscopejenny @fortunefabl",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113575/songwriter-showcase-6",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113599-2026-12-17",
+      "title": "Fred Penner: Concert For The Season : Fred Penner",
+      "shortTitle": "Fred Penner: Concert For The Season : Fred Penner",
+      "category": "Music",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Memories will abound on Sunday, Dec. 17 at the Burton Cummings Theatre as Winnipeg’s own Fred Penner returns to delight his legion of Fred Heads…and their children. Fred will be joined by the Cat’s Meow Band. A gentle giant with kind eyes and an undeniable ability to make you feel good about yourself, this musical master has been on the road for over 50 years bringing commitment, consistency and depth to a career tha",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113599/fred-penner-concert-for-the-season",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112961-2026-12-17",
+      "title": "Jacob Brodovsky Album Release Show: Jacob Brodovsky",
+      "shortTitle": "Jacob Brodovsky Album Release Show: Jacob Brodovsky",
+      "category": "Music",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Doors at 7:00 • Music at 8:00 All Ages Welcome",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112961/jacob-brodovsky-album-release-show",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113550-2026-12-17",
+      "title": "Lost Country",
+      "shortTitle": "Lost Country",
+      "category": "Music",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "No cover, half price bottles of wine, $1 off Nonsuch beer “Sean Burns & Lost Country are not just a band, they are one of the pre-eminent municipal purveyors of honky tonk artistry at its finest.” - John Scoles [Times Change(d) High & Lonesome Club].",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113550",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113446-2026-12-18",
+      "title": "Best of Bands as Bands w/ Amyl and the Sniffers, Arctic Monkeys & Steely Dan: Show Pony, The Love Letters, VVonder",
+      "shortTitle": "Best of Bands as Bands w/ Amyl and the Sniffers, Arctic Monkeys & Steely Dan: Show Pony, The Love Letters, VVonder",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Real Love Winnipeg presents... BEST OF BANDS AS BANDS! With.. ••• Show Pony as Amyl and the Sniffers •• The Love Letters as Arctic Monkeys • VVonder as Steely Dan ••••••••••••••••••••••••••••••• TICKETS • www.reallovewpg.com ••••••••••••••••••••••••••••••• The Park Theatre Friday, December 18 2026 Doors at 8:00 Music at 9:00",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113446/best-of-bands-as-bands-w-amyl-and-the-sniffers-arctic-monkeys-steely-dan",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112749-2026-12-18",
+      "title": "In Time",
+      "shortTitle": "In Time",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "Interlake Brewing Co.",
+      "city": "Gimli",
+      "address": "72-A 1 Ave",
+      "description": "Live music at Interlake Brewing Co.. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112749",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113551-2026-12-18",
+      "title": "The Broke Spokes, Poison Suckers",
+      "shortTitle": "The Broke Spokes, Poison Suckers",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Gordie Farrel, Jaxon Haldane and Grant Siemens are the Broke Spokes. Honestly what else do you need to know? Winnipeg’s POISON SUCKERS play raw’n’trashy garage rock. on their 2nd EP “CHARMER”, the SUCKERS favour a little sweetened strychnine and nudie suit swank.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113551",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111992-2026-12-19",
+      "title": "Candlelight: Christmas Carols on Strings",
+      "shortTitle": "Candlelight: Christmas Carols on Strings",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "⭐ Candlelight concerts bring the magic of a live, multi-sensory musical experience to awe-inspiring locations like never seen before in Winnipeg. Get your tickets now to discover the music of Christmas Carols on Strings at Crescent Arts Centre under the gentle glow of candlelight. General Info 📍 Venue: Crescent Arts Centre 📅 Dates and times: select your dates/times directly in the ticket selector ⏳ Duration: 60 minut",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111992/candlelight-christmas-carols-on-strings",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111991-2026-12-19",
+      "title": "Candlelight: Christmas Classics",
+      "shortTitle": "Candlelight: Christmas Classics",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "⭐ Candlelight concerts bring the magic of a live, multi-sensory musical experience to awe-inspiring locations like never seen before in Winnipeg. Get your tickets now to discover the music of Christmas Classics at Crescent Arts Centre under the gentle glow of candlelight. General Info 📍 Venue: Crescent Arts Centre 📅 Dates and times: select your dates/times directly in the ticket selector ⏳ Duration: 60 minutes. Doors",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111991/candlelight-christmas-classics",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113571-2026-12-19",
+      "title": "Contain, Seven Crown, Commitment and Cold",
+      "shortTitle": "Contain, Seven Crown, Commitment and Cold",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "WHATS YOUR EXCUSE? & West Broadway Biz Present: Winnipeg Hardcore Gives Back Featuring: CONTAIN (EDMONTON, AB) Joined by fellow Albertans Seven Crown + locals Commitment and Cold Collecting donations for Acorn Family Place (please see below for donation list) ALL AGES Merch and Record Swap at 4:00 DOORS AT 6:00 $20 IN ADVANCE // $25 AT THE DOORS Looking for the following for donations: (children's winter clothing, di",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113571",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112813-2026-12-19",
+      "title": "Red Moon Road Christmas: Red Moon Road",
+      "shortTitle": "Red Moon Road Christmas: Red Moon Road",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112813/red-moon-road-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113552-2026-12-19",
+      "title": "Slow Train Home",
+      "shortTitle": "Slow Train Home",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Special No Cover Saturday Show!!! Slow Train Home is an original alt-country music project imagined by singer-songwriter Tod Hughes who hails from Winnipeg, Calgary (27 years), and Winnipeg again. The name is inspired by the long journey home to the heart of the Canadian prairies over way more years than was ever planned. Also, it is inspired by the music of the road of life and the journey through time as much as th",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113552",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113561-2026-12-19",
+      "title": "Son D' Arranke",
+      "shortTitle": "Son D' Arranke",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "SON D' ARRANKE LIVE at Tap House - Dec 19! Get ready to dance all night! Winnipeg's 11-piece Latin powerhouse SON D' ARRANKE is taking over Tap House for one unforgettable night of live music. Salsa • Cumbia • Timba • Bachata • Reggaeton Bring your friends, bring your dancing shoes, and get ready for high-energy rhythms, powerful brass, live percussion, and a party that won't stop until the last song! Don't miss it -",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113561",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113465-2026-12-19",
+      "title": "The Emo Nightmare Before Christmas: DJ Liam Cormier",
+      "shortTitle": "The Emo Nightmare Before Christmas: DJ Liam Cormier",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Winnipeg! On Saturday December 19th, we're celebrating the holiday season with DJ Liam Cormier of Cancer Bats spinning classic emo anthems + MORE. See you there! Saturday December 19 2026 Venue: Park Theatre Doors: 10PM End: 2AM Must be 18+ with Valid Physical Photo ID. Tickets are non-refundable. See you there! Legal age 18+. Photo I.D. Required",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113465/the-emo-nightmare-before-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113466-2026-12-20",
+      "title": "Album Release Concert: Northshore & Rivers",
+      "shortTitle": "Album Release Concert: Northshore & Rivers",
+      "category": "Music",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Northshore & Rivers — Album Release Concert Park Theatre | Sunday, December 20th, 2026 Doors: 7 PM | Show: 8 PM | Tickets: $25 Fully Seated Show Join Northshore & Rivers at The Park Theatre as they celebrate the release of their debut album, Run the Bridge, produced by Manitoba’s Murray Pulver. Sarah Baxter and Mike Pizzi bring together folk, country and acoustic rock, with rich harmonies and songs drawn from growing",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113466/album-release-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2026-12-20",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113601-2026-12-20",
+      "title": "The Jazz Room: Holiday Special: The Jazz Room",
+      "shortTitle": "The Jazz Room: Holiday Special: The Jazz Room",
+      "category": "Music",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "venue": "Pyramid Cabaret",
+      "city": "Winnipeg",
+      "address": "176 Fort Street",
+      "description": "The Jazz Room presents a warm and nostalgic tribute to the timeless Christmas songs everyone knows and loves. Settle in with a drink, get comfortable, and let a brilliant live band guide you through the most beloved classics of the season.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113601/the-jazz-room-holiday-special",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113572-2026-12-20",
+      "title": "The New Standard, Alabaster",
+      "shortTitle": "The New Standard, Alabaster",
+      "category": "Music",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "THE NEW STANDARD featuring ALABASTER Advance $15+fees // Doors $20 Doors at 7pm // Music at 7:30pm",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113572",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113394-2026-12-20",
+      "title": "The Original Eagles Tribute",
+      "shortTitle": "The Original Eagles Tribute",
+      "category": "Music",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Live music at Club Regent Event Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113394/the-original-eagles-tribute",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113586-2026-12-21",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-21",
+      "startDate": "2026-12-21",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113481-2026-12-22",
+      "title": "Open Mic Tuesdays",
+      "shortTitle": "Open Mic Tuesdays",
+      "category": "Music",
+      "date": "2026-12-22",
+      "startDate": "2026-12-22",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Live music at The Osborne Taphouse. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113517-2026-12-22",
+      "title": "Tuesday Night Jazz Jam",
+      "shortTitle": "Tuesday Night Jazz Jam",
+      "category": "Music",
+      "date": "2026-12-22",
+      "startDate": "2026-12-22",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Tuesday! Winnipeg jazz players and fans are invited to Park Alleys in South Osborne. Hosted by a rotating cast of Winnipeg's finest jazz musicians, this jam is swinging, cats. All day Happy hour. $1 off TCB beers",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113517/tuesday-night-jazz-jam",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113518-2026-12-23",
+      "title": "Open Mic: Cary Bilcowski",
+      "shortTitle": "Open Mic: Cary Bilcowski",
+      "category": "Music",
+      "date": "2026-12-23",
+      "startDate": "2026-12-23",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Wednesday... Open Mic! First Wednesday of every month is full band jam. Our very own Cary Bilcowski hosts Open Mic Night from 7:30-10pm every Wednesday. Fancy yourself a songwriter? Or maybe just been working on a cover song or two that you'd like to share on our stage. Come on down to listen or step on stage! No cover.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113518/open-mic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113457-2026-12-26",
+      "title": "Elio Gris, YG Bean, MACCC, MAXIMO, Dane Brothers, taira, ECOBAG, DJ from LA",
+      "shortTitle": "Elio Gris, YG Bean, MACCC, MAXIMO, Dane Brothers, taira, ECOBAG, DJ from LA",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "OPS x Gingado Boxing Day at the Park Theatre (698 Osborne St.) Saturday, December 26th 8:30PM - 2:00AM TBA B2B sets featuring: YG BEAN | ECOBAG | MACCC | DJ from LA | MAXIMO TAIRA | DANE BROTHERS | ELIO GRIS @djygbean | @barrosmcaio | @megan_maccc | @thedankenhimself | @emiliano_.vlz | @taira.moreno | @dane__brothers | @eliogris (8 DJs making up a whopping FOUR B2B sets)* + live visuals by littlebit flyer design by @",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113457",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113553-2026-12-26",
+      "title": "Jasmine Elyse",
+      "shortTitle": "Jasmine Elyse",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Jasmine Elyse, a rising Franco-Manitoban folk singer-songwriter, creates a sound that feels both intimate and unforgettable. Started performing from a young age, she has over 10 years of experience playing and performing at various festivals and events.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113553",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113591-2026-12-26",
+      "title": "Super Troupers: The Songs of ABBA: Super Troupers",
+      "shortTitle": "Super Troupers: The Songs of ABBA: Super Troupers",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "A very special Christmas show!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113591/super-troupers-the-songs-of-abba",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113609-2026-12-26",
+      "title": "The Naughty List: A Xmas Afterparty",
+      "shortTitle": "The Naughty List: A Xmas Afterparty",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "Bar Red Sea",
+      "city": "Winnipeg",
+      "address": "268 Portage Ave",
+      "description": "Naughty or Nice? Either way, you're on the list! 😈🎄 Christmas might be over, but we're just getting started! This Saturday, December 26, we're turning up the heat at Bar Red Sea for THE NAUGHTY LIST: A XMAS AFTERPARTY! Get ready for a wild night of your favourite trap anthems, hip-hop bangers, beautiful people, and nonstop energy. We're bringing the holiday madness with dance competitions, giveaways, and a few naught",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113609/the-naughty-list-a-xmas-afterparty",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113414-2026-12-27",
+      "title": "Austin Baxter",
+      "shortTitle": "Austin Baxter",
+      "category": "Music",
+      "date": "2026-12-27",
+      "startDate": "2026-12-27",
+      "venue": "Belle's Kitchen + Music Hall",
+      "city": "Winnipeg",
+      "address": "1212 Nairn Avenue",
+      "description": "Live music at Belle's Kitchen + Music Hall. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113414",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2026-12-27",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2026-12-27",
+      "startDate": "2026-12-27",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113586-2026-12-28",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-28",
+      "startDate": "2026-12-28",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113481-2026-12-29",
+      "title": "Open Mic Tuesdays",
+      "shortTitle": "Open Mic Tuesdays",
+      "category": "Music",
+      "date": "2026-12-29",
+      "startDate": "2026-12-29",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Live music at The Osborne Taphouse. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113517-2026-12-29",
+      "title": "Tuesday Night Jazz Jam",
+      "shortTitle": "Tuesday Night Jazz Jam",
+      "category": "Music",
+      "date": "2026-12-29",
+      "startDate": "2026-12-29",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Tuesday! Winnipeg jazz players and fans are invited to Park Alleys in South Osborne. Hosted by a rotating cast of Winnipeg's finest jazz musicians, this jam is swinging, cats. All day Happy hour. $1 off TCB beers",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113517/tuesday-night-jazz-jam",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113518-2026-12-30",
+      "title": "Open Mic: Cary Bilcowski",
+      "shortTitle": "Open Mic: Cary Bilcowski",
+      "category": "Music",
+      "date": "2026-12-30",
+      "startDate": "2026-12-30",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Every Wednesday... Open Mic! First Wednesday of every month is full band jam. Our very own Cary Bilcowski hosts Open Mic Night from 7:30-10pm every Wednesday. Fancy yourself a songwriter? Or maybe just been working on a cover song or two that you'd like to share on our stage. Come on down to listen or step on stage! No cover.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113518/open-mic",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113024-2026-12-30",
+      "title": "The Princess Proms Concert",
+      "shortTitle": "The Princess Proms Concert",
+      "category": "Music",
+      "date": "2026-12-30",
+      "startDate": "2026-12-30",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "We invite you to an enchanting concert, singing the most magical music in all of the land. Prepare for a show stopping performance as we pay tribute to the iconic, heartwarming and nostalgic songs from animations including; Frozen, Wicked, K-Pop Demon Hunters, Moana, The Wizard of Oz, Beauty & The Beast, Anastasia, Pocahontas, Aladdin, The Little Mermaid, The Lion King, Willy Wonka & the Chocolate Factory and more! A",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113024/the-princess-proms-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113228-2026-12-30",
+      "title": "Trooper",
+      "shortTitle": "Trooper",
+      "category": "Music",
+      "date": "2026-12-30",
+      "startDate": "2026-12-30",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Juno Award winning Band of the Year and Canadian Music Hall of Fame members, Trooper return to the Burton Cummings Theatre on December 30, 2026. Trooper’s ten studio albums have earned multiple gold and platinum awards and their 6X Platinum greatest hits, “Hot Shots”, continues to be one of Universal Music Canada’s best selling catalog CDs and one of the country’s most enduring party soundtracks. In celebration of th",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113228",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113447-2026-12-31",
+      "title": "11th Annual Real Love New Years Eve: The Funky Miracles, FONTINE, Diaphanie, Amos the Kid, Sam Singer, Dominique Adams",
+      "shortTitle": "11th Annual Real Love New Years Eve: The Funky Miracles, FONTINE, Diaphanie, Amos the Kid, Sam Singer, Dominique Adams",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Real Love Winnipeg presents the 11th annual Real Love New Years Eve! With THE FUNKY MIRACLES! The Funky Miracles play two long sets with featured guests of local legends! + an opening set by E.GG The Funky Miracles is.. 🎸 John Baron 🎸 Austin Parachoniak 🥁 Roman Clarke 🎹 Keiran Placatka 🪘 Erika Einarson With featured guests.. • Special Secret guest • FONTINE • Diaphanie • Amos the Kid • Sam Singer • Dominique Adams ••",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113447/11th-annual-real-love-new-years-eve",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113611-2026-12-31",
+      "title": "DJs Anmol, RayBoomin",
+      "shortTitle": "DJs Anmol, RayBoomin",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "Commonwealth",
+      "city": "Winnipeg",
+      "address": "456 Main St",
+      "description": "COMMONWEALTH NYE 2027 Date: Thursday, December 31st Time: 9PM - 2AM Location: 456 Main St Music: Hip Hop , R&B, and Throwbacks by Anmol & RayBoomin Celebrate the start of 2027 at Commonwealth with DJs Anmol and RayBoomin playing the best in Hip Hop, R&B, and Throwbacks. Tickets are limited to capacity. Please purchase as soon as possible to guarantee entry! To book bottle service, email events@commonwealthwpg.com 21+",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113611",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113543-2026-12-31",
+      "title": "New Years Eve Bash: Mitchell Makoons, Saint Whiskey, Simon and The Sunburns",
+      "shortTitle": "New Years Eve Bash: Mitchell Makoons, Saint Whiskey, Simon and The Sunburns",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "The Osborne Taphouse",
+      "city": "Winnipeg",
+      "address": "112 Osborne St",
+      "description": "Ring in 2027 in style with Saint Whiskey, Mitchell Makoons Band and Simon & The Sunburns! Tickets are only $20 and include Champagne and a snack!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113543/new-years-eve-bash",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113395-2026-12-31",
+      "title": "Streetheart",
+      "shortTitle": "Streetheart",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Doors 7pm / Show 8pm / All Ages / Recommended to arrive 45+ min early. Pit open to all Show will end by 10pm",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113395",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113602-2027-01-02",
+      "title": "Blue Monkey Overdrive",
+      "shortTitle": "Blue Monkey Overdrive",
+      "category": "Music",
+      "date": "2027-01-02",
+      "startDate": "2027-01-02",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Scott's 3rd annual (sorta) Dance-bowling Birthday Party? Ok, so it's not really the 3rd annual, we missed last year due to some unfortunate circumstances, but we're BACK baby! Join Scott and the troupe for an evening of girly-pop dance bowling in honour of him getting older... Wait, that doesn't sound so good... Anyway, it'll be fun. Will there be cake? Maybe, maybe not (probably not)... We'll see... Book those ticke",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113602",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-01-02",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-01-02",
+      "startDate": "2027-01-02",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113404-2027-01-02",
+      "title": "Toque",
+      "shortTitle": "Toque",
+      "category": "Music",
+      "date": "2027-01-02",
+      "startDate": "2027-01-02",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Live music at Club Regent Event Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113404",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2027-01-03",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2027-01-03",
+      "startDate": "2027-01-03",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113467-2027-01-08",
+      "title": "HAVS, INGIA, Fijji, DJ Rub",
+      "shortTitle": "HAVS, INGIA, Fijji, DJ Rub",
+      "category": "Music",
+      "date": "2027-01-08",
+      "startDate": "2027-01-08",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "HAVS — art of burning: The Experience EP Release Show Join Winnipeg singer, songwriter and producer HAVS at the Park Theatre on January 8 to celebrate her EP, art of burning. Blending alternative R&B and pop with intimate songwriting and atmospheric vocals, HAVS explores desire, grief, love and the process of letting go. Hear the songs live and celebrate with special guests INGIA, FIJJI and DJ RUB. January 8 • 8:00 P",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113467",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113430-2027-01-09",
+      "title": "BS Raps, Lipstick 45, Paradise on Fire, Rough Sundays, CAR287, WHY, The 12/21, Penny-Sleeve, Mudhorn",
+      "shortTitle": "BS Raps, Lipstick 45, Paradise on Fire, Rough Sundays, CAR287, WHY, The 12/21, Penny-Sleeve, Mudhorn",
+      "category": "Music",
+      "date": "2027-01-09",
+      "startDate": "2027-01-09",
+      "venue": "Pyramid Cabaret",
+      "city": "Winnipeg",
+      "address": "176 Fort Street",
+      "description": "Winnipegs only Mid Winter Alt rock festival. Featuring the amazing live local talent from Manitoba!! From Punk to Metal to Blues Alt rock, we have it all!!! join us at the Iconic Pyramid Cabaret January 9th 2027!!! #supportlivemusic",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113430",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113605-2027-01-09",
+      "title": "M is for Music: Shauna Johannesen",
+      "shortTitle": "M is for Music: Shauna Johannesen",
+      "category": "Music",
+      "date": "2027-01-09",
+      "startDate": "2027-01-09",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Discover the magic of live orchestral music with M is for Music, conducted by Armand Birk. Commissioned by the Vancouver Symphony Orchestra, this warm and funny family concert features writer, actor, and director Shauna Johannesen. Follow Sarah T. Murdoch as she wonders whether orchestral music is really for everyone, discovering through storytelling, humour, and live music that the symphony is full of surprises.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113605/m-is-for-music",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113200-2027-01-09",
+      "title": "WHY, The 12/21, Penny-Sleeve, LIPSTICK 45, MUDHORN, PARADISE ON FIRE, CAR287, ROUGH SUNDAYS",
+      "shortTitle": "WHY, The 12/21, Penny-Sleeve, LIPSTICK 45, MUDHORN, PARADISE ON FIRE, CAR287, ROUGH SUNDAYS",
+      "category": "Music",
+      "date": "2027-01-09",
+      "startDate": "2027-01-09",
+      "venue": "Pyramid Cabaret",
+      "city": "Winnipeg",
+      "address": "176 Fort Street",
+      "description": "Winnipeg’s Mid Winter Alt Rock festival!!! FROZEN BOOTER FEST 2 is Jan 9 at Pyramid Cabaret in Winnipeg with 8 bands on one night for one ticket. The 12/21, Lipstick 45, Paradise on Fire Penny-Sleeve, Rough Sundays, Car287 MudHorn and us WHY DOORS : 4:30pm SHOW : 5:45pm 8 BANDS, ONE TICKET!!! Full Day Of Music. Ticket at https://frozen-booter-fest.bloomtickets.ca/event/3384",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113200",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2027-01-10",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2027-01-10",
+      "startDate": "2027-01-10",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113606-2027-01-14",
+      "title": "From the Inside Out: Naomi Woo",
+      "shortTitle": "From the Inside Out: Naomi Woo",
+      "category": "Music",
+      "date": "2027-01-14",
+      "startDate": "2027-01-14",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Step inside the music with From the Inside Out, a truly immersive concert experience. For this special event, the audience sits among the musicians, surrounded by sound instead of watching from a distance. No speakers, just live orchestra all around you. Led by Naomi Woo, former assistant conductor now working with the Philadelphia Orchestra, the program is tailored to this format, with vivid, engaging music. It’s a ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113606/from-the-inside-out",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113606-2027-01-15",
+      "title": "From the Inside Out: Naomi Woo",
+      "shortTitle": "From the Inside Out: Naomi Woo",
+      "category": "Music",
+      "date": "2027-01-15",
+      "startDate": "2027-01-15",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Step inside the music with From the Inside Out, a truly immersive concert experience. For this special event, the audience sits among the musicians, surrounded by sound instead of watching from a distance. No speakers, just live orchestra all around you. Led by Naomi Woo, former assistant conductor now working with the Philadelphia Orchestra, the program is tailored to this format, with vivid, engaging music. It’s a ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113606/from-the-inside-out",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113405-2027-01-15",
+      "title": "JD Fortune Rocks INXS",
+      "shortTitle": "JD Fortune Rocks INXS",
+      "category": "Music",
+      "date": "2027-01-15",
+      "startDate": "2027-01-15",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Doors 7pm / Show 8pm / All Ages / PIT Ticket required to access standing Pit. Recommended to arrive 45+ min early. Powerhouse Canadian Vocalist, JD Fortune, will perform a full band set of INXS classic hit anthems, as he did while touring across the globe as the lead singer of INXS. JD Fortunes was the charismatic frontman of the Australian super group INXS for almost a decade after winning the CBS television series ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113405",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113448-2027-01-15",
+      "title": "Retro Rhythm Review",
+      "shortTitle": "Retro Rhythm Review",
+      "category": "Music",
+      "date": "2027-01-15",
+      "startDate": "2027-01-15",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "••• RETRO RHYTHM REVIEW! ••• Motown hits of the 60's and 70's played by Winnipeg's finest from the 80's! ••••••••••••••••••••••••••••••• Park Theatre Friday, January 15th 2027 Doors at 8:00 Music at 9:00 ALL AGES ••••••••••••••••••••••••••••••• Accessibility/policies: https://reallovewpg.com/policies Check out our upcoming events: www.reallovewpg.com",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113448",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113606-2027-01-16",
+      "title": "From the Inside Out: Naomi Woo",
+      "shortTitle": "From the Inside Out: Naomi Woo",
+      "category": "Music",
+      "date": "2027-01-16",
+      "startDate": "2027-01-16",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Step inside the music with From the Inside Out, a truly immersive concert experience. For this special event, the audience sits among the musicians, surrounded by sound instead of watching from a distance. No speakers, just live orchestra all around you. Led by Naomi Woo, former assistant conductor now working with the Philadelphia Orchestra, the program is tailored to this format, with vivid, engaging music. It’s a ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113606/from-the-inside-out",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113406-2027-01-16",
+      "title": "The Incredibly Hip, The Stoneheads",
+      "shortTitle": "The Incredibly Hip, The Stoneheads",
+      "category": "Music",
+      "date": "2027-01-16",
+      "startDate": "2027-01-16",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Tribute to The Tragically Hip & The Headstones - Doors 6pm / Show 7pm / All Ages Ages / Recommended to arrive 45+ min early, PIT open to All",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113406",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2027-01-17",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2027-01-17",
+      "startDate": "2027-01-17",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113293-2027-01-20",
+      "title": "Winterruption: Wasauksing Sniper, Reactor Four, Nadja",
+      "shortTitle": "Winterruption: Wasauksing Sniper, Reactor Four, Nadja",
+      "category": "Music",
+      "date": "2027-01-20",
+      "startDate": "2027-01-20",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Live music at Sidestage Winnipeg. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113293/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113294-2027-01-20",
+      "title": "Winterruption: pure pulp, Chad VanGaalen",
+      "shortTitle": "Winterruption: pure pulp, Chad VanGaalen",
+      "category": "Music",
+      "date": "2027-01-20",
+      "startDate": "2027-01-20",
+      "venue": "Cornerstone",
+      "city": "Winnipeg",
+      "address": "300 Hugo St N",
+      "description": "Live music at Cornerstone. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113294/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113297-2027-01-21",
+      "title": "Winterruption: Gizmo, Show Pony, Cola",
+      "shortTitle": "Winterruption: Gizmo, Show Pony, Cola",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Live music at Sidestage Winnipeg. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113297/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113295-2027-01-21",
+      "title": "Winterruption: Janky Bungag, Sam Singer, Roman Clarke",
+      "shortTitle": "Winterruption: Janky Bungag, Sam Singer, Roman Clarke",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Live music at Park Theatre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113295/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113299-2027-01-21",
+      "title": "Winterruption: Naked Elevator Ride, flush., Rocky Fader",
+      "shortTitle": "Winterruption: Naked Elevator Ride, flush., Rocky Fader",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Live music at Park Alleys. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113299/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113296-2027-01-21",
+      "title": "Winterruption: Ora Cogan, Grouper",
+      "shortTitle": "Winterruption: Ora Cogan, Grouper",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113296/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113298-2027-01-21",
+      "title": "Winterruption: Sentence, Jug, Faze",
+      "shortTitle": "Winterruption: Sentence, Jug, Faze",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113298/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-112962-2027-01-22",
+      "title": "Reuben and the Dark",
+      "shortTitle": "Reuben and the Dark",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Doors at 8:00 All Ages",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112962",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113303-2027-01-22",
+      "title": "Winterruption | Sound Waves Music Meeting Showcase: TBA",
+      "shortTitle": "Winterruption | Sound Waves Music Meeting Showcase: TBA",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113303/winterruption-sound-waves-music-meeting-showcase",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113306-2027-01-22",
+      "title": "Winterruption: Ardere, Brand New Girl, EARTH ANGEL",
+      "shortTitle": "Winterruption: Ardere, Brand New Girl, EARTH ANGEL",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Park Alleys",
+      "city": "Winnipeg",
+      "address": "730 Osborne St",
+      "description": "Live music at Park Alleys. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113306/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113300-2027-01-22",
+      "title": "Winterruption: Federal Lights, Reuben and the Dark",
+      "shortTitle": "Winterruption: Federal Lights, Reuben and the Dark",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Live music at Park Theatre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113300/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113302-2027-01-22",
+      "title": "Winterruption: Guilty Sleep, Tired Cossack, Clarion",
+      "shortTitle": "Winterruption: Guilty Sleep, Tired Cossack, Clarion",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Live music at Sidestage Winnipeg. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113302/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113305-2027-01-22",
+      "title": "Winterruption: Nimi'idiwin, Handsome Tiger, Shub",
+      "shortTitle": "Winterruption: Nimi'idiwin, Handsome Tiger, Shub",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Public Domain",
+      "city": "Winnipeg",
+      "address": "633 Portage Ave",
+      "description": "Live music at Public Domain. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113305/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113304-2027-01-22",
+      "title": "Winterruption: RushHour, Kitz Willman, Ali Wan Kenobi, Homeboy Sandman",
+      "shortTitle": "Winterruption: RushHour, Kitz Willman, Ali Wan Kenobi, Homeboy Sandman",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113304/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113301-2027-01-22",
+      "title": "Winterruption: Winnipeg Pro Wrestling",
+      "shortTitle": "Winterruption: Winnipeg Pro Wrestling",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113301/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113607-2027-01-23",
+      "title": "Beethoven's Violin Concerto & Sibelius' Symphony No. 1: Daniel Raiskin, Karl Stobbe",
+      "shortTitle": "Beethoven's Violin Concerto & Sibelius' Symphony No. 1: Daniel Raiskin, Karl Stobbe",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Warm, inviting, and full of feeling—this program brings together two unforgettable works under the direction of Daniel Raiskin. At the heart of the evening is Concertmaster Karl Stobbe, who takes centre stage to perform Ludwig van Beethoven’s Violin Concerto in D major—elegant and expressive music that unfolds naturally, drawing you in with its warmth and quiet brilliance. Raiskin then leads the orchestra in Jean Sib",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113607/beethoven-s-violin-concerto-sibelius-symphony-no-1",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113488-2027-01-23",
+      "title": "Kim Mitchell, The Pumps/Orphan",
+      "shortTitle": "Kim Mitchell, The Pumps/Orphan",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Kim Mitchell is a Multi Platinum, Juno Award Winning Canadian rock icon who has sold more than 1.5 million records in Canada, earned 17 Juno Awards nominations, and, in 2021, was inducted into the Canadian Songwriters Hall of Fame in 2021.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113488",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113310-2027-01-23",
+      "title": "Winterruption: CO, Archagathus, Cloud Rat",
+      "shortTitle": "Winterruption: CO, Archagathus, Cloud Rat",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113310/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113307-2027-01-23",
+      "title": "Winterruption: Direct Hit No Damage, Strawberry Punch, Ami Cheon, Blue Hawaii",
+      "shortTitle": "Winterruption: Direct Hit No Damage, Strawberry Punch, Ami Cheon, Blue Hawaii",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Live music at Park Theatre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113307/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113313-2027-01-23",
+      "title": "Winterruption: Keri Latimer, Bill Callahan",
+      "shortTitle": "Winterruption: Keri Latimer, Bill Callahan",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "Live music at West End Cultural Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113313/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113308-2027-01-23",
+      "title": "Winterruption: Looksmaxxing, Banana Crisis, Show Pony, Sandman",
+      "shortTitle": "Winterruption: Looksmaxxing, Banana Crisis, Show Pony, Sandman",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Live music at Sidestage Winnipeg. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113308/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113311-2027-01-23",
+      "title": "Winterruption: Soda Mouse, Hallfield, Death Cassette",
+      "shortTitle": "Winterruption: Soda Mouse, Hallfield, Death Cassette",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Public Domain",
+      "city": "Winnipeg",
+      "address": "633 Portage Ave",
+      "description": "Live music at Public Domain. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113311/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113309-2027-01-23",
+      "title": "Winterruption: 「Placeholder」, Twin Mattress, Solaire",
+      "shortTitle": "Winterruption: 「Placeholder」, Twin Mattress, Solaire",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113309/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113607-2027-01-24",
+      "title": "Beethoven's Violin Concerto & Sibelius' Symphony No. 1: Daniel Raiskin, Karl Stobbe",
+      "shortTitle": "Beethoven's Violin Concerto & Sibelius' Symphony No. 1: Daniel Raiskin, Karl Stobbe",
+      "category": "Music",
+      "date": "2027-01-24",
+      "startDate": "2027-01-24",
+      "venue": "Centennial Concert Hall",
+      "city": "Winnipeg",
+      "address": "555 Main Street",
+      "description": "Warm, inviting, and full of feeling—this program brings together two unforgettable works under the direction of Daniel Raiskin. At the heart of the evening is Concertmaster Karl Stobbe, who takes centre stage to perform Ludwig van Beethoven’s Violin Concerto in D major—elegant and expressive music that unfolds naturally, drawing you in with its warmth and quiet brilliance. Raiskin then leads the orchestra in Jean Sib",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113607/beethoven-s-violin-concerto-sibelius-symphony-no-1",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2027-01-24",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2027-01-24",
+      "startDate": "2027-01-24",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113312-2027-01-24",
+      "title": "Winterruption: @canada.gov.ca",
+      "shortTitle": "Winterruption: @canada.gov.ca",
+      "category": "Music",
+      "date": "2027-01-24",
+      "startDate": "2027-01-24",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧ Real Love Winnipeg and The Uniter Speaker Series presents ✦ @canada.gov.ca LIVE with the Admin! ─────────────── ✧ ✧ ✧ ─────────────── Sunday, January 24, 2027 West End Cultural Centre Doors 1:00 pm • Show 2:00 pm ALL AGES ─────────────── ✧ ✧ ✧ ─────────────── Accessibility → reallovewpg.com/policies Information, schedule & more at www.winterruptionwpg.ca",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113312/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113449-2027-01-24",
+      "title": "Winterruption: Bill Callahan , Keri Latimer",
+      "shortTitle": "Winterruption: Bill Callahan , Keri Latimer",
+      "category": "Music",
+      "date": "2027-01-24",
+      "startDate": "2027-01-24",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧ Real Love Winnipeg and The WECC present ✦ Bill Callahan ✦ Keri Latimer ─────────────── ✧ ✧ ✧ ─────────────── Sunday, January 25, 2027 West End Cultural Centre Doors 7:00 PM • Music 7:45 PM ALL AGES ─────────────── ✧ ✧ ✧ ─────────────── Accessibility → reallovewpg.com/policies Information, schedule & more at www.winterruptionwpg.ca",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113449/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113314-2027-01-24",
+      "title": "Winterruption: LUANA MOTH, Holy Void, Habibi",
+      "shortTitle": "Winterruption: LUANA MOTH, Holy Void, Habibi",
+      "category": "Music",
+      "date": "2027-01-24",
+      "startDate": "2027-01-24",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Live music at Sidestage Winnipeg. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113314/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113449-2027-01-25",
+      "title": "Winterruption: Bill Callahan , Keri Latimer",
+      "shortTitle": "Winterruption: Bill Callahan , Keri Latimer",
+      "category": "Music",
+      "date": "2027-01-25",
+      "startDate": "2027-01-25",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧ Real Love Winnipeg and The WECC present ✦ Bill Callahan ✦ Keri Latimer ─────────────── ✧ ✧ ✧ ─────────────── Sunday, January 25, 2027 West End Cultural Centre Doors 7:00 PM • Music 7:45 PM ALL AGES ─────────────── ✧ ✧ ✧ ─────────────── Accessibility → reallovewpg.com/policies Information, schedule & more at www.winterruptionwpg.ca",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113449/winterruption",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113420-2027-01-28",
+      "title": "Paradise on Fire, The Program , Until Defeat",
+      "shortTitle": "Paradise on Fire, The Program , Until Defeat",
+      "category": "Music",
+      "date": "2027-01-28",
+      "startDate": "2027-01-28",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Thursday Jan 28 2027 at Sidestage - 700 Osborne Street Paradise on Fire The Program Until Defeat Doors 7PM Music 8PM All Ages welcome $10 in advance",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113420",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113613-2027-01-30",
+      "title": "The Gallery Sessions: Nicolas Pellerin",
+      "shortTitle": "The Gallery Sessions: Nicolas Pellerin",
+      "category": "Music",
+      "date": "2027-01-30",
+      "startDate": "2027-01-30",
+      "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
+      "city": "Portage La Prairie",
+      "address": "11 2 St NE",
+      "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113613/the-gallery-sessions",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113489-2027-01-30",
+      "title": "You Can Dance If You Want Tour: Men Without Hats, The Spoons",
+      "shortTitle": "You Can Dance If You Want Tour: Men Without Hats, The Spoons",
+      "category": "Music",
+      "date": "2027-01-30",
+      "startDate": "2027-01-30",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Men Without Hats - Nearly 40 Years ago, they told the world , “YOU CAN DANCE IF YOU WANT TO” — andd the world listened...A few years later they instructed the same planet, to go “Pop” –- and the world did! The current line up of Ivan Doroschuk (vocals),Sahara Doroschuk – Sloan (keyboards + Vocals), Sho Murray (Guitar) and veteran drummer Adrian White is a line up for the ages!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113489/you-can-dance-if-you-want-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111777-2027-01-30",
+      "title": "the lucky me tour: Hilary Duff, Lauren Spencer Smith",
+      "shortTitle": "the lucky me tour: Hilary Duff, Lauren Spencer Smith",
+      "category": "Music",
+      "date": "2027-01-30",
+      "startDate": "2027-01-30",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "the lucky me tour will celebrate the arrival of Duff’s sixth studio album, luck… or something, which includes the acclaimed new single “Roommates,” which is currently climbing at Pop & Hot AC Radio. Co-written by Duff with her husband, GRAMMY® Award-winning songwriter/producer Matthew Koma (Britney Spears, P!nk), and Brian Phillips (Alec Benjamin, blink-182) and co-produced by Koma and Phillips, the track was instant",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111777/the-lucky-me-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113035-2027-01-31",
+      "title": "Jam Night: Big Dave McLean",
+      "shortTitle": "Jam Night: Big Dave McLean",
+      "category": "Music",
+      "date": "2027-01-31",
+      "startDate": "2027-01-31",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "You can’t go wrong by coming to Big Dave McLean’s Sunday Night Jam! Doors open at 7:00pm. Show at 8:30pm.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113490-2027-01-31",
+      "title": "The Band Perry",
+      "shortTitle": "The Band Perry",
+      "category": "Music",
+      "date": "2027-01-31",
+      "startDate": "2027-01-31",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "GRAMMY, CMA, and ACM Award-winning group The Band Perry are a force unlike any other in modern Country music, captivating audiences across the globe with their Appalachian gothic storytelling and sound. Now comprised of husband-and-wife pair Kimberly Perry and Johnny Costello, the chart-topping phenomenon returned in 2025 after a nine-year hiatus and launched an electrifying new era. The Band Perry broke through with",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113490",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113221-2027-02-02",
+      "title": "Bigger Than You Think! Canada Tour: Simple Plan",
+      "shortTitle": "Bigger Than You Think! Canada Tour: Simple Plan",
+      "category": "Music",
+      "date": "2027-02-02",
+      "startDate": "2027-02-02",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "For more than two decades, SIMPLE PLAN has been one of the most culturally and commercially successful bands in rock. Their multi-platinum 2002 debut album, No Pads, No Helmets… Just Balls bore the smash singles “I’d Do Anything,” “I’m Just A Kid,” “Addicted” and “Perfect,” while subsequent hits “Welcome To My Life,” “Summer Paradise,” “Untitled (How Could This Happen To Me?),” “Shut Up!” and “What’s New Scooby-Doo?”",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113221/bigger-than-you-think-canada-tour",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113183-2027-02-05",
+      "title": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "shortTitle": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "category": "Music",
+      "date": "2027-02-05",
+      "startDate": "2027-02-05",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "February 5, 6, and 7 2027 The West End Cultural Centre Doors at 7:00 Music at 8:00 Real Love Winnipeg presents: A Tiny Lengthening of Light: Songs & Stories by John K. Samson, Christine Fellows, and Miriam Toews, and featuring Jennifer Thiessen + Leanne Zacharias! As the light starts to creep back in, the days get incrementally longer, and the cold still bites, we thought early February would be a good time to share ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113183/a-tiny-lengthening-of-light",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113491-2027-02-05",
+      "title": "Ultimate Escape: The Music of Journey",
+      "shortTitle": "Ultimate Escape: The Music of Journey",
+      "category": "Music",
+      "date": "2027-02-05",
+      "startDate": "2027-02-05",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Ultimate Escape: The Music of Journey is a stellar evening of all the best music from one of the world's top bands performed by some of Canada's leading musicians.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113491/ultimate-escape-the-music-of-journey",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113183-2027-02-06",
+      "title": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "shortTitle": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "category": "Music",
+      "date": "2027-02-06",
+      "startDate": "2027-02-06",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "February 5, 6, and 7 2027 The West End Cultural Centre Doors at 7:00 Music at 8:00 Real Love Winnipeg presents: A Tiny Lengthening of Light: Songs & Stories by John K. Samson, Christine Fellows, and Miriam Toews, and featuring Jennifer Thiessen + Leanne Zacharias! As the light starts to creep back in, the days get incrementally longer, and the cold still bites, we thought early February would be a good time to share ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113183/a-tiny-lengthening-of-light",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113183-2027-02-07",
+      "title": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "shortTitle": "A Tiny Lengthening of Light: Christine Fellows, John K. Samson, Miriam Toews",
+      "category": "Music",
+      "date": "2027-02-07",
+      "startDate": "2027-02-07",
+      "venue": "West End Cultural Centre",
+      "city": "Winnipeg",
+      "address": "586 Ellice Avenue",
+      "description": "February 5, 6, and 7 2027 The West End Cultural Centre Doors at 7:00 Music at 8:00 Real Love Winnipeg presents: A Tiny Lengthening of Light: Songs & Stories by John K. Samson, Christine Fellows, and Miriam Toews, and featuring Jennifer Thiessen + Leanne Zacharias! As the light starts to creep back in, the days get incrementally longer, and the cold still bites, we thought early February would be a good time to share ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113183/a-tiny-lengthening-of-light",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113492-2027-02-10",
+      "title": "Warrant",
+      "shortTitle": "Warrant",
+      "category": "Music",
+      "date": "2027-02-10",
+      "startDate": "2027-02-10",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "The Hollywood based WARRANT hit it big in 1989, and rose through the ranks of the LA Sunset Strip scene to the level of multiplatinum selling, chart-topping success. The band first came into the national spotlight with their debut album Dirty Rotten Filthy Stinking Rich. This album produced Radio and MTV chart toppers “Down Boys,” “Sometimes She Cries,” and the massive hit “Heaven” which reached #1 in Rolling Stone a",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113492",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113499-2027-02-12",
+      "title": "Dreamer - The Supertramp Experience",
+      "shortTitle": "Dreamer - The Supertramp Experience",
+      "category": "Music",
+      "date": "2027-02-12",
+      "startDate": "2027-02-12",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "DREAMER - The Supertramp Experience is the worlds most authentic tribute to Supertramp! Performing songs from the 'Crime of the Century' Album, plus all of Supertramps biggest hits 'Give a Little Bit', 'The Logical Song' 'Take the Long Way Home' 'Breakfast in America' and more!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113499/dreamer-the-supertramp-experience",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113498-2027-02-12",
+      "title": "Dremer - The Supertramp Experience",
+      "shortTitle": "Dremer - The Supertramp Experience",
+      "category": "Music",
+      "date": "2027-02-12",
+      "startDate": "2027-02-12",
+      "venue": "Belle's Kitchen + Music Hall",
+      "city": "Winnipeg",
+      "address": "1212 Nairn Avenue",
+      "description": "DREAMER - The Supertramp Experience is the worlds most authentic tribute to Supertramp! Performing songs from the 'Crime of the Century' Album, plus all of Supertramps biggest hits 'Give a Little Bit', 'The Logical Song' 'Take the Long Way Home' 'Breakfast in America' and more!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113498/dremer-the-supertramp-experience",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113249-2027-02-12",
+      "title": "Korean Lunar New Year Celebration 2027: Winnipeg KPop City: EION",
+      "shortTitle": "Korean Lunar New Year Celebration 2027: Winnipeg KPop City: EION",
+      "category": "Music",
+      "date": "2027-02-12",
+      "startDate": "2027-02-12",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "The ultimate Lunar New Year gift for 2027 History is officially in the making! The professional South Korean K-pop group EION is heading to Winnipeg, becoming the first-ever K-pop boy group to perform here! Show: 4:30 pm Doors: 3:00 pm All Ages",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113249/korean-lunar-new-year-celebration-2027-winnipeg-kpop-city",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113229-2027-02-13",
+      "title": "Dexter and the Moonrocks, Return to Dust",
+      "shortTitle": "Dexter and the Moonrocks, Return to Dust",
+      "category": "Music",
+      "date": "2027-02-13",
+      "startDate": "2027-02-13",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Hailing from West Texas, Dexter and The Moonrocks have carved out a sound all their own, blending country and western roots with gritty grunge and alternative rock. Dubbed “Western Space Grunge,” their genre-bending sound has built the band a rapidly growing following with breakout tracks like Couch, Sad in Carolina and Ritalin. Known for bringing raw energy and emotion to their live shows, Dexter and The Moonrocks a",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113229",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113250-2027-02-16",
+      "title": "Do You Need To Be Entertained? The Tour: Valley, The Hits",
+      "shortTitle": "Do You Need To Be Entertained? The Tour: Valley, The Hits",
+      "category": "Music",
+      "date": "2027-02-16",
+      "startDate": "2027-02-16",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Live music at Park Theatre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113250/do-you-need-to-be-entertained-the-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113276-2027-02-17",
+      "title": "Mariel Buckley",
+      "shortTitle": "Mariel Buckley",
+      "category": "Music",
+      "date": "2027-02-17",
+      "startDate": "2027-02-17",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "MARIEL BUCKLEY w/ Special Guests Doors: 7pm Show: 8pm",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113276",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111834-2027-02-18",
+      "title": "Glass Reflections: The Hours: Manitoba Chamber Orchestra, Simone Dinnerstein, Anne Manson",
+      "shortTitle": "Glass Reflections: The Hours: Manitoba Chamber Orchestra, Simone Dinnerstein, Anne Manson",
+      "category": "Music",
+      "date": "2027-02-18",
+      "startDate": "2027-02-18",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "Part one of a two-concert tribute marking Philip Glass’s 90th year. A celebration of the contemporary canon, revisiting repertoire from the MCO’s acclaimed 2012 recording that helped define the orchestra’s artistic identity. Philip Glass Suite from The Hours Philip Glass Symphony No. 3 Subscription packages of 8 or 6 tickets are now on sale at early bird prices – 20-25% off our regular price – for a limited time! Sub",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111834/glass-reflections-the-hours",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113277-2027-02-18",
+      "title": "Grunge for Heart: A Heart & Stroke Foundation Benefit Concert: The Bloodshots, Aneurysm: A Tribute to Nirvana",
+      "shortTitle": "Grunge for Heart: A Heart & Stroke Foundation Benefit Concert: The Bloodshots, Aneurysm: A Tribute to Nirvana",
+      "category": "Music",
+      "date": "2027-02-18",
+      "startDate": "2027-02-18",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Doors 7PM Music 8PM All Ages - On Sale Soon *Donation tickets graciously accepted if you are unable to attend but would like to help out",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113277/grunge-for-heart-a-heart-stroke-foundation-benefit-concert",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113230-2027-02-18",
+      "title": "St. Patrick's Day Tour 2027: Dropkick Murphys, Home Front, Spiritual Cramp",
+      "shortTitle": "St. Patrick's Day Tour 2027: Dropkick Murphys, Home Front, Spiritual Cramp",
+      "category": "Music",
+      "date": "2027-02-18",
+      "startDate": "2027-02-18",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Dropkick Murphys proudly remain Boston’s rock ‘n’ roll underdogs turned champions. Since 1996, the boys have created the kind of music that’s meant to be chanted at last call, in packed arenas, and during the fourth quarter, third period, or ninth inning of a comeback rally. Their celebrated discography includes four consecutive Billboard top 10 album debuts (Turn Up That Dial, 11 Short Stories Of Pain & Glory, Signe",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113230/st-patrick-s-day-tour-2027",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113500-2027-02-18",
+      "title": "The Legendary Life of Tom Petty: Clayton Bellamy",
+      "shortTitle": "The Legendary Life of Tom Petty: Clayton Bellamy",
+      "category": "Music",
+      "date": "2027-02-18",
+      "startDate": "2027-02-18",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Featuring Clayton Bellamy, this high energy multi-media concert experience celebrate one of rock's most iconic songwriters. From 'American Girl' to 'Learning to Fly', audiences are taken on a journey through Petty's rise from Florida roots to global legend. this show blends world-class musicianship, storytelling and visuals to bring Petty's timeless hits to life.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113500/the-legendary-life-of-tom-petty",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113501-2027-02-19",
+      "title": "Revisiting Creedence",
+      "shortTitle": "Revisiting Creedence",
+      "category": "Music",
+      "date": "2027-02-19",
+      "startDate": "2027-02-19",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "REVISTING CREEDENCE delivers a hit-after-hit live experience that cannot be replicated anywhere in the world. Dan McGuinness, Kurt Griffey, and Ron Wikso spent years performing CCR's legendary catalog as members of Creedence Clearwater Revisited (the touring band led by Creedence's own original rhythm section, Rock & Roll Hall of Famers Stu Cook (bass) and Doug “Cosmo” Clifford-drums) Joined by Mick Mahan, who record",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113501/revisiting-creedence",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113231-2027-02-19",
+      "title": "St. Patrick's Day Tour 2027: Dropkick Murphys, Home Front, Spirital Cramp",
+      "shortTitle": "St. Patrick's Day Tour 2027: Dropkick Murphys, Home Front, Spirital Cramp",
+      "category": "Music",
+      "date": "2027-02-19",
+      "startDate": "2027-02-19",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Dropkick Murphys proudly remain Boston’s rock ‘n’ roll underdogs turned champions. Since 1996, the boys have created the kind of music that’s meant to be chanted at last call, in packed arenas, and during the fourth quarter, third period, or ninth inning of a comeback rally. Their celebrated discography includes four consecutive Billboard top 10 album debuts (Turn Up That Dial, 11 Short Stories Of Pain & Glory, Signe",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113231/st-patrick-s-day-tour-2027",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113251-2027-02-21",
+      "title": "Eluveitie, NiNi, Illumishade",
+      "shortTitle": "Eluveitie, NiNi, Illumishade",
+      "category": "Music",
+      "date": "2027-02-21",
+      "startDate": "2027-02-21",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Doors 7pm - Music 8pm All Ages welcome",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113251",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113503-2027-02-23",
+      "title": "The Lost Tour: Phoebe Bridgers, Paper Wings",
+      "shortTitle": "The Lost Tour: Phoebe Bridgers, Paper Wings",
+      "category": "Music",
+      "date": "2027-02-23",
+      "startDate": "2027-02-23",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Live music at Canada Life Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113503/the-lost-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111835-2027-02-24",
+      "title": "Glass Reflections: The Seasons: Manitoba Chamber Orchestra, Kerson Leong, Anne Manson",
+      "shortTitle": "Glass Reflections: The Seasons: Manitoba Chamber Orchestra, Kerson Leong, Anne Manson",
+      "category": "Music",
+      "date": "2027-02-24",
+      "startDate": "2027-02-24",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "The second part of our Philip Glass celebration features the return of one of Canada’s leading violinists in the sweeping lyricism and driving momentum of the Violin Concerto No. 2, bringing The American Four Seasons vividly to life. Arvo Pärt Summa Arvo Pärt Cantus in Memoriam Benjamin Britten Tarik O’Regan Triptych: III. From Heaven Distilled a Clemency Philip Glass Violin Concerto No. 2, The American Four Seasons ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111835/glass-reflections-the-seasons",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-02-26",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-02-26",
+      "startDate": "2027-02-26",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113502-2027-02-26",
+      "title": "The Great Canadian Roadtrip: Doc Walker, Michelle Wright, Jason McCoy",
+      "shortTitle": "The Great Canadian Roadtrip: Doc Walker, Michelle Wright, Jason McCoy",
+      "category": "Music",
+      "date": "2027-02-26",
+      "startDate": "2027-02-26",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "The Great Canadian Road Trip tour brings together three of Canada’s most celebrated country music icons for an unforgettable evening of stories, songs, and shared memories. Featuring legendary performers Doc Walker, Jason McCoy, and Michelle Wright, the tour offers audiences a rare and intimate experience that goes beyond the music. Fans will hear the personal stories and inspirations behind beloved hits while enjoyi",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113502/the-great-canadian-roadtrip",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113450-2027-02-26",
+      "title": "The Ranger System Single Release Show: The Ranger System, Mari Padeanu, Jordie Ouellet",
+      "shortTitle": "The Ranger System Single Release Show: The Ranger System, Mari Padeanu, Jordie Ouellet",
+      "category": "Music",
+      "date": "2027-02-26",
+      "startDate": "2027-02-26",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "Real Love Winnipeg presents... ••• The Ranger System \"SHINE\" Single Release •• Mari Padeanu •• Jordie Ouellet ••••••••••••••••••••••••••••••• Sidestage Friday, February 26, 2027 Doors at 7:00 • Music at 8:00 All Ages Welcome",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113450/the-ranger-system-single-release-show",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-02-27",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-02-27",
+      "startDate": "2027-02-27",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113252-2027-02-27",
+      "title": "Who’s The Illest!? Top 16 Hip Hop Dance Battle: GeNie Baffoe, DJ ILLJAY2, MC Jon Surla",
+      "shortTitle": "Who’s The Illest!? Top 16 Hip Hop Dance Battle: GeNie Baffoe, DJ ILLJAY2, MC Jon Surla",
+      "category": "Music",
+      "date": "2027-02-27",
+      "startDate": "2027-02-27",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Doors 7:30 Show 8pm The iLLest After Party to follow until 12am Featuring GeNie Baffoe, DJ ILLJAY2 and MC Jon Surla Winnipeg’s flagship street-dance battle is officially back. WHO’S THE ILLEST!? brings together 16 hand-picked dancers from Manitoba and beyond for an explosive night of one-on-one freestyle Hip Hop battles. Since September 2026, dancers have been competing through a rigorous points-based qualifying seri",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113252/who-s-the-illest-top-16-hip-hop-dance-battle",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113222-2027-02-28",
+      "title": "A Matter of Time Canada Tour: Air Supply, Glass Tiger",
+      "shortTitle": "A Matter of Time Canada Tour: Air Supply, Glass Tiger",
+      "category": "Music",
+      "date": "2027-02-28",
+      "startDate": "2027-02-28",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Continuing to make musical history with every sold-out performance around the world, legendary pop duo Air Supply is riding the wave of an eventful banner year with concerts across North America, Australia, South America, Europe and Asia, and are now coming to Winnipeg in 2027. Add in a biopic in the works, an impending Star on the Hollywood Walk of Fame and – brace yourselves, devoted Airheads – A Matter of Time, th",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113222/a-matter-of-time-canada-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113513-2027-03-02",
+      "title": "The Irish Rovers",
+      "shortTitle": "The Irish Rovers",
+      "category": "Music",
+      "date": "2027-03-02",
+      "startDate": "2027-03-02",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Irish Rovers fans can look forward to a classic Rovers concert already set to be memorable for the 2027 tour—a night packed with hits, the latest Rovers material, lots of laughs and colourful stories from more than six decades of roving.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113513",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113514-2027-03-05",
+      "title": "Last Night on Earth Tour: Finger Eleven",
+      "shortTitle": "Last Night on Earth Tour: Finger Eleven",
+      "category": "Music",
+      "date": "2027-03-05",
+      "startDate": "2027-03-05",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Finger Eleven have earned their place as one of Canada’s best-selling rock bands and one of its most powerful live acts. Their self-titled breakthrough album went Platinum in Canada and Gold in the US, driven by the hit “One Thing.” Their 2007 album, Them vs. You vs. Me, launched the single “Paralyzer,” setting radio records in the US, peaking at #1 internationally across multiple formats and going 5x Platinum, also ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113514/last-night-on-earth-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113335-2027-03-11",
+      "title": "A Night of Stories & Music: Tom Morella",
+      "shortTitle": "A Night of Stories & Music: Tom Morella",
+      "category": "Music",
+      "date": "2027-03-11",
+      "startDate": "2027-03-11",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "Tom Morello: A Night of Stories & Music. Rock God. Justice fighter. Rabble-rouser. Ivy Leaguer. An American renegade and fearless truth teller. Rage Against the Machine's guitar virtuoso, Tom Morello, is many things; but perhaps, he himself, sums it up best: a one-man revolution. For the first time ever, hear Morello fuse the deeply personal with the political in a rapturous, badass, one-man show that skillfully bala",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113335/a-night-of-stories-music",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113232-2027-03-13",
+      "title": "April Wine",
+      "shortTitle": "April Wine",
+      "category": "Music",
+      "date": "2027-03-13",
+      "startDate": "2027-03-13",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Canadian rock band April Wine is returning to the Burton Cummings Theatre Saturday, March 13, 2027. Formed in 1969 and originally based in Halifax, Nova Scotia, April Wine rose to international success in the 1970s and 1980s, selling more than 20 million albums worldwide. April Wine’s extensive discography includes numerous gold and platinum-selling albums and hits including “Roller,” “I Like to Rock,” “You Could Hav",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113232",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113087-2027-03-13",
+      "title": "Peter Bernstein",
+      "shortTitle": "Peter Bernstein",
+      "category": "Music",
+      "date": "2027-03-13",
+      "startDate": "2027-03-13",
+      "venue": "Berney Theatre",
+      "city": "Winnipeg",
+      "address": "123 Doncaster St, Asper Jewish Community Campus",
+      "description": "Mar 13/14, 2027, Berney Theatre– Master guitarist PETER BERNSTEIN has forged an enviable career path over the past thirty years as a first-call player with a who’s-who of jazz luminaries, and as a member of the powerhouse organ trio with Larry Goldings and Bill Stewart. Winnipeg audiences will hear his “feather-light touch, encyclopedic knowledge of chords and ability to play standards like he’s inventing them on the",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113087",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113087-2027-03-14",
+      "title": "Peter Bernstein",
+      "shortTitle": "Peter Bernstein",
+      "category": "Music",
+      "date": "2027-03-14",
+      "startDate": "2027-03-14",
+      "venue": "Berney Theatre",
+      "city": "Winnipeg",
+      "address": "123 Doncaster St, Asper Jewish Community Campus",
+      "description": "Mar 13/14, 2027, Berney Theatre– Master guitarist PETER BERNSTEIN has forged an enviable career path over the past thirty years as a first-call player with a who’s-who of jazz luminaries, and as a member of the powerhouse organ trio with Larry Goldings and Bill Stewart. Winnipeg audiences will hear his “feather-light touch, encyclopedic knowledge of chords and ability to play standards like he’s inventing them on the",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113087",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113223-2027-03-14",
+      "title": "The Red Clay Strays, The Bends",
+      "shortTitle": "The Red Clay Strays, The Bends",
+      "category": "Music",
+      "date": "2027-03-14",
+      "startDate": "2027-03-14",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Hailing from Mobile, Ala., The Red Clay Strays have built a distinctive sound blending rock and roll, blues, country and soul. The six-member band first broke through with their 2022 debut album Moment of Truth, followed by 2024’s acclaimed Made By These Moments and the 3x RIAA Platinum-certified No. 1 hit “Wondering Why.” Their rise has earned them a growing list of accolades, including the Americana Music Honors & ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113223",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113233-2027-03-17",
+      "title": "Living In The Light Tour: Tommy Emmanuel, CGP, Molly Tuttle",
+      "shortTitle": "Living In The Light Tour: Tommy Emmanuel, CGP, Molly Tuttle",
+      "category": "Music",
+      "date": "2027-03-17",
+      "startDate": "2027-03-17",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Hailed as “one of the best acoustic guitarists in the world” by NPR’s World Cafe, Tommy Emmanuel got his start at the age of six, when he first began touring his native Australia with his family’s band. As a teenager, he earned a reputation as a highly sought after sideman and session player, and by his early twenties, Emmanuel was playing on chart-topping hits and performing with acts like Air Supply and Men at Work",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113233/living-in-the-light-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111836-2027-03-17",
+      "title": "Sky Dances: Manitoba Chamber Orchestra, V.J. Sparvier-Wells",
+      "shortTitle": "Sky Dances: Manitoba Chamber Orchestra, V.J. Sparvier-Wells",
+      "category": "Music",
+      "date": "2027-03-17",
+      "startDate": "2027-03-17",
+      "venue": "Event Space at The Forks",
+      "city": "Winnipeg",
+      "address": "1 Forks Market Road",
+      "description": "An immersive evening where music, movement, and memory come together through the work of Cree artist V.J. Sparvier-Wells. Blending flute, hoop dance, and chamber orchestra, this program draws on the sounds, landscapes, and experiences of the Prairies. V. J. Sparvier-Wells Concerto for Hoop Dancer and Orchestra Connor Chee Concerto for Flute and Orchestra Jonny Greenwood Suite from There Will Be Blood Subscription pac",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111836/sky-dances",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113614-2027-03-19",
+      "title": "The Gallery Sessions: Ryan Young",
+      "shortTitle": "The Gallery Sessions: Ryan Young",
+      "category": "Music",
+      "date": "2027-03-19",
+      "startDate": "2027-03-19",
+      "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
+      "city": "Portage La Prairie",
+      "address": "11 2 St NE",
+      "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113614/the-gallery-sessions",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113253-2027-03-20",
+      "title": "Private Lives Tour: Death From Above 1979",
+      "shortTitle": "Private Lives Tour: Death From Above 1979",
+      "category": "Music",
+      "date": "2027-03-20",
+      "startDate": "2027-03-20",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Doors 7 pm Music 8 pm Death From Above 1979 are a powerhouse two-piece from Toronto known for their explosive mix of bass, drums, and raw energy. Formed by Jesse F. Keeler and Sebastien Grainger, the band built a cult following with their debut album You’re a Woman, I’m a Machine, delivering a massive sound that hits like a full band despite being just two members. Blending elements of dance-punk, noise rock, and ind",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113253/private-lives-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113234-2027-03-20",
+      "title": "The Northern Chaos Tour: Theory Of A Deadman, Mammoth",
+      "shortTitle": "The Northern Chaos Tour: Theory Of A Deadman, Mammoth",
+      "category": "Music",
+      "date": "2027-03-20",
+      "startDate": "2027-03-20",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Theory Of A Deadman have blazed their own path as one of the most unapologetic forces in the rock world today with several multi-platinum hits, albums and sold out shows worldwide. Combining witty, candid songwriting with incontrovertible riffs and melodic choruses, the Canadian band – comprised of Tyler Connolly, Dean Back, Dave Brenner and Joe Dandeneau – has transcended the zeitgeist, persisting as a multi-faceted",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113234/the-northern-chaos-tour",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113399-2027-04-01",
+      "title": "Ruby Waters",
+      "shortTitle": "Ruby Waters",
+      "category": "Music",
+      "date": "2027-04-01",
+      "startDate": "2027-04-01",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Raised in small-town Ontario and now living in B.C., Ruby Waters got her start busking in Toronto, where her whiskey-soaked voice and infectious melodies first drew attention. Today, the JUNO-nominated artist is known for soulful alt-pop that pairs candid storytelling with the raw feelings of late nights, love, lust and existential malaise. Her latest single, “6 Feet Under,” builds on that signature honesty with warm",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113399",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113254-2027-04-03",
+      "title": "The Calling Hours World Tour: Tyler Hilton, Max Bartos",
+      "shortTitle": "The Calling Hours World Tour: Tyler Hilton, Max Bartos",
+      "category": "Music",
+      "date": "2027-04-03",
+      "startDate": "2027-04-03",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Note: This event was previously scheduled for Thursday, September 24, 2026. All previously purchased tickets will remain valid and honoured for the new date. From portraying Elvis Presley in Walk the Line and garnering a cult following as musician Chris Keller on the CW hit TV show One Tree Hill, to writing and touring with the likes of Taylor Swift, Lady Antebellum and Joe Cocker, Tyler Hilton has enjoyed an award-w",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113254/the-calling-hours-world-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113459-2027-04-04",
+      "title": "JUNO Awards After Party",
+      "shortTitle": "JUNO Awards After Party",
+      "category": "Music",
+      "date": "2027-04-04",
+      "startDate": "2027-04-04",
+      "venue": "Pyramid Cabaret",
+      "city": "Winnipeg",
+      "address": "176 Fort Street",
+      "description": "The party doesn't stop when the Awards have been handed out. Celebrate Canadian music long into the night at the official JUNO Awards After Party in support of MusiCounts.⁠ ⁠ Early bird tickets are on sale now at ticketmaster.ca/junos⁠ ⁠ Proceeds go towards the MusiCounts School Music Funding programs, empowering the next generation of talented Canadian artists and industry professionals. This event is 19+.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113459/juno-awards-after-party",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113460-2027-04-04",
+      "title": "The 2027 JUNO Awards: Carly Rae Jepseon, Angine de Poitrine, Our Lady Peace",
+      "shortTitle": "The 2027 JUNO Awards: Carly Rae Jepseon, Angine de Poitrine, Our Lady Peace",
+      "category": "Music",
+      "date": "2027-04-04",
+      "startDate": "2027-04-04",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Canada’s Biggest Night in Music Winnipeg, be part of the moment! The JUNO Awards, hosted by Carly Rae Jepsen , returns to Canada Life Centre on Sunday, April 4th, uniting fans for Canada’s Biggest Night in Music. Find your spot in the crowd and experience a night packed with live performances from Angine de Poitrine and Canadian Music Hall of Fame Inductees, Our Lady Peace . Be there when it happens. Tickets for the ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113460/the-2027-juno-awards",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113020-2027-04-05",
+      "title": "Pullin' Out: The Farewell Tour: Wheeler Walker Jr.",
+      "shortTitle": "Pullin' Out: The Farewell Tour: Wheeler Walker Jr.",
+      "category": "Music",
+      "date": "2027-04-05",
+      "startDate": "2027-04-05",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Whatever you do, don’t you dare tell Wheeler Walker Jr. who he is or what he does. “I don’t play by the rules,” says the no-nonsense, straight-talking musician who ever since his chart-topping debut album, 2016’s Redneck Shit, has been giving the proverbial middle finger to anyone who doubts him. “I don’t want people to tell me what the fuck to do. I’m not a one-trick pony,” says the man who has already notched a gol",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113020/pullin-out-the-farewell-tour",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113400-2027-04-06",
+      "title": "Angine de Poitrine",
+      "shortTitle": "Angine de Poitrine",
+      "category": "Music",
+      "date": "2027-04-06",
+      "startDate": "2027-04-06",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Tickets: $44.50–$69.50 · On sale October 30 at 10 a.m. The Québec duo Angine de Poitrine returns to Winnipeg after making waves in 2026 and delivering an unforgettable Friday night performance on Big Blue @ Night at Folk Fest. The masked performers—Khn de Poitrine on microtonal guitar and bass, and Klek de Poitrine on drums—combine intricate, hypnotic math-rock with the theatrical flair of performance art. Their over",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113400",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113400-2027-04-07",
+      "title": "Angine de Poitrine",
+      "shortTitle": "Angine de Poitrine",
+      "category": "Music",
+      "date": "2027-04-07",
+      "startDate": "2027-04-07",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Tickets: $44.50–$69.50 · On sale October 30 at 10 a.m. The Québec duo Angine de Poitrine returns to Winnipeg after making waves in 2026 and delivering an unforgettable Friday night performance on Big Blue @ Night at Folk Fest. The masked performers—Khn de Poitrine on microtonal guitar and bass, and Klek de Poitrine on drums—combine intricate, hypnotic math-rock with the theatrical flair of performance art. Their over",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113400",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-04-07",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-04-07",
+      "startDate": "2027-04-07",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111837-2027-04-07",
+      "title": "Tilting at Windmills: Manitoba Chamber Orchestra, Vincent Lauzer, Aisslinn Nosky",
+      "shortTitle": "Tilting at Windmills: Manitoba Chamber Orchestra, Vincent Lauzer, Aisslinn Nosky",
+      "category": "Music",
+      "date": "2027-04-07",
+      "startDate": "2027-04-07",
+      "venue": "Crescent Arts Centre",
+      "city": "Winnipeg",
+      "address": "525 Wardlaw Avenue",
+      "description": "A program rooted in musical storytelling, featuring recorder virtuoso Vincent Lauzer. From battlefield drama to literary adventure and Celtic evocation to contemporary reflection, this concert reveals the Baroque as vivid narrative theatre, rich with character and imagination. Presented with the Winnipeg Baroque Festival H. I. F. Biber Battalia à 10 Vivian Fung Baroque Melting (MCO commission reprise) Crispin Ward Ce",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111837/tilting-at-windmills",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113451-2027-04-10",
+      "title": "Vlad Holiday",
+      "shortTitle": "Vlad Holiday",
+      "category": "Music",
+      "date": "2027-04-10",
+      "startDate": "2027-04-10",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Real Love Winnipeg presents... ••• Vlad Holiday •• with guests ••••••••••••••••••••••••••••••• The Handsome Daughter April 10, 2027 Doors at 7:30 • Music at 8:30 All Ages ••••••••••••••••••••••••••••••• @reallovewpg",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113451",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113160-2027-04-17",
+      "title": "Bruce Cockburn",
+      "shortTitle": "Bruce Cockburn",
+      "category": "Music",
+      "date": "2027-04-17",
+      "startDate": "2027-04-17",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "With a career spanning four decades, Cockburn has established himself as one of Canada’s most celebrated singer-songwriters and guitarists. His music draws from folk, rock, jazz and worldbeat, shaped by travels around the globe and lifelong activism and a commitment to social and environmental causes. Cockburn’s new album, The Blood of Others, arrives October 16, 2026, paying tribute to the songs that shaped him. Doo",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113160",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113224-2027-04-19",
+      "title": "A Perfect Circle, Puscifer",
+      "shortTitle": "A Perfect Circle, Puscifer",
+      "category": "Music",
+      "date": "2027-04-19",
+      "startDate": "2027-04-19",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Formed in 1999 by Billy Howerdel and Maynard James Keenan, A Perfect Circle has released four albums throughout their career while holding the distinction of having the highest-charting debut rock album at the time, Mer de Noms (2000). The collection, which boasted ever popular singles “Judith” and “3 Libras,” set a significant milestone for alternative and hard rock. Over their 25-plus-year career, they have release",
+      "tags": [
+        "Music",
+        "Sold out"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113224",
+      "imported": true,
+      "soldOut": true
+    },
+    {
+      "id": "mbmusic-113615-2027-04-24",
+      "title": "The Gallery Sessions: Tragedy Ann",
+      "shortTitle": "The Gallery Sessions: Tragedy Ann",
+      "category": "Music",
+      "date": "2027-04-24",
+      "startDate": "2027-04-24",
+      "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
+      "city": "Portage La Prairie",
+      "address": "11 2 St NE",
+      "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113615/the-gallery-sessions",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113494-2027-05-07",
+      "title": "Hello Fiasco, WHY",
+      "shortTitle": "Hello Fiasco, WHY",
+      "category": "Music",
+      "date": "2027-05-07",
+      "startDate": "2027-05-07",
+      "venue": "Sidestage Winnipeg",
+      "city": "Winnipeg",
+      "address": "700 Osborne St.",
+      "description": "HELLO FIASCO and WHY will share the stage at SIDESTAGE in Winnipeg Friday MAY 7th . Advance Tickets: $20 . At Door: $25.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113494",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-05-19",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-05-19",
+      "startDate": "2027-05-19",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-111838-2027-05-19",
+      "title": "Vox Sacra: Manitoba Chamber Orchestra, Andriana Chuchman, Cameron Shahbazi, Anne Manson",
+      "shortTitle": "Vox Sacra: Manitoba Chamber Orchestra, Andriana Chuchman, Cameron Shahbazi, Anne Manson",
+      "category": "Music",
+      "date": "2027-05-19",
+      "startDate": "2027-05-19",
+      "venue": "Within the walls of the St. Boniface Cathedral",
+      "city": "Winnipeg",
+      "address": "180 Avenue De La Cathedrale",
+      "description": "Set within the ruins of St. Boniface Cathedral, this season finale features Winnipeg’s own Andriana Chuchman in a homecoming performance alongside Persian-Canadian countertenor Cameron Shahbazi. Together, they bring Pergolesi’s emotionally charged Stabat Mater into dramatic relief. Giovanni Battista Pergolesi Stabat Mater Subscription packages of 8 or 6 tickets are now on sale at early bird prices – 20-25% off our re",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111838/vox-sacra",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113516-2027-06-12",
+      "title": "Rumours - The Ultimate Fleetwood Mac Tribute Show",
+      "shortTitle": "Rumours - The Ultimate Fleetwood Mac Tribute Show",
+      "category": "Music",
+      "date": "2027-06-12",
+      "startDate": "2027-06-12",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "RUMOURS, The Ultimate Fleetwood Mac Tribute Show VaughnCo Entertainment is proud to present “Rumours” The Ultimate Fleetwood Mac tribute show based in Los Angeles, California. The group recreates the legendary band in its youthful heyday from 1975-1979. “It’s been said imitation is the sincerest form of flattery. I say THANK YOU!”- Richard Dashut Record Producer - Fleetwood Mac albums including Rumours, Tusk, Live Mi",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113516/rumours-the-ultimate-fleetwood-mac-tribute-show",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113118-2027-06-18",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-06-18",
+      "startDate": "2027-06-18",
+      "venue": "SMITH Restaurant",
+      "city": "Winnipeg",
+      "address": "75 Forks Market Road",
+      "description": "Live music at SMITH Restaurant. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113118",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113235-2027-06-24",
+      "title": "Beatlemania: The Liverpool 4",
+      "shortTitle": "Beatlemania: The Liverpool 4",
+      "category": "Music",
+      "date": "2027-06-24",
+      "startDate": "2027-06-24",
+      "venue": "Burton Cummings Theatre",
+      "city": "Winnipeg",
+      "address": "364 Smith St.",
+      "description": "Travel Through Time With The Beatles! From the electrifying Ed Sullivan debut to the soul-stirring Let It Be, The Liverpool 4 takes you on a magical journey through every iconic era of The Beatles’ legendary career. Experience the unforgettable hits live on stage — delivered with the same energy, impeccable musicianship, showmanship, fun, and cheeky humour that made the Fab Four a global sensation. The Liverpool 4 — ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113235/beatlemania",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113433-2027-07-01",
+      "title": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "shortTitle": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "category": "Music",
+      "date": "2027-07-01",
+      "startDate": "2027-07-01",
+      "venue": "Selo Ukrainia",
+      "city": "Dauphin",
+      "address": "",
+      "description": "Live music at Selo Ukrainia. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113433/dauphin-s-countryfest",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113433-2027-07-02",
+      "title": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "shortTitle": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "category": "Music",
+      "date": "2027-07-02",
+      "startDate": "2027-07-02",
+      "venue": "Selo Ukrainia",
+      "city": "Dauphin",
+      "address": "",
+      "description": "Live music at Selo Ukrainia. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113433/dauphin-s-countryfest",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113433-2027-07-03",
+      "title": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "shortTitle": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "category": "Music",
+      "date": "2027-07-03",
+      "startDate": "2027-07-03",
+      "venue": "Selo Ukrainia",
+      "city": "Dauphin",
+      "address": "",
+      "description": "Live music at Selo Ukrainia. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113433/dauphin-s-countryfest",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113433-2027-07-04",
+      "title": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "shortTitle": "Dauphin’s Countryfest : Nate Smith, Kip Moore, Barenaked Ladies , Riley Green",
+      "category": "Music",
+      "date": "2027-07-04",
+      "startDate": "2027-07-04",
+      "venue": "Selo Ukrainia",
+      "city": "Dauphin",
+      "address": "",
+      "description": "Live music at Selo Ukrainia. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113433/dauphin-s-countryfest",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113225-2027-07-10",
+      "title": "Greta Van Fleet, Portugal The Man, Sun Room",
+      "shortTitle": "Greta Van Fleet, Portugal The Man, Sun Room",
+      "category": "Music",
+      "date": "2027-07-10",
+      "startDate": "2027-07-10",
+      "venue": "Canada Life Centre",
+      "city": "Winnipeg",
+      "address": "345 Graham Avenue",
+      "description": "Since 2012, the mission of music has been Greta Van Fleet’s compass and horizon, sending them around the world and back again. They went from playing dive bars and clubs in their native Michigan to arenas and stadiums. They canvassed the globe, lived beyond their own imagination, and returned awake to the world. All of that time, travel, and triumph subconsciously shaped and strengthened the bond between the quartet:",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113225",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113255-2027-08-21",
+      "title": "Dadstock 2027",
+      "shortTitle": "Dadstock 2027",
+      "category": "Music",
+      "date": "2027-08-21",
+      "startDate": "2027-08-21",
+      "venue": "Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne Street",
+      "description": "Four bands, One stage and a full night celebrating the music of: LINKIN PARK LIMP BIZKIT STAIND OUR LADY PEACE If these bands lived in your CD binder, this night is for you. Come sing along, get loud and relive some of the best rock from the late ’90s and early 2000s. Party on. Rock hard. Nap later. Doors at 7:00 PM Show at 8:00 PM Early Bird: $15 Advance: $20 Door: $30",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113255/dadstock-2027",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113119-2027-11-06",
+      "title": "Mommy, Daddy",
+      "shortTitle": "Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-11-06",
+      "startDate": "2027-11-06",
+      "venue": "Kevin’s Bistro",
+      "city": "Winnipeg",
+      "address": "141 Bannatyne",
+      "description": "Live music at Kevin’s Bistro. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113119",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-51229-2031-09-22",
+      "title": "Julien Desaulniers",
+      "shortTitle": "Julien Desaulniers",
+      "category": "Music",
+      "date": "2031-09-22",
+      "startDate": "2031-09-22",
+      "venue": "Tavern United Bell MTS Centre",
+      "city": "Winnipeg",
+      "address": "260 Hargrave St.",
+      "description": "Live music at Tavern United Bell MTS Centre. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/51229",
+      "imported": true,
+      "soldOut": false
+    }
+  ],
+  "discovered": 209,
+  "failures": 1,
+  "duplicates": 1,
+  "lastSuccess": "2026-12-07T13:21:19.567Z"
+}
