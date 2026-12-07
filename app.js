@@ -53,7 +53,16 @@
   function manualEvents() { try { const data = JSON.parse(localStorage.getItem(manualKey) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
   const syncKey = 'evoke.importedEvents.v3';
   let snapshot; try { snapshot=JSON.parse(localStorage.getItem(syncKey)||'null'); } catch {}
-  const normalizeImported = e => ({...e,image: /^https:\/\/www\.manitobamusic\.com\//.test(e.image||'') ? e.image : (e.id==='swmm-2026'?'assets/swmm-2026.svg':image('photo-1516280440614-37939bbacd81')),tags:Array.isArray(e.tags)?e.tags:['Music','Live']});
+  const coverKinds = ['classical','jazz','country','rock','holiday','karaoke','folk','electronic','festival','art','film','community','music'];
+  function coverKind(e) {
+    const t = (e.title || '').toLowerCase();
+    const rules = [['classical',/symphony|orchestra|chamber|candlelight|classical|quartet/],['jazz',/jazz|swing|blues/],['country',/country|cowboy|honky tonk/],['rock',/rock|punk|hardcore|metal|emo/],['karaoke',/karaoke|open mic|sing.along|choir/],['holiday',/christmas|holiday|winter classic|season/],['folk',/folk|acoustic|songwriter/],['electronic',/\bdj\b|electronic|dance/],['festival',/festival|showcase|conference/]];
+    return rules.find(([k,r])=>r.test(t))?.[0] || (coverKinds.includes((e.category||'').toLowerCase()) ? e.category.toLowerCase() : 'music');
+  }
+  const fallbackCover = e => 'assets/covers/'+coverKind(e)+'.svg';
+  const normalizeImported = e => ({...e,image: /^https:\/\/www\.manitobamusic\.com\//.test(e.image||'') ? e.image : (e.id==='swmm-2026'?'assets/swmm-2026.svg':fallbackCover(e)),tags:Array.isArray(e.tags)?e.tags:['Music','Live']});
+  document.addEventListener('error', ev => { const img=ev.target; if(img.tagName==='IMG' && img.dataset.fallback && !img.dataset.retried){img.dataset.retried='1';img.src=img.dataset.fallback;} },true);
+
   const events = [...new Map([...baseEvents, ...manualEvents(), ...(snapshot?.events||[]).map(normalizeImported)].map(e=>[e.id,e])).values()];
   let syncing=false;
   async function refreshEvents(){
@@ -122,7 +131,7 @@
     const featured = getEvent('swmm-2026');
     $('#featuredEvent').innerHTML = `
       <article class="featured-card" data-event="${featured.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(featured.title)}">
-        <div class="featured-art"><img src="${featured.image}" alt="Music and cultural event atmosphere" loading="lazy"></div>
+        <div class="featured-art"><img src="${escapeHtml(featured.image)}" data-fallback="${fallbackCover(featured)}" alt="Music and cultural event atmosphere" loading="lazy"></div>
         <div class="featured-copy"><p class="eyebrow">FEATURED · WINNIPEG</p><h3>${escapeHtml(featured.title)}</h3><p>${escapeHtml(featured.description)}</p><div class="featured-meta"><span>◷ ${escapeHtml(featured.date)}</span><span>⌖ Winnipeg</span></div><button class="button button-light button-small" data-event="${featured.id}">Explore event</button></div>
       </article>`;
     const filtered = events.filter(event => {
@@ -133,7 +142,7 @@
     $('#eventCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`;
     $('#eventGrid').innerHTML = filtered.map(event => `
       <article class="event-card" data-event="${event.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
-        <div class="event-art"><img src="${event.image}" alt="${escapeHtml(event.title)} event photography" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
+        <div class="event-art"><img src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
         <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.date)}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}</p><p>${escapeHtml(event.description)}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
       </article>`).join('');
     $('#emptySearch').hidden = filtered.length > 0;
@@ -161,7 +170,7 @@
     const avg = reviews.filter(r => r.rating).length ? (reviews.filter(r => r.rating).reduce((sum, r) => sum + r.rating, 0) / reviews.filter(r => r.rating).length).toFixed(1) : null;
     $('#view-event').innerHTML = `
       <div class="screen-header"><button class="back-button" data-nav="discover" aria-label="Back">←</button><div><h1>Event details</h1><p>Explore the event and its experiences</p></div></div>
-      <div class="event-cover"><img src="${event.image}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
+      <div class="event-cover"><img src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
       <div class="event-detail-meta"><span>◷ ${escapeHtml(event.date)}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
       <p class="event-description">${escapeHtml(event.description)}</p>
       <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · ${event.id==='swmm-2026' && event.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image'}</p>${event.sourceUrl ? `<p><a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a></p>` : ''}
@@ -359,7 +368,7 @@
     const date = format(start) + (end && end !== start ? ' – '+format(end) : '');
     if(events.some(e=>e.title.toLowerCase()===name.toLowerCase() && e.city.toLowerCase()===city.toLowerCase() && e.date===date)) { toast('This event already exists.'); return; }
     const category = $('#eventCategory').value;
-    const entry = {id:'manual-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),title:name,shortTitle:name,city,date,venue:$('#eventVenue').value.trim() || 'Venue not provided',category,tags:[category],description:$('#eventDescription').value.trim() || 'No description provided.',image:image('photo-1501386761578-eac5c94b800a'),manual:true,sourceUrl:url};
+    const entry = {id:'manual-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),title:name,shortTitle:name,city,date,venue:$('#eventVenue').value.trim() || 'Venue not provided',category,tags:[category],description:$('#eventDescription').value.trim() || 'No description provided.',image:fallbackCover({title:name,category}),manual:true,sourceUrl:url};
     if(!write(manualKey,[...manualEvents(),entry])) return;
     events.push(entry); closeModal(); activeCategory='All'; searchQuery=''; $('#eventSearch').value=''; $$('.filter-chip').forEach(n=>n.classList.toggle('selected',n.dataset.category==='All')); renderDiscover(); openEvent(entry.id); toast('Event added on this device.');
   }

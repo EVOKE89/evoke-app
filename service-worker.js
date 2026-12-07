@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v4.1';
+const CACHE_NAME = 'evoke-shell-v4.2';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -6,6 +6,20 @@ const APP_SHELL = [
   'styles.css',
   'app.js',
   'assets/swmm-2026.svg',
+  'assets/covers/classical.svg',
+  'assets/covers/jazz.svg',
+  'assets/covers/country.svg',
+  'assets/covers/rock.svg',
+  'assets/covers/holiday.svg',
+  'assets/covers/karaoke.svg',
+  'assets/covers/folk.svg',
+  'assets/covers/electronic.svg',
+  'assets/covers/festival.svg',
+  'assets/covers/art.svg',
+  'assets/covers/film.svg',
+  'assets/covers/community.svg',
+  'assets/covers/music.svg',
+
   'manifest.webmanifest',
   'assets/evoke-icon.svg',
   'assets/evoke-192.png',
