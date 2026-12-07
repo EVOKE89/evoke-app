@@ -21,10 +21,44 @@ def parse(raw):
   except (AttributeError,ValueError,IndexError): failures+=1
  if not out: raise ValueError('No valid RSS events; preserving previous snapshot')
  return dict(events=sorted(out.values(),key=lambda e:(e['date'],e['title'])),discovered=len(items),failures=failures,duplicates=duplicates)
-if __name__=='__main__':
- if len(sys.argv)>1: raw=Path(sys.argv[1]).read_bytes()
- else:
-  req=urllib.request.Request('https://www.manitobamusic.com/livemusic.rss',headers={'User-Agent':'Mozilla/5.0 (compatible; EVOKE RSS reader)','Accept':'application/rss+xml, application/xml, text/xml'})
-  with urllib.request.urlopen(req,timeout=25) as r: raw=r.read(8_000_001)
-  if len(raw)>8_000_000: raise ValueError('Feed too large')
- print(json.dumps(parse(raw),ensure_ascii=False))
+if __name__ == '__main__':
+    import subprocess
+
+    if len(sys.argv) > 1:
+        raw = Path(sys.argv[1]).read_bytes()
+    else:
+        url = 'https://www.manitobamusic.com/livemusic.rss'
+
+        print('Downloading Manitoba Music RSS...', 
+              file=sys.stderr, flush=True)
+
+        result = subprocess.run(
+            [
+                'curl',
+                '--fail',
+                '--location',
+                '--silent',
+                '--show-error',
+                '--connect-timeout', '10',
+                '--max-time', '60',
+                url
+            ],
+            capture_output=True,
+            check=True,
+            timeout=70
+        )
+
+        raw = result.stdout
+
+        print(f'Downloaded {len(raw)} bytes',
+              file=sys.stderr, flush=True)
+
+    if len(raw) > 8_000_000:
+        raise ValueError('Feed too large')
+
+    data = parse(raw)
+
+    print(f"Parsed {len(data['events'])} events",
+          file=sys.stderr, flush=True)
+
+    print(json.dumps(data, ensure_ascii=False))
