@@ -1,32 +1,42 @@
 name: EVOKE Pages and event updates
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '23 */6 * * *'
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency:
   group: evoke-pages
   cancel-in-progress: false
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
         with:
           node-version: '22'
+
+      - name: Install importer dependencies
+        run: npm install --ignore-scripts
+
       - name: Synchronize events
         id: sync
         continue-on-error: true
         run: node scripts/sync.mjs
+
       - name: Save successful snapshot
         if: steps.sync.outcome == 'success'
         run: |
@@ -37,14 +47,36 @@ jobs:
             git commit -m 'Update EVOKE event directory'
             git push origin HEAD:main
           fi
+
       - name: Prepare public website
         run: |
           mkdir -p public
           cp index.html app.js styles.css manifest.webmanifest service-worker.js events.json public/
           cp -r assets public/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+          if [ -f CNAME ]; then
+            cp CNAME public/
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages
           path: public
-      - uses: actions/deploy-pages@v4
-        id: deploy
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages
