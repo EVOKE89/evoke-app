@@ -23,8 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install importer dependencies
-        run: npm install --ignore-scripts
       - name: Synchronize events
         id: sync
         continue-on-error: true
