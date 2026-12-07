@@ -29,26 +29,43 @@ if __name__ == '__main__':
     else:
         url = 'https://www.manitobamusic.com/livemusic.rss'
 
-        print('Downloading Manitoba Music RSS...', 
+        print('Downloading Manitoba Music RSS...',
               file=sys.stderr, flush=True)
 
         result = subprocess.run(
             [
                 'curl',
-                '--fail',
                 '--location',
                 '--silent',
                 '--show-error',
-                '--connect-timeout', '10',
+                '--connect-timeout', '15',
                 '--max-time', '60',
+                '--header', 'Accept: application/rss+xml, application/xml, text/xml',
+                '--write-out', '\n%{http_code}',
                 url
             ],
             capture_output=True,
-            check=True,
             timeout=70
         )
 
-        raw = result.stdout
+        if result.returncode != 0:
+            print(result.stderr.decode(errors='replace'),
+                  file=sys.stderr, flush=True)
+            raise RuntimeError(
+                f'Curl error: {result.returncode}'
+            )
+
+        raw, status = result.stdout.rsplit(b'\n', 1)
+
+        print(f'HTTP STATUS: {status.decode()}',
+              file=sys.stderr, flush=True)
+
+        if status != b'200':
+            print(raw[:500].decode(errors='replace'),
+                  file=sys.stderr, flush=True)
+            raise RuntimeError(
+                f'Manitoba Music HTTP {status.decode()}'
+            )
 
         print(f'Downloaded {len(raw)} bytes',
               file=sys.stderr, flush=True)
