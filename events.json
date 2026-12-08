@@ -181,58 +181,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-08",
-      "startDate": "2026-12-08",
-      "startTime": "09:15",
-      "startsAt": "2026-12-08T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "showpass-1518294",
       "showpassId": "1518294",
       "title": "3 / PERPETUAL MOTION",
@@ -261,8 +209,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Stéphane Tétreault",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Stéphane Tétreault"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/3-perpetual-motion/",
@@ -434,6 +382,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113593/whitehorse-a-winter-classic",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-09",
+      "startDate": "2026-12-09",
+      "startTime": "09:30",
+      "startsAt": "2026-12-09T09:30:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113631-2026-12-10",
@@ -1472,7 +1472,7 @@
       "showpassId": "1573748",
       "title": "Black Square presents: Mirror",
       "shortTitle": "Black Square presents: Mirror",
-      "category": "Film",
+      "category": "Community",
       "date": "2026-12-15",
       "startDate": "2026-12-15",
       "startTime": "19:00",
@@ -1482,7 +1482,7 @@
       "address": "700 Osborne St",
       "description": "Void Micro Cinema is teaming up with GS Film Minds, a Winnipeg-based film education project founded by producer and educator Julia Sharipova, to bring a diverse and wide-ranging survey of world cinema to Winnipeg with the ongoing screening series Black Square. First up in a slate of three screenings from the former Soviet Union is Russian cinema master Andrei Tarkovsky's Mirror MirrorDirected by Andrei Tarkovsky1975 | 106 minsA senses-ravishing odyssey through the halls of time and memory, Andrei Tarkovsky’s sublime reflection on 20th century Russian history is as much a film as it is a poem composed in images, as much a work of cinema as it is a hypnagogic hallucination. In a richly textured collage of varying film stocks and newsreel footage, the recollections of a dying poet flash before our eyes, dreams mingling with scenes of childhood, wartime, and marriage, all imbued with the mystic power of a trance. Largely dismissed by Soviet critics upon its release due to its elusive narrative structure, Mirror has since taken its place as one of the titan director’s most renowned and influential works, a stunning personal statement from an artist transmitting his innermost thoughts an",
       "tags": [
-        "Film",
+        "Community",
         "film_media_and_entertainment"
       ],
       "artists": [],
@@ -1782,7 +1782,7 @@
       "showpassId": "1585106",
       "title": "Ben Albert - Friday 6:00 PM",
       "shortTitle": "Ben Albert - Friday 6:00 PM",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2026-12-18",
       "startDate": "2026-12-18",
       "startTime": "18:00",
@@ -1792,8 +1792,7 @@
       "address": "3740 Portage Ave",
       "description": "After selling out his Brutal Comedy Tour earlier this year, Ben Albert returns to The Basement Comedy Club for a special Friday night performance.Known for generating hundreds of millions of views across social media, Ben has become one of Canada's fastest-rising comedy stars. But while his online videos have earned him a massive following, his live performances are where he truly shines. Combining sharp writing, effortless crowd connection, and an energetic stage presence, Ben delivers a stand-up experience that goes far beyond the screen.Whether you're already a fan of his viral content or seeing him live for the first time, expect an evening packed with big laughs, clever storytelling, and the kind of comedy that has made him one of the country's most exciting performers.➕ What You’ll Get: Entry to Ben Albert FridayA live headline stand-up comedy performance by Ben AlbertAn intimate live comedy club experienceAccess to The Basement's food and drink service➕ Important Information:• Date: Friday, December 18 • Doors: 7:00 p.m. • Showtime: 8:30 p.m.Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "seasonal_and_holiday",
         "winnipeg events",
@@ -1895,7 +1894,8 @@
           "sourceUrl": "https://www.showpass.com/bobab9/"
         }
       ],
-      "imageSource": "Showpass"
+      "imageSource": "Showpass",
+      "duplicateOf": "mbmusic-113446-2026-12-18"
     },
     {
       "id": "mbmusic-113446-2026-12-18",
@@ -1915,7 +1915,37 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113446/best-of-bands-as-bands-w-amyl-and-the-sniffers-arctic-monkeys-steely-dan",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "showpassId": "1577191",
+      "showpassUrl": "https://www.showpass.com/bobab9/",
+      "ticketUrl": "https://www.showpass.com/bobab9/",
+      "startTime": "20:00",
+      "endTime": "00:00",
+      "startsAt": "2026-12-18T20:00:00-05:00",
+      "endsAt": "2026-12-19T00:00:00-05:00",
+      "cancelled": false,
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/4e2ff01c-74f.png",
+      "imageSource": "Showpass",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/4e2ff01c-74f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bobab9/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/img-banner/025f9454-0bd.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bobab9/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/4e2ff01c-74f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bobab9/"
+        }
+      ]
     },
     {
       "id": "mbmusic-113622-2026-12-18",
@@ -1982,7 +2012,7 @@
       "showpassId": "1540142",
       "title": "Ben Albert - Saturday 7:00",
       "shortTitle": "Ben Albert - Saturday 7:00",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2026-12-19",
       "startDate": "2026-12-19",
       "startTime": "19:00",
@@ -1992,8 +2022,7 @@
       "address": "3740 Portage Ave",
       "description": "Following the sold-out success of his Brutal Comedy Tour, Ben Albert returns to The Basement Comedy Club for a special early Saturday show. With hundreds of millions of views across social media, Ben has become one of Canada's fastest-rising comedy stars. While many know him for his viral videos, his live performances showcase the full range of his talent. Combining sharp writing, engaging storytelling, and an energetic stage presence, Ben consistently delivers a stand-up experience that keeps audiences laughing from start to finish. Whether you're a longtime fan or discovering his comedy for the first time, don't miss this opportunity to see one of Canada's standout live comedians in an intimate venue. ➕ What You’ll Get: Entry to Ben Albert Saturday 7:00pm Show A live headline stand-up comedy performance by Ben Albert An intimate live comedy club experience Access to The Basement's food and drink service ➕ Important Information: • Date: Saturday, December 19 • Doors: 6:00 p.m. • Showtime: 7:00 p.m Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "seasonal_and_holiday",
         "winnipeg events",
@@ -2362,7 +2391,7 @@
       "showpassId": "1572595",
       "title": "Mundane Problems: Holiday Edition",
       "shortTitle": "Mundane Problems: Holiday Edition",
-      "category": "Music",
+      "category": "Comedy",
       "date": "2026-12-23",
       "startDate": "2026-12-23",
       "startTime": "20:00",
@@ -2372,8 +2401,7 @@
       "address": "3740 Portage Ave",
       "description": "Mundane Problems are back! One of The Basement's most popular acts returns for a special holiday edition of their uniquely entertaining show. Blending live music, improv, and comedy, they turn everyday situations into unpredictable moments of hilarity. With audience participation at the heart of the experience, no two shows are quite the same. Celebrate the holiday season with a night of unexpected laughs, musical surprises, and all-around fun with Mundane Problems. ➕ What You’ll Get Entry to Mundane Problems Holiday Edition Live music and comedy Improv and audience participation A unique holiday entertainment experience Access to The Basement's food and drink service ➕ Important Information Date: Wednesday, December 23 Doors Open: 7:00 p.m. First Set: 8:00 p.m. approximately Venue: The Basement Winnipeg Address: 3740 Portage Ave, Winnipeg, MB R3K 1A1 Audience participation is part of the show Advance tickets are recommended Celebrate the season with laughter and live music, Mundane Problems: Holiday Edition is the most fun you’ll have complaining all year!",
       "tags": [
-        "Music",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "live music",
@@ -3062,7 +3090,7 @@
       "showpassId": "1581650",
       "title": "Night Magic: Studio 54 NYE",
       "shortTitle": "Night Magic: Studio 54 NYE",
-      "category": "Film",
+      "category": "Community",
       "date": "2026-12-31",
       "startDate": "2026-12-31",
       "startTime": "21:00",
@@ -3072,7 +3100,7 @@
       "address": "281 Donald St",
       "description": "✨ Night Magic: Studio 54 NYE at The Metropolitan Centre ✨ Ages 18+Step into the best New Year’s Eve party in the city. Experience the magic of Studio 54 and get ready for a night of extravagance, elegance, and unforgettable memories at The Metropolitan Centre. ✨ VIP Experience:Elevate your evening with exclusive access to the stunning mezzanine overlooking the main stage. Enjoy: Express entry to skip the line. A private VIP coat check as soon as you walk in - for ultimate convenience. Exclusive VIP bathrooms and a dedicated VIP bar for your comfort. A stunning view of the celebration from the mezzanine, with access to all three stages of music! General Admission: Includes access to all three stages of incredible music. It does not include access to the second-floor balcony. 🎉 Featuring: An exhilarating 3 stages of disco, house, EDM, and more. Dazzling drag performances to keep you mesmerized. Enchanting stilt walkers and flow artists adding an air of mystery. A fabulous glitter booth to make your look shine. Immersive interactive art installations to explore. The city’s most extravagant midnight countdown. Dress to impress in retro, fabulous, or formal attire as we welcome 2027 in ",
       "tags": [
-        "Film",
+        "Community",
         "film_media_and_entertainment"
       ],
       "artists": [],
@@ -3312,7 +3340,7 @@
       "showpassId": "1579738",
       "title": "Black Square presents: Shadows of Forgotten Ancestors",
       "shortTitle": "Black Square presents: Shadows of Forgotten Ancestors",
-      "category": "Film",
+      "category": "Community",
       "date": "2027-01-12",
       "startDate": "2027-01-12",
       "startTime": "19:00",
@@ -3322,7 +3350,7 @@
       "address": "700 Osborne St",
       "description": "Void Micro Cinema is teaming up with GS Film Minds, a Winnipeg-based film education project founded by producer and educator Julia Sharipova, to bring a diverse and wide-ranging survey of world cinema to Winnipeg with the ongoing screening series Black Square. With our second screening, Black Square is thrilled to share a new restoration of Sergei Parajanov's seminal film Shadows of Forgotten Ancestors, which has lost none of its magical power as an exemplar of pure cinematic wonder. Shadows of Forgotten AncestorsDirected by Sergei Parajanov1965 | Ukraine | 96 minutesWidely considered the most important film in the history of Ukranian cinema, Sergei Parajanov’s Shadows of Forgotten Ancestors is a masterwork that boldly combines folkloric pageantry, fairy tale mysticism, and frenetic, hallucinatory cinematography. Adapted from Mykhailo Kotsiubynsky’s novel, Shadows tells the story of Ivan (Ivan Mykolaichuk), a young Hutsul peasant who witnesses his father’s murder by the local miser. Years later, Ivan falls in love with the miser’s daughter, Marichka (Larisa Kadochnikova), but her shocking death leaves him wallowing in grief until he meets Palahna (Tatyana Bestayeva), a beautiful wo",
       "tags": [
-        "Film",
+        "Community",
         "film_media_and_entertainment"
       ],
       "artists": [],
@@ -3502,7 +3530,7 @@
       "showpassId": "1579530",
       "title": "Jared Nathan - Friday",
       "shortTitle": "Jared Nathan - Friday",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-01-15",
       "startDate": "2027-01-15",
       "startTime": "20:30",
@@ -3512,8 +3540,7 @@
       "address": "3740 Portage Ave",
       "description": "Stand up comedian Jared Nathan takes the stage at The Basement Comedy Club for a Friday night of bold, energetic comedy. Originally from Toronto, Jared began his comedy journey in Winnipeg, quickly building a reputation on the open mic circuit with his fearless humour, sharp wit, and deeply personal storytelling. His unique voice and electric stage presence helped him rise quickly within the comedy community. Jared’s big break came after earning a Golden Ticket on the live comedy phenomenon Kill Tony, leading to recurring appearances and opportunities to perform alongside major comedians including Tony Hinchcliffe, Joe Rogan, Harland Williams, and Adam Ray. Beyond the stage, Jared is also the founder of Disability Privilege Productions, a company dedicated to helping advance the entertainment careers of individuals with disabilities. Whether performing in theatres or intimate comedy clubs, Jared’s performances challenge audiences to embrace humour without boundaries while connecting through the universal power of laughter. ➕ What You’ll Get: • A Golden Ticket performer from Kill Tony • High energy stand up with fearless personal storytelling • A rapidly rising comedian performing a",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -3712,7 +3739,7 @@
       "showpassId": "1579531",
       "title": "Jared Nathan - Saturday",
       "shortTitle": "Jared Nathan - Saturday",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-01-16",
       "startDate": "2027-01-16",
       "startTime": "20:30",
@@ -3722,8 +3749,7 @@
       "address": "3740 Portage Ave",
       "description": "Stand up comedian Jared Nathan returns to The Basement Comedy Club for a high energy Saturday night of bold, unforgettable comedy. Originally from Toronto, Jared began his stand up journey in Winnipeg, quickly making a name for himself on the local open mic circuit. His fearless style blends sharp wit, personal storytelling, and a uniquely honest perspective that connects deeply with audiences. Jared’s breakthrough came after earning a Golden Ticket on the hit live comedy show Kill Tony, leading to recurring appearances and opportunities to perform alongside major comedians including Tony Hinchcliffe, Joe Rogan, Harland Williams, and Adam Ray. Beyond performing, Jared is also the founder of Disability Privilege Productions, a company focused on helping advance entertainment careers for individuals with disabilities. His work both on and off stage reflects his belief that comedy should push boundaries while bringing people together through laughter. ➕ What You’ll Get: • Entry to Jared Nathan - Saturday • Access to The Basement's food and drink service ➕ Important Information: • Date: Saturday, January 16 • Doors: 7:00 p.m. • Showtime: 8:30 p.m. Catch Jared Nathan at Basement Comedy ",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -4810,7 +4836,7 @@
       "showpassId": "1581787",
       "title": "CWE Presents The 18th Anniversary Tour",
       "shortTitle": "CWE Presents The 18th Anniversary Tour",
-      "category": "Film",
+      "category": "Community",
       "date": "2027-01-23",
       "startDate": "2027-01-23",
       "startTime": "19:00",
@@ -4820,7 +4846,7 @@
       "address": "10 Chrysler Gate",
       "description": "Saturday, January 23rd- Steinbach, MBLocation: Pat Porter Active Living Centre (10 Chrysler Gate)Time: VIP Doors: 6pm, Doors Open 6:30pm, Bell time 7:00pm.Tickets: VIP First Access Ticket $21 ($26 at the door), General Admission $16 in advance, $21 at the door.Advance Tickets Available at: Pat Porter Active Living Centre (10 Chrysler Gate), Mitchell Express Foods (37 Centre St N), Rona La Broquerie Lumber (23 Lumber Ave.)Purchase tickets online at cwetickets.com",
       "tags": [
-        "Film",
+        "Community",
         "family_friendly",
         "film_media_and_entertainment",
         "sports"
@@ -5375,7 +5401,7 @@
       "showpassId": "1569939",
       "title": "WTRPTN27 ❄︎ @canada.gov.ca",
       "shortTitle": "WTRPTN27 ❄︎ @canada.gov.ca",
-      "category": "Music",
+      "category": "Comedy",
       "date": "2027-01-24",
       "startDate": "2027-01-24",
       "startTime": "13:00",
@@ -5385,7 +5411,7 @@
       "address": "586 Ellice Ave",
       "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧ Real Love Winnipeg and The Uniter Speaker Series presents ✦ @canada.gov.caLIVE with the Admin! ─────────────── ✧ ✧ ✧ ─────────────── Sunday, January 24, 2027West End Cultural CentreDoors 1:00 pm • Show 2:00 pmALL AGES ─────────────── ✧ ✧ ✧ ─────────────── Accessibility → reallovewpg.com/policiesInformation, schedule & more at www.winterruptionwpg.ca",
       "tags": [
-        "Music",
+        "Comedy",
         "comedy",
         "winterruption2027",
         "meme",
@@ -5705,7 +5731,7 @@
       "showpassId": "1579535",
       "title": "Speakeasy Magic - Friday",
       "shortTitle": "Speakeasy Magic - Friday",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-01-29",
       "startDate": "2027-01-29",
       "startTime": "20:30",
@@ -5715,8 +5741,7 @@
       "address": "3740 Portage Ave",
       "description": "After another sold-out run at The Basement, Speakeasy Magic returns for an unforgettable evening of mystery, comedy, and mind-bending illusions. Inspired by the glamour and intrigue of the Roaring Twenties, this immersive experience transports audiences into a secret world where hidden doors lead to extraordinary discoveries and the impossible becomes reality. Master magicians Patrick Gregoire and Brett Oddly combine world-class sleight of hand, astonishing mind reading, and interactive comedy to create a show unlike anything else in Winnipeg. This is not a big stage spectacle—it’s close, personal, and electric, where every gasp, laugh, and stunned silence becomes part of the show. Perfect for date nights, groups, and anyone craving something different from the usual night out, Speakeasy Magic delivers suspense, surprise, and style in equal measure. But remember… finding the door is only the beginning. 📍 Event Details Date: Fri, January 29 at 8:30 PM Doors: 7:00 PM Showtime: 8:30 PM CST ✨ Why You’ll Love Speakeasy Magic 4 Sold-out show returns by popular demand Intimate, immersive magic experience 1920s speakeasy atmosphere Mind reading, illusions, and sharp comedy Perfect for date",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -5825,7 +5850,7 @@
       "showpassId": "1579537",
       "title": "Speakeasy Magic - Saturday",
       "shortTitle": "Speakeasy Magic - Saturday",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-01-30",
       "startDate": "2027-01-30",
       "startTime": "20:30",
@@ -5835,8 +5860,7 @@
       "address": "3740 Portage Ave",
       "description": "Back by popular demand after another sold-out weekend, Speakeasy Magic returns to The Basement! Join master magicians Brett Oddly and Patrick Gregoire for a night of mind-bending illusions, dangerous stunts, and sharp comedy—all wrapped in the charm of a secret 1920s speakeasy. Expect mystery, wonder, and moments that will leave you questioning reality. ➕ Why You Should Go: A one-of-a-kind speakeasy-themed magic show Features incredible illusions and daring side acts Perfect mix of comedy, suspense, and old-world charm ➕ Event Details: Date: Saturday, January 30, 2027 Doors Open: 7:00 p.m. Show Starts: 8:30 p.m. Location: The Basement, 3740 Portage Ave, Winnipeg, MB R3K 1A1 Limited tickets available. Uncover the magic before it disappears again!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "seasonal_and_holiday",
         "winnipeg events",
@@ -5885,7 +5909,7 @@
       "showpassId": "1579536",
       "title": "Speakeasy Magic - Saturday Early",
       "shortTitle": "Speakeasy Magic - Saturday Early",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-01-30",
       "startDate": "2027-01-30",
       "startTime": "17:30",
@@ -5895,8 +5919,7 @@
       "address": "3740 Portage Ave",
       "description": "After selling out The Basement once again, The Speakeasy Magicians are back! Featuring master magicians Patrick Gregoire and Brett Oddly, Speakeasy Magic combines mind reading, spellbinding illusions, comedy, and unexpected twists. Prepare for an immersive experience where the impossible feels real and every moment keeps you guessing. ➕ Why You Should Go: Entry to Speakeasy Magic Saturday Early Live magic and mind-reading performances by Patrick Gregoire and Brett Oddly Comedy, illusions, and immersive speakeasy atmosphere ➕ Event Details: Date: Saturday, January 30, 2027 Show Starts: 5:30 p.m. Location: The Basement, 3740 Portage Ave, Winnipeg, MB R3K 1A1 Limited tickets available. Uncover the magic before it disappears again!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "seasonal_and_holiday",
         "winnipeg events",
@@ -6439,7 +6462,7 @@
       "showpassId": "1573750",
       "title": "Black Square presents: From the East",
       "shortTitle": "Black Square presents: From the East",
-      "category": "Film",
+      "category": "Community",
       "date": "2027-02-09",
       "startDate": "2027-02-09",
       "startTime": "19:00",
@@ -6449,7 +6472,7 @@
       "address": "700 Osborne St",
       "description": "Void Micro Cinema is teaming up with GS Film Minds, a Winnipeg-based film education project founded by producer and educator Julia Sharipova, to bring a diverse and wide-ranging survey of world cinema to Winnipeg with the ongoing screening series Black Square. The series' three-screening winter bloc concludes with Chantal Akerman's observational documentary From the East From the EastDirected by Chantal Akerman1993 | Belgium, France, Portugal | 110 minutesFrom the East retraces a journey from the end of summer to deepest winter, from East Germany, across Poland and the Baltics, to Moscow. It is a voyage Chantal Akerman wanted to make shortly after the collapse of the Soviet bloc \"before it was too late,\" reconstructing her impressions in the manner of a documentary on the border of fiction. By filming \"everything that touched me,\" Akerman sifts through and fixes upon sounds and images as she follows the thread of this subjective crossing. Without dialogue or commentary, From the East is a cinematographic elegy.New 2K restoration \"Monumental… Akerman's method uncannily draws the spectator in… The people and places of From the East may be unnamed, but they are not anonymous: Their im",
       "tags": [
-        "Film",
+        "Community",
         "film_media_and_entertainment"
       ],
       "artists": [],
@@ -6509,7 +6532,7 @@
       "showpassId": "1574045",
       "title": "Malik Elassal - Thursday",
       "shortTitle": "Malik Elassal - Thursday",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-02-11",
       "startDate": "2027-02-11",
       "startTime": "20:30",
@@ -6519,8 +6542,7 @@
       "address": "3740 Portage Ave",
       "description": "Catch Malik Elassal, a stand-up comedian, actor, and writer known for blending sharp observations with personal, heartfelt storytelling.Recognized on Vulture’s 2024 “Comedians You Should and Will Know” list and named a New Face at Just For Laughs Montreal in 2022, Malik has quickly become a standout voice in comedy.His performances have earned millions of views online, including one of Don’t Tell Comedy’s most-watched sets, with over 3.5 million views. He has also performed at Just For Laughs galas and the Winnipeg Comedy Festival, and stars as Samir in the FX and Hulu series Adults. Don't miss your chance to see Malik live at The Basement.➕ What You’ll Get:Entry to Malik Elassal ThursdayAccess to The Basement's food and drink service➕ Important Information:• Date: Thursday, February 11 • Doors: 7:00 p.m. • Showtime: 8:30 p.m.Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -6721,7 +6743,7 @@
       "showpassId": "1579590",
       "title": "Heartbreak Hotel",
       "shortTitle": "Heartbreak Hotel",
-      "category": "Film",
+      "category": "Art",
       "date": "2027-02-12",
       "startDate": "2027-02-12",
       "startTime": "19:00",
@@ -6731,7 +6753,7 @@
       "address": "340 Provencher Blvd",
       "description": "Hey there friend, you’re looking a little heartsick… Why not check yourself in to the Heartbreak Hotel? A burlesque and circus cabaret, February 12th and 13th at Centre Culturel Franco-Manitobain. Each guest of the hotel will pour their heart out on stage. Featuring trapeze, pole dance, aerial silks, hoop, and burlesque of all kinds. Let some of Winnipeg’s favourite burlesque and circus performers soothe that aching heart of yours! Doors at 7pm, curtain at 8pm. Be sure to check your ticket options when purchasing and select for Friday OR Saturday night! Must be 18+ to attend. Thank you to our sponsors, Manitoba Arts Council, Prairie Circus Arts, and Bayanihan Therapy. Salut mon ami/e, vous avez l'air d’avoir un chagrin de cœur… Enregistrez-vous à l'Hôtel de Coeurs Brisés, un spectacle de burlesque et de cirque les 12 et 13 février au Centre Culturel Franco-Manitobain. Chaque client de l'hôtel livrera le fond de son coeur. Le cabaret comprendra des spectacles de trapèze, tissu aérien, cerceau et burlesque de tous genres. Laissez certains des artistes de burlesque et de cirque les plus appréciés de Winnipeg soulager votre coeur endolori! Portes a 19h, spectacle a 20h. Spectacle réser",
       "tags": [
-        "Film",
+        "Art",
         "arts_and_theatres",
         "community_and_culture",
         "film_media_and_entertainment",
@@ -6799,7 +6821,7 @@
       "showpassId": "1574047",
       "title": "Malik Elassal - Friday Early",
       "shortTitle": "Malik Elassal - Friday Early",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-02-12",
       "startDate": "2027-02-12",
       "startTime": "19:00",
@@ -6809,8 +6831,7 @@
       "address": "3740 Portage Ave",
       "description": "With a knack for turning everyday observations into memorable comedy, Malik Elassal has quickly built a name for himself on stage and screen. Drawing on his Lebanese-Canadian background, he delivers thoughtful, personal stories with sharp punchlines and a distinctive point of view. Malik was named a New Face at Just For Laughs Montreal in 2022 and earned a spot on Vulture’s 2024 “Comedians You Should and Will Know” list. His viral Don’t Tell Comedy set has surpassed 3.5 million views, while his acting credits include playing Samir in the FX and Hulu series Adults. See him live for an early Friday show at The Basement. ➕ What You’ll Get: Entry to Malik Elassal Friday early Access to The Basement's food and drink service ➕ Important Information: • Date: Friday, February 12 • Doors: 6:00 p.m. • Showtime: 7:00 p.m. Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -6859,7 +6880,7 @@
       "showpassId": "1574049",
       "title": "Malik Elassal - Friday Late",
       "shortTitle": "Malik Elassal - Friday Late",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-02-12",
       "startDate": "2027-02-12",
       "startTime": "21:30",
@@ -6869,8 +6890,7 @@
       "address": "3740 Portage Ave",
       "description": "Before making waves across North America, Malik Elassal was named Top Comic in his hometown of Calgary. Since then, the comedian, actor, and writer has appeared at the Winnipeg Comedy Festival, CBC's New Wave of Standup, and Just For Laughs Montreal, where he was named a New Face in 2022. Known for his thoughtful observations and Lebanese-Canadian perspective, Malik has also gained millions of online views, including more than 3.5 million views for his Don't Tell Comedy set. He's now starring as Samir in the FX and Hulu series Adults while continuing to perform at comedy clubs across the continent. Catch his late Friday performance at The Basement for an evening of smart, personal stand-up. ➕ What You’ll Get: Entry to Malik Elassal Friday late Access to The Basement's food and drink service ➕ Important Information: • Date: Friday, February 12 • Doors: 8:00 p.m. • Showtime: 9:30 p.m. Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -6999,7 +7019,7 @@
       "showpassId": "1574050",
       "title": "Malik Elassal - Saturday Early",
       "shortTitle": "Malik Elassal - Saturday Early",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-02-13",
       "startDate": "2027-02-13",
       "startTime": "19:00",
@@ -7009,8 +7029,7 @@
       "address": "3740 Portage Ave",
       "description": "Malik Elassal has a talent for finding humour in the complicated parts of life. His stand-up blends personal experiences, cultural observations, and sharp storytelling, drawing on his Lebanese-Canadian background to offer a perspective that feels both specific and relatable.His career has taken him from winning Top Comic in Calgary to performing at major comedy events, including a Just For Laughs gala in 2023. Malik has also earned recognition from Vulture and built a huge online audience, with his popular Don't Tell Comedy set reaching over 3.5 million views. See him live this Saturday for an evening of thoughtful comedy and memorable punchlines.➕ What You’ll Get:Entry to Malik Elassal Saturday earlyAccess to The Basement's food and drink service➕ Important Information:• Date: Saturday, February 13 • Doors: 6:00 p.m. • Showtime: 7:00 p.m.Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -7059,7 +7078,7 @@
       "showpassId": "1574051",
       "title": "Malik Elassal - Saturday Late",
       "shortTitle": "Malik Elassal - Saturday Late",
-      "category": "Film",
+      "category": "Comedy",
       "date": "2027-02-13",
       "startDate": "2027-02-13",
       "startTime": "21:30",
@@ -7069,8 +7088,7 @@
       "address": "3740 Portage Ave",
       "description": "Make your Saturday night memorable with Malik Elassal, whose comedy finds the funny side of life's uncertainties, relationships, and cultural experiences. With a style that balances heartfelt storytelling and sharp punchlines, Malik has become a comedian audiences are discovering across North America. His credits include a standout appearance at Just For Laughs in 2023, performances at the Winnipeg Comedy Festival and CBC's New Wave of Standup, and a starring role as Samir in the FX and Hulu series Adults. Recognized by Vulture as a comedian to watch, Malik has also amassed over 3.5 million views with his Don't Tell Comedy set. ➕ What You’ll Get: Entry to Malik Elassal Saturday late Access to The Basement's food and drink service ➕ Important Information: • Date: Saturday, February 13 • Doors: 6:00 p.m. • Showtime: 9:30 p.m. Catch his Saturday late show for a night of smart, engaging stand-up. Limited seats only!",
       "tags": [
-        "Film",
-        "film_media_and_entertainment",
+        "Comedy",
         "hobbies_and_special_interests",
         "comedy",
         "winnipeg events",
@@ -7195,7 +7213,7 @@
       "showpassId": "1585473",
       "title": "Dîner communautaire/Luncheon | Bandaline",
       "shortTitle": "Dîner communautaire/Luncheon | Bandaline",
-      "category": "Festival",
+      "category": "Community",
       "date": "2027-02-16",
       "startDate": "2027-02-16",
       "startTime": "12:00",
@@ -7205,7 +7223,7 @@
       "address": "340 Provencher Blvd",
       "description": "HÉHO! Le Festival du Voyageur est heureux de vous accueillir au dîner communautaire du mardi 16 février avec Bandaline! DétailsDate : le mardi 16 février Portes ouvertes : 11h30Spectacle : 12hLieu : Relais du Voyageur (CCFM - 340, boul. Provencher)NB : Les passes Voyageur et de fins de semaine ne sont pas admissibles aux spectacles du CCFM.Repas comprend :Soupe aux pois (sans jambon)TourtièreBannockSalade aux chouxTarte au sucreCafé/théLes dîners communautaires du Festival du Voyageur 2027 sont appuyés par le CCFM+++HÉHO! Festival du Voyageur is pleased to welcome you to a community luncheon on Tuesday, February 16 with Bandaline!DetailsDate: Tuesday, February 16Doors open: 11:30 AMConcert: 12 PMLocation: Relais du Voyageur (CCFM - 340 Provencher Blvd)Note: The Voyageur and Weekend passes are not admissible for the concerts at the CCFM. Meal includes:Pea Soup (no ham)Tourtière (meat pie)BannockColeslawSugar PieCoffee/Tea***Depuis 1991, Bandaline joue de la musique française de l’Amérique. Enraciné au Manitoba, le groupe s’inspire des chansons des voyageurs et des musiques celtiques, métisses, acadiennes, québécoises et cajun interprétées avec humour. Le rythme endiablé des percussi",
       "tags": [
-        "Festival",
+        "Community",
         "fairs_and_festivals"
       ],
       "artists": [],
@@ -7245,7 +7263,7 @@
       "showpassId": "1585461",
       "title": "Dîner communautaire/Luncheon | Hutlet 2.0",
       "shortTitle": "Dîner communautaire/Luncheon | Hutlet 2.0",
-      "category": "Festival",
+      "category": "Music",
       "date": "2027-02-17",
       "startDate": "2027-02-17",
       "startTime": "12:00",
@@ -7255,7 +7273,7 @@
       "address": "340 Provencher Blvd",
       "description": "HÉHO! Le Festival du Voyageur est heureux de vous accueillir au dîner communautaire du mercredi 17 février avec Hutlet 2.0! DétailsDate : le mercredi 17 février Portes ouvertes : 11h30Spectacle : 12hLieu : Relais du Voyageur (CCFM - 340, boul. Provencher)NB : Les passes Voyageur et de fins de semaine ne sont pas admissibles aux spectacles du CCFM.Repas comprend :Soupe aux pois (sans jambon)TourtièreBannockSalade aux chouxTarte au sucreCafé/thé+++HÉHO! Festival du Voyageur is pleased to welcome you to a community luncheon on Wednesday, February 17 with Hutlet 2.0! DetailsDate: Wednesday, February 17Doors open: 11:30 AMConcert: 12 PMLocation: Relais du Voyageur (CCFM - 340 Provencher Blvd)Note: The Voyageur and Weekend passes are not admissible for the concerts at the CCFM. Meal includes:Pea Soup (no ham)Tourtière (meat pie)BannockColeslawSugar PieCoffee/TeaArmé de trois violons, la guitare, le piano, la batterie, les percussions, et leurs voix, HUTLET 2.0 offre un spectacle inoubliable qui vous donnera le goût de danser. Cette famille de Lorette, composé des parents Philippe & Danièle, ainsi que leurs quatre enfants, Danika, Élise, Rémi, et Mia, aime beaucoup partager leur culture e",
       "tags": [
-        "Festival",
+        "Music",
         "fairs_and_festivals",
         "food_and_beverage",
         "music"
@@ -7341,8 +7359,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -7380,7 +7398,7 @@
       "showpassId": "1585474",
       "title": "Dîner communautaire/Luncheon | Bandaline",
       "shortTitle": "Dîner communautaire/Luncheon | Bandaline",
-      "category": "Festival",
+      "category": "Community",
       "date": "2027-02-18",
       "startDate": "2027-02-18",
       "startTime": "12:00",
@@ -7390,7 +7408,7 @@
       "address": "340 Provencher Blvd",
       "description": "HÉHO! Le Festival du Voyageur est heureux de vous accueillir au dîner communautaire du jeudi 18 février avec Bandaline! DétailsDate : le jeudi 18 février Portes ouvertes : 11h30Spectacle : 12hLieu : Relais du Voyageur (CCFM - 340, boul. Provencher)NB : Les passes Voyageur et de fins de semaine ne sont pas admissibles aux spectacles du CCFM.Repas comprend :Soupe aux pois (sans jambon)TourtièreBannockSalade aux chouxTarte au sucreCafé/thé+++HÉHO! Festival du Voyageur is pleased to welcome you to a community luncheon on Thursday, February 18 with Bandaline!DetailsDate: Thursday, February 18Doors open: 11:30 AMConcert: 12 PMLocation: Relais du Voyageur (CCFM - 340 Provencher Blvd)Note: The Voyageur and Weekend passes are not admissible for the concerts at the CCFM. Meal includes:Pea Soup (no ham)Tourtière (meat pie)BannockColeslawSugar PieCoffee/TeaDepuis 1991, Bandaline joue de la musique française de l’Amérique. Enraciné au Manitoba, le groupe s’inspire des chansons des voyageurs et des musiques celtiques, métisses, acadiennes, québécoises et cajun interprétées avec humour. Le rythme endiablé des percussions traditionnelles qui accompagnent violon, accordéon et chansons, vous donnera",
       "tags": [
-        "Festival",
+        "Community",
         "fairs_and_festivals"
       ],
       "artists": [],
@@ -8523,8 +8541,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -9159,36 +9177,43 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-08T21:17:13Z",
+  "lastSuccess": "2026-12-08T21:42:29Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-08T21:17:13Z",
-      "lastAttempt": "2026-12-08T21:17:13Z",
+      "lastSuccess": "2026-12-08T21:42:29Z",
+      "lastAttempt": "2026-12-08T21:42:29Z",
       "status": "partial",
       "records": 221,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-08T21:17:13Z",
-      "lastAttempt": "2026-12-08T21:17:13Z",
+      "lastSuccess": "2026-12-08T21:42:29Z",
+      "lastAttempt": "2026-12-08T21:42:29Z",
       "status": "ok",
       "records": 82,
       "rawRecords": 120,
       "pages": 15,
-      "cappedSearches": []
+      "cappedSearches": [],
+      "artworkSearch": {
+        "requests": 6,
+        "matches": 0
+      }
     }
   },
-  "lastAttempt": "2026-12-08T21:17:13Z",
-  "syncVersion": "5.0",
+  "lastAttempt": "2026-12-08T21:42:29Z",
+  "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 82,
+    "addedShowpass": 0,
     "ambiguous": 0,
+    "reconciledDuplicates": 1,
     "total": 306,
+    "visibleTotal": 305,
     "eventArtwork": 82,
     "sourceCounts": {
       "Manitoba Music": 224,
       "Showpass": 82
     }
-  }
+  },
+  "artworkSearchCursor": "2026-12-08/mbmusic-113594-2026-12-08"
 }
