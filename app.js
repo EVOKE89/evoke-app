@@ -73,9 +73,14 @@
     return false;
   }
   function normalizeImported(e) {
-    const artwork = ['Showpass','Approved artwork'].includes(e.imageSource) && Array.isArray(e.artwork) ? e.artwork.filter(a=>a && httpsUrl(a.url) && httpsUrl(a.sourceUrl) && typeof a.source==='string').slice(0,3) : [];
+    const allArt = ['Showpass','Approved artwork','Manitoba Music artwork'].includes(e.imageSource) && Array.isArray(e.artwork) ? e.artwork.filter(a=>a && httpsUrl(a.url) && httpsUrl(a.sourceUrl) && typeof a.source==='string') : [];
+    const primaryArt = allArt.filter(a=>a.kind!=='event thumbnail');
+    const artwork = [...new Map((primaryArt.length?primaryArt:allArt).map(a=>[a.url,a])).values()].slice(0,3);
     const legacy = e.id==='swmm-2026' && /^https:\/\/www\.manitobamusic\.com\//.test(httpsUrl(e.image));
     const tags=Array.isArray(e.tags)?e.tags.filter(t=>typeof t==='string'):['Music','Live'];
+    // Correct old cached comedy listings before their first V5.1 refresh.
+    const comedy=e.source==='Showpass' && /\b(comedy|comedian|stand[ -]?up|improv)\b/i.test([e.title,e.venue,...tags].join(' ')) || e.source==='Showpass' && /\b(stand[ -]?up comedy|comedy club|comedy performance)\b/i.test(e.description||'');
+    if(comedy){e={...e,category:'Comedy'};for(let i=tags.length-1;i>=0;i--)if(['Film','film_media_and_entertainment'].includes(tags[i]))tags.splice(i,1);if(!tags.includes('Comedy'))tags.unshift('Comedy');}
     if(e.cancelled && !tags.includes('Cancelled'))tags.unshift('Cancelled');
     else if(e.soldOut && !tags.includes('Sold out'))tags.unshift('Sold out');
     return {...e, artwork, image: artwork[0]?.url || (legacy?e.image:(e.id==='swmm-2026'?'assets/swmm-2026.svg':fallbackCover(e))), tags,
@@ -83,13 +88,32 @@
   }
   const hasArtwork = e => Array.isArray(e.artwork) && e.artwork.length>0;
   const artworkCredit = e => hasArtwork(e) ? 'Event artwork via '+e.artwork[0].source : (e.id==='swmm-2026' && e.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image');
-  const eventDateText = e => e.date + (e.startTime ? ' · '+e.startTime+' CT' : '');
+  const winnipegToday = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Winnipeg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});
+  function todayISO(){const p=winnipegToday();return `${p.year}-${p.month}-${p.day}`;}
+  const isoDate = e => /^\d{4}-\d{2}-\d{2}$/.test(e.startDate||e.date) ? (e.startDate||e.date) : ({'swmm-2026':'2026-01-22','swmm-2027':'2027-01-21','juno-2027':'2027-04-01','best-film-2026':'2026-10-03'}[e.id]||'');
+  const isPast = e => !!isoDate(e) && (e.endDate||isoDate(e))<todayISO();
+  function eventDateText(e) {
+    const day = /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(e.date+'T12:00:00Z')) : e.date;
+    if(!/^\d{2}:\d{2}$/.test(e.startTime||''))return day;
+    const [h,m]=e.startTime.split(':').map(Number);
+    return day+' · '+(h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'AM':'PM')+' CT';
+  }
   function sourceUpdateText(data) {
     if(!data.sourceStatus) return data.lastSuccess ? 'Last source update: '+new Date(data.lastSuccess).toLocaleString() : 'Waiting for first scheduled import.';
     const labels={ok:'updated',partial:'partial update',blocked:'access denied / paused',error:'unavailable',rate_limited:'rate limited',disabled:'disabled'};
     return Object.entries(data.sourceStatus).map(([name,st])=>name+': '+(labels[st.status]||'unknown')+(Number.isInteger(st.records)?' · '+st.records+' records':'')+(st.lastSuccess?' · last successful '+new Date(st.lastSuccess).toLocaleString():'')).join(' | ');
   }
-  document.addEventListener('error', ev => { const img=ev.target; if(img.tagName==='IMG' && img.hasAttribute('data-artwork-gallery-image')){img.closest('figure')?.setAttribute('hidden','');return;} if(img.tagName==='IMG' && img.dataset.fallback && !img.dataset.retried){img.dataset.retried='1';img.src=img.dataset.fallback; const parent=img.closest('.event-cover, .event-art'); if(parent){parent.classList.remove('has-event-artwork'); const credit=parent.parentElement.querySelector('[data-artwork-credit]'); if(credit)credit.textContent='Illustrative cover (source artwork unavailable)';}} },true);
+  document.addEventListener('error', ev => {
+    const img=ev.target;
+    if(img.tagName!=='IMG')return;
+    if(img.hasAttribute('data-artwork-gallery-image')){img.closest('figure')?.setAttribute('hidden','');return;}
+    if(!img.dataset.fallback || img.dataset.retried)return;
+    let alternate=[];try{alternate=JSON.parse(img.dataset.alternates||'[]').filter(httpsUrl);}catch{}
+    if(alternate.length){img.src=alternate.shift();img.dataset.alternates=JSON.stringify(alternate);return;}
+    img.dataset.retried='1';img.src=img.dataset.fallback;
+    const parent=img.closest('.event-cover, .event-art, .featured-art');
+    if(parent){parent.classList.remove('has-event-artwork');const credit=parent.parentElement.querySelector('[data-artwork-credit]');if(credit)credit.textContent='Illustrative cover · source image unavailable';}
+  },true);
 
   const events = [...new Map([...baseEvents, ...manualEvents(), ...(Array.isArray(snapshot?.events)?snapshot.events:[]).filter(validImported).map(normalizeImported)].map(e=>[e.id,e])).values()];
   let syncing=false;
@@ -114,6 +138,8 @@
   let currentView = 'discover';
   let selectedEventId = events[0].id;
   let activeCategory = 'All';
+  let dateFilter = 'upcoming';
+  let artworkFirst = false;
   let searchQuery = '';
   let selectedRating = 0;
   let selectedMoods = [];
@@ -126,7 +152,13 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const escapeHtml = (value = '') => String(value).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
-  const getEvent = id => events.find(event => event.id === id) || events[0];
+  function canonicalEvent(id){
+    const item=events.find(e=>e.id===id)||events.find(e=>e.manitobaMusicId===id);
+    return item?.duplicateOf ? events.find(e=>e.id===item.duplicateOf)||item : item;
+  }
+  const getEvent = id => canonicalEvent(id) || events[0];
+  const sameEvent = (id,event) => canonicalEvent(id)?.id===event.id;
+  const visibleEvents = () => events.filter(e=>!e.duplicateOf || !events.some(other=>other.id===e.duplicateOf));
   const read = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
   const write = (key, value) => {
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }
@@ -151,27 +183,35 @@
     $('#appMain').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
-  const openEvent = id => { selectedEventId = id; renderEvent(); showView('event'); };
+  const openEvent = id => { selectedEventId = getEvent(id).id; renderEvent(); showView('event'); };
   const coverStyle = (url, extra = '') => `style="background-image:linear-gradient(0deg,rgba(20,20,18,.48),transparent 60%),url('${url}');${extra}"`;
   const stars = value => value ? '★'.repeat(value) + '☆'.repeat(5 - value) : 'No rating';
 
   function renderDiscover() {
-    const featured = getEvent('swmm-2026');
+    const available=visibleEvents();
+    const featured=available.filter(e=>e.imported && !e.cancelled && !isPast(e) && hasArtwork(e)).sort((a,b)=>a.date.localeCompare(b.date))[0] || getEvent('swmm-2026');
     $('#featuredEvent').innerHTML = `
-      <article class="featured-card" data-event="${featured.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(featured.title)}">
-        <div class="featured-art"><img src="${escapeHtml(featured.image)}" data-fallback="${fallbackCover(featured)}" alt="Music and cultural event atmosphere" loading="lazy"></div>
-        <div class="featured-copy"><p class="eyebrow">FEATURED · WINNIPEG</p><h3>${escapeHtml(featured.title)}</h3><p>${escapeHtml(featured.description)}</p><div class="featured-meta"><span>◷ ${escapeHtml(featured.date)}</span><span>⌖ Winnipeg</span></div><button class="button button-light button-small" data-event="${featured.id}">Explore event</button></div>
+      <article class="featured-card" data-event="${escapeHtml(featured.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(featured.title)}">
+        <div class="featured-art ${hasArtwork(featured)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(featured.image)}" data-fallback="${fallbackCover(featured)}" alt="${escapeHtml(featured.title)} artwork" loading="lazy"></div>
+        <div class="featured-copy"><p class="eyebrow">${isPast(featured)?'FROM THE ARCHIVE':'FEATURED EVENT'} · ${escapeHtml(featured.city)}</p><h3>${escapeHtml(featured.title)}</h3><p class="featured-description">${escapeHtml(featured.description)}</p><div class="featured-meta"><span>◷ ${escapeHtml(eventDateText(featured))}</span><span>⌖ ${escapeHtml(featured.venue)}</span></div><button class="button button-light button-small" data-event="${escapeHtml(featured.id)}">Explore event</button></div>
       </article>`;
-    const filtered = events.filter(event => {
-      const matchesCategory = activeCategory === 'All' || event.category === activeCategory || event.tags.includes(activeCategory);
+    const filtered = available.filter(event => {
+      const matchesCategory = activeCategory === 'All' || event.category === activeCategory;
+      const matchesDate = dateFilter === 'all' || (dateFilter === 'past' ? isPast(event) : !isPast(event) && !event.isDemo && !event.cancelled);
       const text = `${event.title} ${event.category} ${event.venue} ${event.city} ${event.tags.join(' ')}`.toLowerCase();
-      return matchesCategory && text.includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesDate && text.includes(searchQuery.toLowerCase());
+    });
+    filtered.sort((a,b)=>{
+      const art=Number(hasArtwork(b))-Number(hasArtwork(a));
+      const da=isoDate(a)||'9999-12-31',db=isoDate(b)||'9999-12-31';
+      const day=dateFilter==='past'?db.localeCompare(da):da.localeCompare(db);
+      return (artworkFirst?art:0)||day||art||String(a.startTime||'99:99').localeCompare(String(b.startTime||'99:99'))||a.title.localeCompare(b.title);
     });
     $('#eventCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`;
     $('#eventGrid').innerHTML = filtered.map(event => `
-      <article class="event-card" data-event="${event.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
-        <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
-        <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(eventDateText(event))}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}${hasArtwork(event)?' · <span data-artwork-credit>'+escapeHtml(artworkCredit(event))+'</span>':''}</p><p>${escapeHtml(event.description)}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
+      <article class="event-card" data-event="${escapeHtml(event.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
+        <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"></div>
+        <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p><div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
       </article>`).join('');
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
@@ -193,12 +233,12 @@
 
   function renderEvent() {
     const event = getEvent(selectedEventId);
-    const reviews = read(STORAGE.reviews).filter(review => review.eventId === event.id && review.visibility === 'public' && review.status !== 'draft');
-    const stories = read(STORAGE.stories).filter(story => story.eventId === event.id && story.visibility === 'public' && story.status === 'published');
+    const reviews = read(STORAGE.reviews).filter(review => sameEvent(review.eventId,event) && review.visibility === 'public' && review.status !== 'draft');
+    const stories = read(STORAGE.stories).filter(story => sameEvent(story.eventId,event) && story.visibility === 'public' && story.status === 'published');
     const avg = reviews.filter(r => r.rating).length ? (reviews.filter(r => r.rating).reduce((sum, r) => sum + r.rating, 0) / reviews.filter(r => r.rating).length).toFixed(1) : null;
     $('#view-event').innerHTML = `
       <div class="screen-header"><button class="back-button" data-nav="discover" aria-label="Back">←</button><div><h1>Event details</h1><p>Explore the event and its experiences</p></div></div>
-      <div class="event-cover ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
+      <div class="event-cover ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
       <div class="event-detail-meta"><span>◷ ${escapeHtml(eventDateText(event))}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
       <p class="event-description">${escapeHtml(event.description)}</p>
       <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · <span data-artwork-credit>${escapeHtml(artworkCredit(event))}</span></p>
@@ -383,11 +423,11 @@
   }
 
   function openEventPicker() {
-    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">SELECT AN EVENT</p><h2>Where did it happen?</h2><div class="modal-actions">${events.map(event=>`<button class="button button-outline button-full" data-pick-event="${event.id}">${escapeHtml(event.title)} <span class="muted">· ${escapeHtml(event.category)}</span></button>`).join('')}</div></div></div>`;
+    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">SELECT AN EVENT</p><h2>Where did it happen?</h2><div class="modal-actions">${visibleEvents().map(event=>`<button class="button button-outline button-full" data-pick-event="${event.id}">${escapeHtml(event.title)} <span class="muted">· ${escapeHtml(event.category)}</span></button>`).join('')}</div></div></div>`;
   }
 
   function openSuggestEvent() {
-    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="addEventTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><h2 id="addEventTitle">Add an event</h2><p>Save a missing event to this device and start reviewing or creating stories.</p><form id="manualEventForm"><div class="field"><label for="suggestName">Event name *</label><input id="suggestName" required maxlength="150"></div><div class="field"><label for="suggestCity">City *</label><input id="suggestCity" required maxlength="100" value="Winnipeg, Manitoba"></div><div class="field"><label for="eventDate">Start date *</label><input id="eventDate" type="date" required></div><div class="field"><label for="eventEnd">End date (optional)</label><input id="eventEnd" type="date"></div><div class="field"><label for="eventVenue">Venue</label><input id="eventVenue" maxlength="150"></div><div class="field"><label for="eventCategory">Category</label><select id="eventCategory">${['Music','Art','Film','Festival','Community','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2000"></textarea></div><div class="field"><label for="eventUrl">Official website (optional)</label><input id="eventUrl" type="url" placeholder="https://"></div><div class="modal-actions"><button type="submit" class="button button-full">Add event</button></div></form></div></div>`;
+    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="addEventTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><h2 id="addEventTitle">Add an event</h2><p>Save a missing event to this device and start reviewing or creating stories.</p><form id="manualEventForm"><div class="field"><label for="suggestName">Event name *</label><input id="suggestName" required maxlength="150"></div><div class="field"><label for="suggestCity">City *</label><input id="suggestCity" required maxlength="100" value="Winnipeg, Manitoba"></div><div class="field"><label for="eventDate">Start date *</label><input id="eventDate" type="date" required></div><div class="field"><label for="eventEnd">End date (optional)</label><input id="eventEnd" type="date"></div><div class="field"><label for="eventVenue">Venue</label><input id="eventVenue" maxlength="150"></div><div class="field"><label for="eventCategory">Category</label><select id="eventCategory">${['Music','Comedy','Art','Film','Festival','Community','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2000"></textarea></div><div class="field"><label for="eventUrl">Official website (optional)</label><input id="eventUrl" type="url" placeholder="https://"></div><div class="modal-actions"><button type="submit" class="button button-full">Add event</button></div></form></div></div>`;
     $('#suggestName').focus();
   }
   function addManualEvent(form) {
@@ -400,9 +440,9 @@
     const date = format(start) + (end && end !== start ? ' – '+format(end) : '');
     if(events.some(e=>e.title.toLowerCase()===name.toLowerCase() && e.city.toLowerCase()===city.toLowerCase() && e.date===date)) { toast('This event already exists.'); return; }
     const category = $('#eventCategory').value;
-    const entry = {id:'manual-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),title:name,shortTitle:name,city,date,venue:$('#eventVenue').value.trim() || 'Venue not provided',category,tags:[category],description:$('#eventDescription').value.trim() || 'No description provided.',image:fallbackCover({title:name,category}),manual:true,sourceUrl:url};
+    const entry = {id:'manual-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),title:name,shortTitle:name,city,date,startDate:start,endDate:end||start,venue:$('#eventVenue').value.trim() || 'Venue not provided',category,tags:[category],description:$('#eventDescription').value.trim() || 'No description provided.',image:fallbackCover({title:name,category}),manual:true,sourceUrl:url};
     if(!write(manualKey,[...manualEvents(),entry])) return;
-    events.push(entry); closeModal(); activeCategory='All'; searchQuery=''; $('#eventSearch').value=''; $$('.filter-chip').forEach(n=>n.classList.toggle('selected',n.dataset.category==='All')); renderDiscover(); openEvent(entry.id); toast('Event added on this device.');
+    events.push(entry); closeModal(); activeCategory='All'; dateFilter='all'; if($('#dateFilter'))$('#dateFilter').value='all'; searchQuery=''; $('#eventSearch').value=''; $$('.filter-chip').forEach(n=>n.classList.toggle('selected',n.dataset.category==='All')); renderDiscover(); openEvent(entry.id); toast('Event added on this device.');
   }
   document.addEventListener('submit', e=>{if(e.target.id==='manualEventForm'){e.preventDefault();addManualEvent(e.target);}});
 
@@ -630,7 +670,14 @@
     window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Service worker registration failed:', error)));
   }
 
-  // Initial data, event list, and view.
+  // Initial data, event list, and view. Add V5.1 controls without replacing index.html.
+  const comedyChip=document.createElement('button');comedyChip.className='filter-chip';comedyChip.dataset.category='Comedy';comedyChip.textContent='Comedy';
+  $('#categoryFilters').insertBefore(comedyChip,$('#categoryFilters [data-category="Film"]'));
+  const browseTools=document.createElement('div');browseTools.className='browse-tools';
+  browseTools.innerHTML=`<label>Dates<select id="dateFilter"><option value="upcoming">Upcoming</option><option value="all">All dates</option><option value="past">Past events</option></select></label><label>Sort<select id="artworkSort"><option value="date">By date</option><option value="artwork">Artwork first</option></select></label>`;
+  $('#syncStatus').after(browseTools);
+  $('#dateFilter').addEventListener('change',e=>{dateFilter=e.target.value;renderDiscover();});
+  $('#artworkSort').addEventListener('change',e=>{artworkFirst=e.target.value==='artwork';renderDiscover();});
   renderDiscover();
   $('#refreshEvents').addEventListener('click', refreshEvents);
   refreshEvents();
