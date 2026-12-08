@@ -74,8 +74,10 @@
   }
   function normalizeImported(e) {
     const allArt = ['Showpass','Approved artwork','Manitoba Music artwork'].includes(e.imageSource) && Array.isArray(e.artwork) ? e.artwork.filter(a=>a && httpsUrl(a.url) && httpsUrl(a.sourceUrl) && typeof a.source==='string') : [];
-    const primaryArt = allArt.filter(a=>a.kind!=='event thumbnail');
-    const artwork = [...new Map((primaryArt.length?primaryArt:allArt).map(a=>[a.url,a])).values()].slice(0,3);
+    const official = e.officialArtwork && httpsUrl(e.officialArtwork.url) && httpsUrl(e.officialArtwork.sourceUrl) && typeof e.officialArtwork.source==='string' ? e.officialArtwork : null;
+    const orderedArt = official && e.imageSource!=='Approved artwork' ? [official,...allArt] : allArt;
+    const primaryArt = orderedArt.filter(a=>a.kind!=='event thumbnail');
+    const artwork = [...new Map((primaryArt.length?primaryArt:orderedArt).map(a=>[a.url,a])).values()].slice(0,3);
     const legacy = e.id==='swmm-2026' && /^https:\/\/www\.manitobamusic\.com\//.test(httpsUrl(e.image));
     const tags=Array.isArray(e.tags)?e.tags.filter(t=>typeof t==='string'):['Music','Live'];
     // Correct old cached comedy listings before their first V5.1 refresh.
@@ -87,7 +89,7 @@
       ticketUrl:httpsUrl(e.ticketUrl), showpassUrl:httpsUrl(e.showpassUrl), manitobaMusicUrl:httpsUrl(e.manitobaMusicUrl)};
   }
   const hasArtwork = e => Array.isArray(e.artwork) && e.artwork.length>0;
-  const artworkCredit = e => hasArtwork(e) ? 'Event artwork via '+e.artwork[0].source : (e.id==='swmm-2026' && e.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image');
+  const artworkCredit = e => hasArtwork(e) ? (e.artwork[0].kind==='official poster'?'Official poster via ':'Event artwork via ')+e.artwork[0].source : (e.id==='swmm-2026' && e.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image');
   const winnipegToday = () => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Winnipeg',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).filter(p=>p.type!=='literal').reduce((a,p)=>(a[p.type]=p.value,a),{});
   function todayISO(){const p=winnipegToday();return `${p.year}-${p.month}-${p.day}`;}
   const isoDate = e => /^\d{4}-\d{2}-\d{2}$/.test(e.startDate||e.date) ? (e.startDate||e.date) : ({'swmm-2026':'2026-01-22','swmm-2027':'2027-01-21','juno-2027':'2027-04-01','best-film-2026':'2026-10-03'}[e.id]||'');
@@ -146,6 +148,85 @@
   let reviewPhotos = [];
   let storyPhotos = [];
   let storyDraft = null;
+  let videoBusy = false;
+  let previewGeneration = 0;
+  const videoUrls = new Set();
+  const VIDEO_DB = 'evoke.storyMedia.v1';
+  const VIDEO_LIMIT = 25 * 1024 * 1024;
+  const MAX_CLIPS = 3;
+  const chapterLayouts = [['split','Editorial split'],['hero','Full-page photograph'],['collage','Photo collage'],['quote','Quote / reflection']];
+  const newMediaId = () => 'clip-' + (globalThis.crypto?.randomUUID?.() || Date.now()+'-'+Math.random().toString(36).slice(2));
+  function openVideoDb() {
+    return new Promise((resolve,reject) => {
+      if (!window.indexedDB) { reject(new Error('Video storage is unavailable in this browser.')); return; }
+      const req=indexedDB.open(VIDEO_DB,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('clips'))req.result.createObjectStore('clips');};
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Close other EVOKE tabs and try again.'));
+    });
+  }
+  async function clipStore(mode, action) {
+    const db=await openVideoDb();
+    try { return await new Promise((resolve,reject)=>{
+      const tx=db.transaction('clips',mode); const request=action(tx.objectStore('clips'));
+      tx.oncomplete=()=>resolve(request.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Video storage operation cancelled.'));
+    }); } finally {db.close();}
+  }
+  function clearVideoPreviews() {
+    previewGeneration++;
+    $$('#view-preview video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
+    videoUrls.forEach(u=>URL.revokeObjectURL(u));videoUrls.clear();
+  }
+  function inspectClip(file) {
+    return new Promise((resolve,reject)=>{
+      const video=document.createElement('video'); const url=URL.createObjectURL(file);
+      let settled=false;let timer;
+      const finish=(error,result)=>{if(settled)return;settled=true;clearTimeout(timer);video.onloadedmetadata=null;video.onloadeddata=null;video.onerror=null;video.removeAttribute('src');video.load();URL.revokeObjectURL(url);error?reject(error):resolve(result);};
+      timer=setTimeout(()=>finish(new Error('Could not read the video. Try an MP4 (H.264) or WebM clip.')),15000);
+      video.preload='auto';video.muted=true;video.playsInline=true;
+      video.onerror=()=>finish(new Error('This video cannot be played in your browser. Try MP4 (H.264) or WebM.'));
+      video.onloadedmetadata=()=>{if(!Number.isFinite(video.duration)||video.duration<=0||video.duration>30.05)finish(new Error('Choose a video no longer than 30 seconds.'));};
+      video.onloadeddata=()=>{
+        if(!Number.isFinite(video.duration)||video.duration<=0||video.duration>30.05){finish(new Error('Choose a video no longer than 30 seconds.'));return;}
+        try { const c=document.createElement('canvas'), scale=Math.min(1,640/Math.max(video.videoWidth,video.videoHeight)); c.width=Math.max(1,Math.round(video.videoWidth*scale)); c.height=Math.max(1,Math.round(video.videoHeight*scale));c.getContext('2d').drawImage(video,0,0,c.width,c.height);
+          finish(null,{duration:video.duration,width:video.videoWidth,height:video.videoHeight,poster:c.toDataURL('image/jpeg',.65)});
+        } catch {finish(new Error('Could not capture a video preview. Try another clip.'));}
+      };
+      video.src=url;
+    });
+  }
+  async function addStoryVideo(input) {
+    const file=input.files?.[0];input.value=''; if(!file||!storyDraft||videoBusy)return;
+    const draft=storyDraft;
+    if(draft.clips.length>=MAX_CLIPS){toast('Add up to three short videos.');return;}
+    if(file.size>VIDEO_LIMIT){toast('Video must be 25 MB or smaller.');return;}
+    if(!/^video\/(mp4|webm|quicktime|x-m4v)$/i.test(file.type||'') && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)){toast('Choose an MP4, WebM or compatible MOV video.');return;}
+    videoBusy=true;input.disabled=true;toast('Checking video and saving to device…');
+    try {
+      const meta=await inspectClip(file), id=newMediaId();
+      if(storyDraft!==draft)return;
+      await clipStore('readwrite',store=>store.put(file,id));
+      if(storyDraft!==draft){await clipStore('readwrite',store=>store.delete(id));return;}
+      draft.clips.push({id,name:file.name,caption:'',...meta});
+      renderStoryClips();toast('Video ready. Save draft to keep it in your story.');
+    } catch(e){toast(e?.message||'Could not save this video. Check device storage.');}
+    finally{videoBusy=false;input.disabled=(storyDraft===draft && draft.clips.length>=MAX_CLIPS);}
+  }
+  function renderStoryClips() {
+    const el=$('#storyClipList');if(!el||!storyDraft)return;
+    el.innerHTML=storyDraft.clips.map((clip,i)=>`<div class="studio-clip"><img src="${escapeHtml(clip.poster)}" alt="Video still"><div><strong>Clip ${i+1} · ${Math.round(clip.duration)} sec</strong><small>${escapeHtml(clip.name)}</small><input type="text" data-clip-caption="${i}" maxlength="180" aria-label="Clip ${i+1} caption" placeholder="Caption for this moment" value="${escapeHtml(clip.caption||'')}"></div><button type="button" class="studio-icon" data-remove-clip="${i}" aria-label="Remove clip ${i+1}">×</button></div>`).join('');
+    if($('#storyVideoInput'))$('#storyVideoInput').disabled=storyDraft.clips.length>=MAX_CLIPS;
+  }
+  function renderChapters() {
+    const el=$('#storyChapterList');if(!el||!storyDraft)return;
+    el.innerHTML=storyDraft.chapters.map((chapter,i)=>`<div class="studio-chapter"><div class="studio-chapter-head"><strong>Extra page ${i+1}</strong><div><button type="button" class="studio-icon" data-chapter-move="${i}" data-direction="-1" ${i===0?'disabled':''} aria-label="Move page earlier">↑</button><button type="button" class="studio-icon" data-chapter-move="${i}" data-direction="1" ${i===storyDraft.chapters.length-1?'disabled':''} aria-label="Move page later">↓</button><button type="button" class="studio-icon" data-chapter-remove="${i}" aria-label="Remove page">×</button></div></div><div class="field"><label>Headline<input data-chapter-field="title" data-chapter="${i}" maxlength="70" value="${escapeHtml(chapter.title||'')}" placeholder="A small detail, a big feeling"></label></div><div class="field"><label>Text<textarea data-chapter-field="text" data-chapter="${i}" maxlength="700" placeholder="Write your memory…">${escapeHtml(chapter.text||'')}</textarea></label></div><div class="studio-chapter-options"><label>Layout<select data-chapter-field="layout" data-chapter="${i}">${chapterLayouts.map(([k,label])=>`<option value="${k}" ${chapter.layout===k?'selected':''}>${label}</option>`).join('')}</select></label><label>Photo<select data-chapter-field="photo" data-chapter="${i}"><option value="-1" ${chapter.photo===-1?'selected':''}>No photo</option>${storyPhotos.map((_,j)=>`<option value="${j}" ${chapter.photo===j?'selected':''}>Photo ${j+1}</option>`).join('')}</select></label></div></div>`).join('');
+  }
+  async function hydrateStoryVideos() {
+    const gen=previewGeneration;
+    for (const video of $$('#view-preview video[data-clip-id]')) {
+      try {const blob=await clipStore('readonly',store=>store.get(video.dataset.clipId));if(gen!==previewGeneration||!video.isConnected)return;if(!(blob instanceof Blob))throw new Error('Video not found');const u=URL.createObjectURL(blob);videoUrls.add(u);video.src=u;video.addEventListener('error',()=>{const status=video.parentElement?.querySelector('.studio-video-status');if(status)status.textContent='This video cannot be played in this browser.';},{once:true});}
+      catch {if(gen===previewGeneration){const status=video.parentElement?.querySelector('.studio-video-status');if(status)status.textContent='Video not available on this device. The saved still is shown.';}}
+    }
+  }
   let toastTimer = null;
   let deferredInstallPrompt = null;
 
@@ -177,7 +258,9 @@
     toastTimer = setTimeout(() => node.classList.remove('show'), 2600);
   };
   const showView = name => {
+    if (currentView === 'preview' && name !== 'preview') clearVideoPreviews();
     currentView = name;
+    document.body.classList.toggle('studio-reading',name==='preview');
     $$('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
     $$('.nav-item').forEach(item => item.classList.toggle('active', item.dataset.nav === name || (name === 'preview' && item.dataset.nav === 'library')));
     $('#appMain').focus({ preventScroll: true });
@@ -244,7 +327,7 @@
       <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · <span data-artwork-credit>${escapeHtml(artworkCredit(event))}</span></p>
       ${event.address?`<p class="tiny-note">${escapeHtml(event.address)} · ${escapeHtml(event.city)}</p>`:''}
       ${event.cancelled?'<p class="evoke-event-notice">Cancelled according to the source. Check the original listing.</p>':event.scheduleConflict?'<p class="evoke-event-notice">Source schedule differs from the saved listing. Confirm the date with the ticket provider.</p>':event.soldOut?'<p class="evoke-event-notice">Sold out according to the source. Check for changes.</p>':''}
-      <div class="evoke-source-links">${httpsUrl(event.sourceUrl)?`<a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a>`:''}${event.ticketUrl&&!event.cancelled?`<a class="button button-outline button-small" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Tickets / availability ↗</a>`:''}${event.manitobaMusicUrl?`<a href="${escapeHtml(event.manitobaMusicUrl)}" target="_blank" rel="noopener noreferrer">Manitoba Music listing ↗</a>`:''}</div>
+      <div class="evoke-source-links">${httpsUrl(event.sourceUrl)?`<a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a>`:''}${event.ticketUrl&&!event.cancelled?`<a class="button button-outline button-small" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Tickets / availability ↗</a>`:''}${event.manitobaMusicUrl?`<a href="${escapeHtml(event.manitobaMusicUrl)}" target="_blank" rel="noopener noreferrer">Manitoba Music listing ↗</a>`:''}${httpsUrl(event.officialListing?.url)&&event.officialListing.url!==event.sourceUrl?`<a href="${escapeHtml(event.officialListing.url)}" target="_blank" rel="noopener noreferrer">Official organizer listing ↗</a>`:''}</div>
       ${hasArtwork(event)?`<section class="evoke-artwork-gallery"><div class="section-heading"><div><p class="eyebrow">FROM THE EVENT SOURCE</p><h2>Event artwork</h2></div></div><div class="evoke-artwork-grid">${event.artwork.map(a=>`<figure><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(a.url)}" data-artwork-gallery-image referrerpolicy="no-referrer" alt="${escapeHtml(a.kind+' for '+event.title)}" loading="lazy"></a><figcaption><a href="${escapeHtml(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a> · <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>`).join('')}</div></section>`:''}
       <div class="action-row"><button class="button" data-action="write-review" data-event-id="${event.id}">Write a review</button><button class="button button-outline" data-action="create-story" data-event-id="${event.id}">Create a story</button></div>
       <section class="content-section"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Attendee reviews</h2></div><span class="muted small">${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}</span></div>
@@ -319,16 +402,20 @@
       id: `story-${Date.now()}`, eventId, title: '', subtitle: '', intro: '', highlight: '', closing: '',
       template: 'art', layout: 'image-text', visibility: 'private', photos: [], author: 'You', status: 'draft'
     };
+    storyDraft.clips = (existing?.clips || []).map(c=>({...c}));
+    storyDraft.chapters = (existing?.chapters || []).map(c=>({...c}));
+    storyDraft.contents = existing?.contents ?? true;
     renderStoryCreator();
     showView('story');
   }
 
   function renderStoryCreator() {
+    storyDraft.clips ||= [];storyDraft.chapters ||= [];storyDraft.contents ??= true;
     const event = getEvent(storyDraft.eventId);
     $('#view-story').innerHTML = `
-      <div class="screen-header"><button class="back-button" data-nav="library">←</button><div><h1>Story Creator</h1><p>Turn your experience into a publication</p></div></div>
+      <div class="screen-header"><button class="back-button" data-nav="library">←</button><div><h1>Story Studio</h1><p>Make a living magazine from your experience.</p></div></div>
       <div class="form-shell">
-        <div class="step-caption"><span>YOUR STORY</span><span>Guided editor · Autosave prototype</span></div><div class="stepper"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+        <div class="step-caption"><span>YOUR STORY</span><span>Magazine editor · Saved on this device</span></div><div class="stepper"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
         <div class="form-card"><p class="eyebrow">01 · EVENT</p><h2>${escapeHtml(event.title)}</h2><p class="form-hint">${escapeHtml(event.date)} · ${escapeHtml(event.city)}</p><button class="button button-outline button-small" data-action="select-story-event">Choose another event</button></div>
         <div class="form-card"><p class="eyebrow">02 · THE STORY</p><h2>Give your story a title</h2>
           <div class="field"><label for="storyTitle">Title</label><input id="storyTitle" maxlength="70" placeholder="My JUNO Art Diary" value="${escapeHtml(storyDraft.title)}"></div>
@@ -338,29 +425,33 @@
           <div class="field"><label for="storyClosing">Closing reflection</label><textarea id="storyClosing" maxlength="700" placeholder="What will you remember most?">${escapeHtml(storyDraft.closing)}</textarea></div>
         </div>
         <div class="form-card"><p class="eyebrow">03 · PHOTOGRAPHS</p><h2>Bring your memories to life</h2><p class="form-hint">Choose up to 8 photos. Images are resized and saved locally in this prototype.</p><label class="upload-zone"><span>＋</span><span><strong>Add photographs</strong><small>Choose images from your device</small></span><input id="storyPhotoInput" type="file" accept="image/*" multiple></label><div id="storyPhotoPreview" class="photo-preview-grid"></div></div>
-        <div class="form-card"><p class="eyebrow">04 · DESIGN</p><h2>Choose your visual style</h2><p class="form-hint">You can change the style later without rewriting your story.</p>
+        <div class="form-card"><p class="eyebrow">04 · MOTION</p><h2>Let the moment move</h2><p class="form-hint">Add up to 3 clips, each 30 seconds or less and up to 25 MB. MP4 (H.264) or WebM recommended. Videos play in your digital story and appear as stills in the PDF.</p><label class="upload-zone"><span>▶</span><span><strong>Add a short video</strong><small>From your phone or computer</small></span><input id="storyVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mov,.mp4,.webm,.m4v"></label><div id="storyClipList" class="studio-clip-list"></div></div>
+        <div class="form-card"><p class="eyebrow">05 · DESIGN</p><h2>Choose your visual style</h2><p class="form-hint">You can change the style later without rewriting your story.</p>
           <div class="template-choices">
-            <button type="button" class="template-choice ${storyDraft.template === 'art' ? 'selected' : ''}" data-template="art"><div class="template-swatch art">My<br>Art<br>Diary <span>✳</span></div><strong>Art Diary</strong><small>Warm paper · Handwritten · Collage</small></button>
-            <button type="button" class="template-choice ${storyDraft.template === 'luxury' ? 'selected' : ''}" data-template="luxury"><div class="template-swatch luxury">THE<br>EVOKE<br>EDITION</div><strong>Luxury Editorial</strong><small>Dark · Serif · Cinematic</small></button>
+            <button type="button" class="template-choice ${storyDraft.template === 'art' ? 'selected' : ''}" data-template="art"><div class="template-swatch art"><span class="swatch-kicker">VOL. 01 · YOUR CITY</span><span class="swatch-diary">My Art<br><em>Diary</em></span><i class="swatch-paper-photo"></i><span class="swatch-note">A moment worth keeping ★</span></div><strong>Art Diary</strong><small>Paper · Handwriting · Taped photos</small></button>
+            <button type="button" class="template-choice ${storyDraft.template === 'luxury' ? 'selected' : ''}" data-template="luxury"><div class="template-swatch luxury"><span class="swatch-kicker">VOL. 01 · EVOKE</span><span class="swatch-masthead">The Edition</span><i class="swatch-cinema-photo"></i><span class="swatch-headline">A night<br><em>to remember.</em></span></div><strong>Luxury Editorial</strong><small>Full bleed · Ink · Champagne gold</small></button>
           </div>
-          <div class="field"><label>Page layout</label><div class="layout-options">${[['image-text','Image + text'],['collage','Photo collage'],['quote','Quote page']].map(([id,label])=>`<button type="button" class="layout-option ${storyDraft.layout===id?'selected':''}" data-layout="${id}"><div class="layout-mini"><span></span><span class="${id==='collage'?'half':'big'}"></span>${id!=='quote'?'<span></span>':''}</div><strong>${label}</strong></button>`).join('')}</div></div>
+          <div class="field"><label>Page layout</label><div class="layout-options">${[['image-text','Editorial split'],['collage','Photo collage'],['quote','Quote page'],['hero','Full-page photo']].map(([id,label])=>`<button type="button" class="layout-option ${storyDraft.layout===id?'selected':''}" data-layout="${id}"><div class="layout-mini"><span></span><span class="${id==='collage'?'half':'big'}"></span>${id!=='quote'?'<span></span>':''}</div><strong>${label}</strong></button>`).join('')}</div></div>
         </div>
-        <div class="form-card"><h2>Publishing</h2><p class="form-hint">Keep this story private while you work, or publish it after preview.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="storyVisibility" value="private" ${storyDraft.visibility==='private'?'checked':''}><span><strong>Private</strong><br>Only you can see it</span></label><label class="radio-card"><input type="radio" name="storyVisibility" value="public" ${storyDraft.visibility==='public'?'checked':''}><span><strong>Public</strong><br>Show on the event page</span></label></div></div>
+        <div class="form-card"><p class="eyebrow">06 · EXTRA PAGES</p><h2>Build your own issue</h2><p class="form-hint">Your cover, opening, highlight and closing are included automatically. Add up to 8 extra pages, with your own headlines, text and photos.</p><label class="studio-contents"><input id="storyContents" type="checkbox" ${storyDraft.contents?'checked':''}> Include a contents page</label><div id="storyChapterList"></div><button class="button button-outline button-small" type="button" data-action="add-chapter">＋ Add a page</button></div>
+        <div class="form-card"><h2>Publishing</h2><p class="form-hint">Keep your story private or publish it on this device. This prototype does not upload or share your content.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="storyVisibility" value="private" ${storyDraft.visibility==='private'?'checked':''}><span><strong>Private</strong><br>Only you can see it</span></label><label class="radio-card"><input type="radio" name="storyVisibility" value="public" ${storyDraft.visibility==='public'?'checked':''}><span><strong>Public</strong><br>Show on this device’s event page</span></label></div></div>
         <div class="form-actions"><button class="button button-outline" type="button" data-action="save-story">Save draft</button><button class="button" type="button" data-action="preview-story">Preview story →</button></div>
       </div>`;
     renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');
+    renderStoryClips();renderChapters();
     wireStoryInputs();
   }
 
   function wireStoryInputs() {
     const fields = ['storyTitle','storySubtitle','storyIntro','storyHighlight','storyClosing'];
     fields.forEach(id => { const node = $(`#${id}`); node?.addEventListener('input', () => { storyDraft[fieldFor(id)] = node.value; }); });
+    $('#storyContents')?.addEventListener('change',e=>storyDraft.contents=e.target.checked);
     $$('input[name="storyVisibility"]').forEach(node => node.addEventListener('change', () => { storyDraft.visibility = node.value; }));
   }
   const fieldFor = id => ({storyTitle:'title',storySubtitle:'subtitle',storyIntro:'intro',storyHighlight:'highlight',storyClosing:'closing'})[id];
 
   function saveStory(showMessage = true) {
-    if (!storyDraft) return false;
+    if (!storyDraft || videoBusy) return false;
     storyDraft.photos = [...storyPhotos];
     storyDraft.updatedAt = new Date().toISOString();
     storyDraft.status = storyDraft.status === 'published' ? 'published' : 'draft';
@@ -368,40 +459,54 @@
     const index = stories.findIndex(item => item.id === storyDraft.id);
     if (index >= 0) stories[index] = { ...stories[index], ...storyDraft };
     else stories.unshift({ ...storyDraft });
+    const oldClips = read(STORAGE.stories).find(item=>item.id===storyDraft.id)?.clips || [];
     const saved = write(STORAGE.stories, stories);
+    if(saved) for(const clip of oldClips) if(!(storyDraft.clips||[]).some(c=>c.id===clip.id))clipStore('readwrite',store=>store.delete(clip.id)).catch(()=>{});
     if (saved && showMessage) toast('Story draft saved on this device.');
     return saved;
   }
 
   function buildPublicationPages(story) {
-    const event = getEvent(story.eventId);
-    const photos = story.photos || [];
-    const primaryPhoto = photos[0] || event.image;
-    const secondPhoto = photos[1] || primaryPhoto;
-    const thirdPhoto = photos[2] || secondPhoto;
-    const style = story.template === 'luxury' ? 'luxury' : 'art';
-    const kicker = style === 'luxury' ? 'THE EVOKE EDITION' : 'A PERSONAL EVENT DIARY';
-    const page = (inner, number) => `<article class="publication-page ${style}"><div class="pub-kicker">${kicker} · ${escapeHtml(event.city)}</div>${inner}<div class="pub-footer"><span>${escapeHtml(story.title || 'My Event Story')}</span><span>${String(number).padStart(2,'0')}</span></div></article>`;
-    const title = escapeHtml(story.title || 'A Story Worth Remembering');
-    const subtitle = escapeHtml(story.subtitle || event.title);
-    const intro = escapeHtml(story.intro || 'Every event leaves a feeling. This is a place to keep mine.');
-    const highlight = escapeHtml(story.highlight || 'The moments between the photographs are often the ones we remember most.');
-    const closing = escapeHtml(story.closing || 'Some experiences stay with us long after the evening ends.');
-    const cover = page(`<h2>${title}</h2><div class="pub-subtitle">${subtitle}</div><img class="pub-image" src="${escapeHtml(primaryPhoto)}" alt="Story cover photograph"><p class="pub-body">${escapeHtml(event.title)}<br>${escapeHtml(event.date)}</p><p class="pub-title-accent" style="font:italic 18px Georgia,serif;margin-top:18px">Capture the feeling.</p>`,1);
-    const introPage = page(`<h2><span class="pub-title-accent">The</span> beginning</h2><div class="pub-subtitle">A little context before the memories</div><p class="pub-body">${intro}</p><img class="pub-image" src="${escapeHtml(secondPhoto)}" alt="Event memory photograph">`,2);
-    const memoryPage = story.layout === 'quote'
-      ? page(`<h2>What stayed with me</h2><div class="pub-quote pub-title-accent">“${highlight}”</div><img class="pub-image" src="${escapeHtml(thirdPhoto)}" alt="Favourite event moment">`,3)
-      : story.layout === 'collage'
-        ? page(`<h2>Moments worth keeping</h2><div class="pub-photo-collage"><img src="${escapeHtml(primaryPhoto)}" alt="Event memory"><img src="${escapeHtml(secondPhoto)}" alt="Event memory"><img src="${escapeHtml(thirdPhoto)}" alt="Event memory"><img src="${escapeHtml(photos[3] || primaryPhoto)}" alt="Event memory"></div><p class="pub-body">${highlight}</p>`,3)
-        : page(`<h2>Moments worth keeping</h2><img class="pub-image" src="${escapeHtml(thirdPhoto)}" alt="Favourite event moment"><p class="pub-body">${highlight}</p>`,3);
-    const closingPage = page(`<h2 class="pub-title-accent">Until next time.</h2><div class="pub-subtitle">What I will remember</div><p class="pub-body">${closing}</p>${photos.length > 3 ? `<img class="pub-image" src="${escapeHtml(photos[3])}" alt="Another event memory">` : ''}<p class="pub-title-accent" style="font:italic 24px Georgia,serif;margin-top:35px">The best pages are still blank.</p>`,4);
-    return [cover,introPage,memoryPage,closingPage];
+    const event=getEvent(story.eventId), photos=story.photos||[], clips=story.clips||[], chapters=story.chapters||[];
+    const theme=story.template==='luxury'?'luxury':'art', luxury=theme==='luxury';
+    const title=story.title||'Untitled story', subtitle=story.subtitle||event.title;
+    const sections=[]; const date=eventDateText(event);
+    const ph=(src,cls='',caption='')=>src?`<figure class="studio-photo ${cls}"><img src="${escapeHtml(src)}" alt="${escapeHtml(caption||'Story photograph')}" data-fallback="${fallbackCover(event)}">${caption?`<figcaption>${escapeHtml(caption)}</figcaption>`:''}</figure>`:'';
+    const body=t=>t?`<p class="studio-body">${escapeHtml(t)}</p>`:'';
+    const headline=t=>`<h2 class="studio-headline">${escapeHtml(t)}</h2>`;
+    const quote=t=>t?`<blockquote class="studio-quote">${escapeHtml(t)}</blockquote>`:'';
+    const coverPhoto=photos[0];
+    const coverImage=coverPhoto||event.image||fallbackCover(event);
+    const gallery=items=>`<div class="studio-gallery ${items.length===1?'solo':''}">${items.map((src,i)=>ph(src,'gallery-photo',`Memory ${i+1}`)).join('')}</div>`;
+    const add=(name,cls,inner)=>sections.push({name,cls,inner});
+    const cover=luxury?`<div class="studio-cover-media">${ph(coverImage)}<div class="studio-cover-shade"></div></div><div class="studio-cover-top"><span>VOL. 01</span><span>THE EVOKE EDITION</span></div><div class="studio-masthead">EVOKE<span>THE EDITION</span></div><div class="studio-cover-copy"><span class="studio-overline">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</span>${headline(title)}<p class="studio-subtitle">${escapeHtml(subtitle)}</p><p class="studio-overline">${escapeHtml(date)}</p>${!coverPhoto?'<span class="studio-media-credit">Event cover · not a personal photograph</span>':''}</div>`:
+      `<div class="studio-cover-top"><span>VOL. 01 · PERSONAL DIARY</span><span>EVOKE</span></div><div class="studio-diary-mark">My event <i>diary</i></div>${headline(title)}<p class="studio-subtitle">${escapeHtml(subtitle)}</p><div class="studio-art-cover-grid"><div><span class="studio-overline">INSIDE THIS DIARY</span><p class="studio-cover-context">${escapeHtml(event.title)}</p><p>${escapeHtml(event.city)}<br>${escapeHtml(date)}</p><span class="studio-doodle">✳</span></div>${ph(coverImage,'taped cover-polaroid',coverPhoto?'A moment to keep':'Event cover · not a personal photograph')}</div><div class="studio-note">Capture the feeling.<br>Create the story.</div>`;
+    add('Cover','studio-cover-page',cover);
+    const introPhoto=photos[1]||photos[0];
+    add('The beginning','studio-opening',`${luxury&&introPhoto?ph(introPhoto,'wide-photo'):''}<div class="studio-overline">01 · THE BEGINNING</div>${headline('The beginning')}${!luxury&&introPhoto?ph(introPhoto,'taped wide-photo'):''}<div class="studio-opening-copy">${body(story.intro)}<div class="studio-side-note"><span>${escapeHtml(event.venue)}</span><br>${escapeHtml(date)}</div></div>`);
+    const highlightPhoto=photos[2]||photos[1]||photos[0];
+    const sectionLayout=(layout,t,txt,pic,items=[])=>{
+      const h=headline(t), frame=ph(pic,luxury?'':'taped');
+      if(layout==='quote')return `${h}${quote(txt)}${frame}`;
+      if(layout==='collage')return `${h}${items.length?gallery(items):frame}${body(txt)}`;
+      if(layout==='hero'&&pic)return `<div class="studio-hero-image">${ph(pic)}<div class="studio-cover-shade"></div></div><div class="studio-hero-copy">${h}${body(txt)}</div>`;
+      return `<div class="studio-split ${!pic?'no-media':''}">${frame}<div>${h}${body(txt)}</div></div>`;
+    };
+    add('The highlight',`studio-feature ${story.layout==='hero'&&highlightPhoto?'studio-hero':''}`,sectionLayout(story.layout||'image-text','Moments worth keeping',story.highlight,highlightPhoto,photos.slice(0,4)));
+    chapters.forEach((c,i)=>{const pic=photos[c.photo], name=c.title||`Extra page ${i+1}`;add(name,`studio-feature ${c.layout==='hero'&&pic?'studio-hero':''}`,sectionLayout(c.layout,name,c.text,pic,c.photo>=0?photos.slice(c.photo,c.photo+4):[]));});
+    // Include all uploaded photos, not just the first four used by the old template.
+    if(photos.length>3)for(let i=3;i<photos.length;i+=4)add('The photo diary','studio-gallery-page',`${headline(i===3?'The photo diary':'More memories')}${gallery(photos.slice(i,i+4))}`);
+    clips.forEach((c,i)=>add(`In motion ${i+1}`,'studio-motion',`<span class="studio-overline">MOTION · ${String(i+1).padStart(2,'0')} · ${Math.round(c.duration)} SEC</span>${headline('In motion')}<div class="studio-video-wrap"><video controls playsinline preload="metadata" data-clip-id="${escapeHtml(c.id)}" poster="${escapeHtml(c.poster||'')}"></video><p class="studio-video-status" role="status">Press play to relive the moment.</p><div class="studio-video-print"><img src="${escapeHtml(c.poster||'')}" alt="Still frame from short video"><p>Video moment · ${Math.round(c.duration)} seconds · still image in print</p></div></div>${body(c.caption)}`));
+    add('The last page','studio-ending',`<div class="studio-end-mark">${luxury?'◇':'✳'}</div><span class="studio-overline">THE LAST PAGE</span>${headline('Until next time.')}${quote(story.closing)}<div class="studio-ending-sign">${escapeHtml(story.author||'You')} <span>· EVOKE</span></div>`);
+    if(story.contents){const contents=sections.slice(1).map((sec,i)=>`<div><span>${String(i+3).padStart(2,'0')}</span><span>${escapeHtml(sec.name)}</span></div>`).join('');sections.splice(1,0,{name:'Contents',cls:'studio-contents-page',inner:`<span class="studio-overline">IN THIS ISSUE</span>${headline('Contents')}<div class="studio-toc">${contents}</div><div class="studio-from-editor"><span class="studio-overline">FROM THE AUTHOR</span><p>${escapeHtml(subtitle)}</p><p>${escapeHtml(story.author||'You')} · ${escapeHtml(event.city)}</p></div>`});}
+    return sections.map((sec,i)=>`<article id="story-page-${i+1}" class="publication-page studio-page ${theme} ${sec.cls}"><div class="studio-page-inner">${sec.inner}</div><footer class="studio-footer"><span>EVOKE · ${escapeHtml(title)}</span><span>${String(i+1).padStart(2,'0')}</span></footer></article>`);
   }
 
   function renderPreview() {
+    clearVideoPreviews();
     const pages = buildPublicationPages(storyDraft);
-    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><button class="button button-outline button-small" data-nav="story">← Edit story</button><div><span class="muted small">${pages.length} pages · ${storyDraft.template === 'luxury' ? 'Luxury Editorial' : 'Art Diary'}</span></div><button class="button button-small" data-action="export-pdf">Export PDF</button></div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button><button class="button" data-action="publish-story">${storyDraft.visibility === 'public' ? 'Publish story' : 'Save privately'}</button></div><p class="muted small print-hide" style="text-align:center">PDF export opens your browser's print dialog. Choose “Save as PDF”.</p>`;
-    showView('preview');
+    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><div class="studio-toolbar-left"><button class="button button-outline button-small" data-nav="story">← Edit</button><button class="button button-outline button-small" data-nav="library">My stories</button></div><div><span class="muted small">${pages.length} pages · ${storyDraft.template === 'luxury' ? 'Luxury Editorial' : 'Art Diary'}</span></div><button class="button button-small" data-action="export-pdf">Export PDF</button></div><div class="studio-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<button type="button" data-page-jump="${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button><button class="button" data-action="publish-story">${storyDraft.visibility === 'public' ? 'Publish locally' : 'Save privately'}</button></div><p class="muted small print-hide" style="text-align:center">Digital stories play your videos. PDF export includes a still frame for each video, not playback. Choose “Save as PDF” in the print dialog.</p>`;
+    showView('preview');hydrateStoryVideos();
   }
 
   function renderLibrary() {
@@ -415,7 +520,7 @@
 
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">M</div><h2>EVOKE Explorer</h2><p class="muted small">Local prototype profile · Not connected to an account</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Stories</span></div><div class="profile-stat"><strong>${stories.filter(s=>s.status==='published').length}</strong><span>Published</span></div></div><button class="button button-outline button-full" data-action="edit-profile">Profile settings (demo)</button></div><div class="form-card" style="margin-top:18px"><h2>About this prototype</h2><p class="form-hint">EVOKE is currently a local-first PWA prototype. Your reviews, stories and compressed photographs are stored in this browser on this device. They are not uploaded or shared with other users.</p><button class="button button-outline button-small" data-action="clear-demo">Clear local prototype data</button></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">M</div><h2>EVOKE Explorer</h2><p class="muted small">Local prototype profile · Not connected to an account</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Stories</span></div><div class="profile-stat"><strong>${stories.filter(s=>s.status==='published').length}</strong><span>Published</span></div></div><button class="button button-outline button-full" data-action="edit-profile">Profile settings (demo)</button></div><div class="form-card" style="margin-top:18px"><h2>About this prototype</h2><p class="form-hint">EVOKE is currently a local-first PWA prototype. Your reviews, stories and compressed photographs are stored in this browser. Short video files use local IndexedDB storage. They are not uploaded or shared with other users.</p><button class="button button-outline button-small" data-action="clear-demo">Clear local prototype data</button></div>`;
   }
 
   function openCreateMenu() {
@@ -481,6 +586,7 @@
   function startReview(id) { selectedEventId = id || selectedEventId; renderReviewForm(); }
 
   function navigate(name) {
+    if(videoBusy){toast('Video is still being prepared.');return;}
     if (name === 'event') { renderEvent(); showView('event'); }
     else if (name === 'library') { renderLibrary(); showView('library'); }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
@@ -500,7 +606,7 @@
         case 'write-review': startReview(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
         case 'create-story': startStory(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
         case 'choose-create-review': closeModal(); openEventPicker(); $('#modalRoot').dataset.next = 'review'; break;
-        case 'choose-create-story': closeModal(); openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
+        case 'choose-create-story': closeModal(); storyDraft=null;storyPhotos=[];openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
         case 'select-story-event': openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
         case 'suggest-event': openSuggestEvent(); break;
         case 'save-event-suggestion': {
@@ -515,8 +621,10 @@
           if (write(STORAGE.reviews, reviews)) { toast('Review draft saved on this device.'); renderLibrary(); showView('library'); }
           break;
         }
-        case 'save-story': saveStory(); break;
+        case 'add-chapter': if(storyDraft.chapters.length>=8){toast('You can add up to eight extra pages.');break;} storyDraft.chapters.push({title:'',text:'',layout:'split',photo:storyPhotos.length?0:-1});renderChapters();break;
+        case 'save-story': if(videoBusy){toast('Video is still being prepared.');break;} saveStory(); break;
         case 'preview-story': {
+          if(videoBusy){toast('Video is still being prepared.');break;}
           storyDraft.title = $('#storyTitle')?.value.trim() ?? storyDraft.title;
           storyDraft.subtitle = $('#storySubtitle')?.value.trim() ?? storyDraft.subtitle;
           storyDraft.intro = $('#storyIntro')?.value.trim() ?? storyDraft.intro;
@@ -524,7 +632,7 @@
           storyDraft.closing = $('#storyClosing')?.value.trim() ?? storyDraft.closing;
           storyDraft.photos = [...storyPhotos];
           if (!storyDraft.title) { toast('Give your story a title first.'); $('#storyTitle').focus(); break; }
-          saveStory(false); renderPreview(); break;
+          if(saveStory(false))renderPreview(); break;
         }
         case 'export-pdf': window.print(); break;
         case 'publish-story': {
@@ -536,7 +644,10 @@
         case 'edit-profile': toast('Account profiles will be connected when the backend is added.'); break;
         case 'clear-demo': {
           if (confirm('Delete all reviews, stories and suggestions saved by this prototype on this device?')) {
+            if(videoBusy){toast('Wait for video preparation to finish.');break;}
+            try{await clipStore('readwrite',store=>store.clear());}catch(e){console.warn('Video storage clear failed',e);toast('Could not clear video storage. Try again.');break;}
             Object.values(STORAGE).forEach(key => localStorage.removeItem(key));
+            storyDraft=null;storyPhotos=[];clearVideoPreviews();
             localStorage.removeItem('evoke.eventSuggestions.v1'); localStorage.removeItem(manualKey); events.splice(0, events.length, ...baseEvents); selectedEventId=events[0].id;
             renderProfile(); toast('Local prototype data cleared.');
           }
@@ -545,6 +656,10 @@
       }
       return;
     }
+    const jump=event.target.closest('[data-page-jump]');if(jump){$('#story-page-'+jump.dataset.pageJump)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    const clipRemove=event.target.closest('[data-remove-clip]');if(clipRemove&&storyDraft){const clip=storyDraft.clips.splice(Number(clipRemove.dataset.removeClip),1)[0];if(clip&&!read(STORAGE.stories).some(s=>(s.clips||[]).some(c=>c.id===clip.id)))clipStore('readwrite',store=>store.delete(clip.id)).catch(()=>{});renderStoryClips();return;}
+    const chapterRemove=event.target.closest('[data-chapter-remove]');if(chapterRemove&&storyDraft){storyDraft.chapters.splice(Number(chapterRemove.dataset.chapterRemove),1);renderChapters();return;}
+    const chapterMove=event.target.closest('[data-chapter-move]');if(chapterMove&&storyDraft){const a=Number(chapterMove.dataset.chapterMove),b=a+Number(chapterMove.dataset.direction);if(b>=0&&b<storyDraft.chapters.length){[storyDraft.chapters[a],storyDraft.chapters[b]]=[storyDraft.chapters[b],storyDraft.chapters[a]];renderChapters();}return;}
     const template = event.target.closest('[data-template]');
     if (template && storyDraft) {
       storyDraft.template = template.dataset.template;
@@ -577,7 +692,7 @@
     if (remove) {
       const index = Number(remove.dataset.removePhoto);
       if (remove.dataset.removeTarget === 'review') { reviewPhotos.splice(index,1); renderPhotoPreviews($('#reviewPhotoPreview'), reviewPhotos, 'review'); }
-      else { storyPhotos.splice(index,1); renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story'); }
+      else { storyPhotos.splice(index,1);storyDraft.chapters.forEach(c=>{if(c.photo===index)c.photo=-1;else if(c.photo>index)c.photo--;});renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');renderChapters(); }
       return;
     }
     const picked = event.target.closest('[data-pick-event]');
@@ -596,7 +711,7 @@
     const openStory = event.target.closest('[data-story]');
     if (openStory) {
       const story = read(STORAGE.stories).find(item => item.id === openStory.dataset.story);
-      if (story) { storyDraft = story; renderPreview(); }
+      if (story) { storyDraft = {...story,clips:(story.clips||[]).map(c=>({...c})),chapters:(story.chapters||[]).map(c=>({...c}))}; storyPhotos=[...(story.photos||[])]; renderPreview(); }
       else toast('This is an example story cover. Create your own story to try the editor.');
       return;
     }
@@ -611,6 +726,9 @@
   });
 
   document.addEventListener('input', event => {
+    const t=event.target;
+    if(storyDraft && t.dataset.clipCaption!==undefined){const c=storyDraft.clips[Number(t.dataset.clipCaption)];if(c)c.caption=t.value;}
+    if(storyDraft && t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;}
     if (event.target.id === 'eventSearch') {
       searchQuery = event.target.value;
       $('#clearSearch').hidden = !searchQuery;
@@ -631,7 +749,9 @@
 
   document.addEventListener('change', async event => {
     if (event.target.id === 'reviewPhotoInput') reviewPhotos = await handleFileInput(event.target, $('#reviewPhotoPreview'), reviewPhotos, 5, 'review');
-    if (event.target.id === 'storyPhotoInput') storyPhotos = await handleFileInput(event.target, $('#storyPhotoPreview'), storyPhotos, 8, 'story');
+    if (event.target.id === 'storyPhotoInput') {storyPhotos = await handleFileInput(event.target, $('#storyPhotoPreview'), storyPhotos, 8, 'story');renderChapters();}
+    if (event.target.id === 'storyVideoInput') await addStoryVideo(event.target);
+    const t=event.target;if(storyDraft&&t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;}
   });
 
   document.addEventListener('submit', event => {
