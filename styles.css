@@ -308,3 +308,19 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0 0 8px; }
 }
 
 .modal { max-height: 90vh; overflow-y: auto; }
+
+/* EVOKE V5.0: preserve the complete artwork rather than cropping text off posters. */
+.event-art.has-event-artwork { height:clamp(170px, 30vw, 265px); background:#171b1b; }
+.event-art.has-event-artwork img { object-fit:contain; }
+.event-art.has-event-artwork .art-label { background:rgba(15,18,18,.85); border-radius:5px; padding:4px 7px; }
+.event-cover.has-event-artwork { height:auto; background:#181d1b; }
+.event-cover.has-event-artwork img { height:auto; max-height:430px; min-height:150px; object-fit:contain; }
+.event-cover.has-event-artwork::after { display:none; }
+.event-cover.has-event-artwork .event-cover-copy { position:relative; inset:auto; padding:20px; }
+.evoke-source-links { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:14px 0; }
+.evoke-event-notice { padding:10px 14px; border:1px solid #c0a376; border-radius:10px; font-size:14px; }
+.evoke-artwork-gallery { margin:24px 0; }
+.evoke-artwork-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:12px; }
+.evoke-artwork-grid figure { margin:0; min-width:0; }
+.evoke-artwork-grid img { display:block; width:100%; height:230px; object-fit:contain; background:#181d1b; border-radius:12px; }
+.evoke-artwork-grid figcaption { font-size:12px; line-height:1.5; padding:6px 0; }

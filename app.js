@@ -60,10 +60,38 @@
     return rules.find(([k,r])=>r.test(t))?.[0] || (coverKinds.includes((e.category||'').toLowerCase()) ? e.category.toLowerCase() : 'music');
   }
   const fallbackCover = e => 'assets/covers/'+coverKind(e)+'.svg';
-  const normalizeImported = e => ({...e,image: /^https:\/\/www\.manitobamusic\.com\//.test(e.image||'') ? e.image : (e.id==='swmm-2026'?'assets/swmm-2026.svg':fallbackCover(e)),tags:Array.isArray(e.tags)?e.tags:['Music','Live']});
-  document.addEventListener('error', ev => { const img=ev.target; if(img.tagName==='IMG' && img.dataset.fallback && !img.dataset.retried){img.dataset.retried='1';img.src=img.dataset.fallback;} },true);
+  function httpsUrl(value) {
+    if(typeof value !== 'string' || /[\s<>"'`]/.test(value)) return '';
+    try { const u=new URL(value); return u.protocol==='https:' && u.hostname.includes('.') && !u.username && !u.password && (!u.port || u.port==='443') ? value : ''; } catch { return ''; }
+  }
+  function validImported(e) {
+    if(!e || typeof e.title!=='string' || typeof e.date!=='string' || typeof e.venue!=='string' || typeof e.city!=='string') return false;
+    if(e.id==='swmm-2026') return e.sourceUrl===baseEvents[1].sourceUrl;
+    if(typeof e.id!=='string' || !httpsUrl(e.sourceUrl) || !/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return false;
+    if(/^mbmusic-\d+(?:-\d{4}-\d{2}-\d{2})?$/.test(e.id)) return /^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+(?:\/[^?#]*)?$/.test(e.sourceUrl);
+    if(/^showpass-\d+$/.test(e.id)) return ['www.showpass.com','showpass.com'].includes(new URL(e.sourceUrl).hostname);
+    return false;
+  }
+  function normalizeImported(e) {
+    const artwork = ['Showpass','Approved artwork'].includes(e.imageSource) && Array.isArray(e.artwork) ? e.artwork.filter(a=>a && httpsUrl(a.url) && httpsUrl(a.sourceUrl) && typeof a.source==='string').slice(0,3) : [];
+    const legacy = e.id==='swmm-2026' && /^https:\/\/www\.manitobamusic\.com\//.test(httpsUrl(e.image));
+    const tags=Array.isArray(e.tags)?e.tags.filter(t=>typeof t==='string'):['Music','Live'];
+    if(e.cancelled && !tags.includes('Cancelled'))tags.unshift('Cancelled');
+    else if(e.soldOut && !tags.includes('Sold out'))tags.unshift('Sold out');
+    return {...e, artwork, image: artwork[0]?.url || (legacy?e.image:(e.id==='swmm-2026'?'assets/swmm-2026.svg':fallbackCover(e))), tags,
+      ticketUrl:httpsUrl(e.ticketUrl), showpassUrl:httpsUrl(e.showpassUrl), manitobaMusicUrl:httpsUrl(e.manitobaMusicUrl)};
+  }
+  const hasArtwork = e => Array.isArray(e.artwork) && e.artwork.length>0;
+  const artworkCredit = e => hasArtwork(e) ? 'Event artwork via '+e.artwork[0].source : (e.id==='swmm-2026' && e.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image');
+  const eventDateText = e => e.date + (e.startTime ? ' · '+e.startTime+' CT' : '');
+  function sourceUpdateText(data) {
+    if(!data.sourceStatus) return data.lastSuccess ? 'Last source update: '+new Date(data.lastSuccess).toLocaleString() : 'Waiting for first scheduled import.';
+    const labels={ok:'updated',partial:'partial update',blocked:'access denied / paused',error:'unavailable',rate_limited:'rate limited',disabled:'disabled'};
+    return Object.entries(data.sourceStatus).map(([name,st])=>name+': '+(labels[st.status]||'unknown')+(Number.isInteger(st.records)?' · '+st.records+' records':'')+(st.lastSuccess?' · last successful '+new Date(st.lastSuccess).toLocaleString():'')).join(' | ');
+  }
+  document.addEventListener('error', ev => { const img=ev.target; if(img.tagName==='IMG' && img.hasAttribute('data-artwork-gallery-image')){img.closest('figure')?.setAttribute('hidden','');return;} if(img.tagName==='IMG' && img.dataset.fallback && !img.dataset.retried){img.dataset.retried='1';img.src=img.dataset.fallback; const parent=img.closest('.event-cover, .event-art'); if(parent){parent.classList.remove('has-event-artwork'); const credit=parent.parentElement.querySelector('[data-artwork-credit]'); if(credit)credit.textContent='Illustrative cover (source artwork unavailable)';}} },true);
 
-  const events = [...new Map([...baseEvents, ...manualEvents(), ...(snapshot?.events||[]).map(normalizeImported)].map(e=>[e.id,e])).values()];
+  const events = [...new Map([...baseEvents, ...manualEvents(), ...(Array.isArray(snapshot?.events)?snapshot.events:[]).filter(validImported).map(normalizeImported)].map(e=>[e.id,e])).values()];
   let syncing=false;
   async function refreshEvents(){
     if(syncing)return; syncing=true;
@@ -72,12 +100,12 @@
     try{
       const r=await fetch('./events.json',{cache:'no-store'});if(!r.ok)throw Error('Unavailable');
       const data=await r.json();if(!Array.isArray(data.events))throw Error('Invalid response');
-      if(!data.lastSuccess){status.textContent='Waiting for first scheduled import.';return;}
-      const valid=data.events.filter(e=> (e.id==='swmm-2026' && e.sourceUrl===baseEvents[1].sourceUrl && typeof e.title==='string') || /^mbmusic-\d+(?:-\d{4}-\d{2}-\d{2})?$/.test(e.id)&&typeof e.title==='string'&&typeof e.date==='string'&&/^https:\/\/www\.manitobamusic\.com\/livemusic\/display,event\/\d+(?:\/[^?#]*)?$/.test(e.sourceUrl));
-      const merged=new Map((snapshot?.events||[]).map(e=>[e.id,e]));valid.forEach(e=>merged.set(e.id,e));snapshot={...data,events:[...merged.values()]};
+      const valid=data.events.filter(validImported);
+      if(!valid.length && data.events.length) throw Error('Invalid event records');
+      const merged=new Map((Array.isArray(snapshot?.events)?snapshot.events:[]).filter(validImported).map(e=>[e.id,e]));valid.forEach(e=>merged.set(e.id,e));snapshot={...data,events:[...merged.values()]};
       try{localStorage.setItem(syncKey,JSON.stringify(snapshot));}catch{}
       for(const e of snapshot.events){const i=events.findIndex(x=>x.id===e.id);if(i<0)events.push(normalizeImported(e));else events[i]=normalizeImported(e);}
-      status.textContent='Last source update: '+new Date(data.lastSuccess).toLocaleString()+(data.failures?' (partial import)':'');
+      status.textContent=sourceUpdateText(data);
       renderDiscover();
     }catch{status.textContent='Could not refresh. Saved listings retained.'+(snapshot?.lastSuccess?' Last update: '+new Date(snapshot.lastSuccess).toLocaleString():'');}
     finally{syncing=false;button.disabled=false;}
@@ -142,8 +170,8 @@
     $('#eventCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`;
     $('#eventGrid').innerHTML = filtered.map(event => `
       <article class="event-card" data-event="${event.id}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
-        <div class="event-art"><img src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
-        <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.date)}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}</p><p>${escapeHtml(event.description)}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
+        <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"><span class="art-label">${escapeHtml(event.category)}</span></div>
+        <div class="event-info"><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(eventDateText(event))}<br>${escapeHtml(event.city)}</p><p class="tiny-note">${escapeHtml(event.source || (event.manual ? "Added on this device" : "Demo listing"))}${hasArtwork(event)?' · <span data-artwork-credit>'+escapeHtml(artworkCredit(event))+'</span>':''}</p><p>${escapeHtml(event.description)}</p><div class="event-tags">${event.tags.slice(0,2).map(tag => `<span class="mini-tag">${escapeHtml(tag)}</span>`).join('')}</div></div>
       </article>`).join('');
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
@@ -170,10 +198,14 @@
     const avg = reviews.filter(r => r.rating).length ? (reviews.filter(r => r.rating).reduce((sum, r) => sum + r.rating, 0) / reviews.filter(r => r.rating).length).toFixed(1) : null;
     $('#view-event').innerHTML = `
       <div class="screen-header"><button class="back-button" data-nav="discover" aria-label="Back">←</button><div><h1>Event details</h1><p>Explore the event and its experiences</p></div></div>
-      <div class="event-cover"><img src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
-      <div class="event-detail-meta"><span>◷ ${escapeHtml(event.date)}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
+      <div class="event-cover ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
+      <div class="event-detail-meta"><span>◷ ${escapeHtml(eventDateText(event))}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
       <p class="event-description">${escapeHtml(event.description)}</p>
-      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · ${event.id==='swmm-2026' && event.image.startsWith('https://www.manitobamusic.com/') ? 'Source image' : 'Illustrative cover image'}</p>${event.sourceUrl ? `<p><a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a></p>` : ''}
+      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · <span data-artwork-credit>${escapeHtml(artworkCredit(event))}</span></p>
+      ${event.address?`<p class="tiny-note">${escapeHtml(event.address)} · ${escapeHtml(event.city)}</p>`:''}
+      ${event.cancelled?'<p class="evoke-event-notice">Cancelled according to the source. Check the original listing.</p>':event.scheduleConflict?'<p class="evoke-event-notice">Source schedule differs from the saved listing. Confirm the date with the ticket provider.</p>':event.soldOut?'<p class="evoke-event-notice">Sold out according to the source. Check for changes.</p>':''}
+      <div class="evoke-source-links">${httpsUrl(event.sourceUrl)?`<a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a>`:''}${event.ticketUrl&&!event.cancelled?`<a class="button button-outline button-small" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Tickets / availability ↗</a>`:''}${event.manitobaMusicUrl?`<a href="${escapeHtml(event.manitobaMusicUrl)}" target="_blank" rel="noopener noreferrer">Manitoba Music listing ↗</a>`:''}</div>
+      ${hasArtwork(event)?`<section class="evoke-artwork-gallery"><div class="section-heading"><div><p class="eyebrow">FROM THE EVENT SOURCE</p><h2>Event artwork</h2></div></div><div class="evoke-artwork-grid">${event.artwork.map(a=>`<figure><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(a.url)}" data-artwork-gallery-image referrerpolicy="no-referrer" alt="${escapeHtml(a.kind+' for '+event.title)}" loading="lazy"></a><figcaption><a href="${escapeHtml(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a> · <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>`).join('')}</div></section>`:''}
       <div class="action-row"><button class="button" data-action="write-review" data-event-id="${event.id}">Write a review</button><button class="button button-outline" data-action="create-story" data-event-id="${event.id}">Create a story</button></div>
       <section class="content-section"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Attendee reviews</h2></div><span class="muted small">${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}</span></div>
         ${avg ? `<p class="muted small">${avg} average rating · Based on ${reviews.filter(r=>r.rating).length} rated reviews</p>` : ''}
@@ -315,14 +347,14 @@
     const intro = escapeHtml(story.intro || 'Every event leaves a feeling. This is a place to keep mine.');
     const highlight = escapeHtml(story.highlight || 'The moments between the photographs are often the ones we remember most.');
     const closing = escapeHtml(story.closing || 'Some experiences stay with us long after the evening ends.');
-    const cover = page(`<h2>${title}</h2><div class="pub-subtitle">${subtitle}</div><img class="pub-image" src="${primaryPhoto}" alt="Story cover photograph"><p class="pub-body">${escapeHtml(event.title)}<br>${escapeHtml(event.date)}</p><p class="pub-title-accent" style="font:italic 18px Georgia,serif;margin-top:18px">Capture the feeling.</p>`,1);
-    const introPage = page(`<h2><span class="pub-title-accent">The</span> beginning</h2><div class="pub-subtitle">A little context before the memories</div><p class="pub-body">${intro}</p><img class="pub-image" src="${secondPhoto}" alt="Event memory photograph">`,2);
+    const cover = page(`<h2>${title}</h2><div class="pub-subtitle">${subtitle}</div><img class="pub-image" src="${escapeHtml(primaryPhoto)}" alt="Story cover photograph"><p class="pub-body">${escapeHtml(event.title)}<br>${escapeHtml(event.date)}</p><p class="pub-title-accent" style="font:italic 18px Georgia,serif;margin-top:18px">Capture the feeling.</p>`,1);
+    const introPage = page(`<h2><span class="pub-title-accent">The</span> beginning</h2><div class="pub-subtitle">A little context before the memories</div><p class="pub-body">${intro}</p><img class="pub-image" src="${escapeHtml(secondPhoto)}" alt="Event memory photograph">`,2);
     const memoryPage = story.layout === 'quote'
-      ? page(`<h2>What stayed with me</h2><div class="pub-quote pub-title-accent">“${highlight}”</div><img class="pub-image" src="${thirdPhoto}" alt="Favourite event moment">`,3)
+      ? page(`<h2>What stayed with me</h2><div class="pub-quote pub-title-accent">“${highlight}”</div><img class="pub-image" src="${escapeHtml(thirdPhoto)}" alt="Favourite event moment">`,3)
       : story.layout === 'collage'
-        ? page(`<h2>Moments worth keeping</h2><div class="pub-photo-collage"><img src="${primaryPhoto}" alt="Event memory"><img src="${secondPhoto}" alt="Event memory"><img src="${thirdPhoto}" alt="Event memory"><img src="${photos[3] || primaryPhoto}" alt="Event memory"></div><p class="pub-body">${highlight}</p>`,3)
-        : page(`<h2>Moments worth keeping</h2><img class="pub-image" src="${thirdPhoto}" alt="Favourite event moment"><p class="pub-body">${highlight}</p>`,3);
-    const closingPage = page(`<h2 class="pub-title-accent">Until next time.</h2><div class="pub-subtitle">What I will remember</div><p class="pub-body">${closing}</p>${photos.length > 3 ? `<img class="pub-image" src="${photos[3]}" alt="Another event memory">` : ''}<p class="pub-title-accent" style="font:italic 24px Georgia,serif;margin-top:35px">The best pages are still blank.</p>`,4);
+        ? page(`<h2>Moments worth keeping</h2><div class="pub-photo-collage"><img src="${escapeHtml(primaryPhoto)}" alt="Event memory"><img src="${escapeHtml(secondPhoto)}" alt="Event memory"><img src="${escapeHtml(thirdPhoto)}" alt="Event memory"><img src="${escapeHtml(photos[3] || primaryPhoto)}" alt="Event memory"></div><p class="pub-body">${highlight}</p>`,3)
+        : page(`<h2>Moments worth keeping</h2><img class="pub-image" src="${escapeHtml(thirdPhoto)}" alt="Favourite event moment"><p class="pub-body">${highlight}</p>`,3);
+    const closingPage = page(`<h2 class="pub-title-accent">Until next time.</h2><div class="pub-subtitle">What I will remember</div><p class="pub-body">${closing}</p>${photos.length > 3 ? `<img class="pub-image" src="${escapeHtml(photos[3])}" alt="Another event memory">` : ''}<p class="pub-title-accent" style="font:italic 24px Georgia,serif;margin-top:35px">The best pages are still blank.</p>`,4);
     return [cover,introPage,memoryPage,closingPage];
   }
 
