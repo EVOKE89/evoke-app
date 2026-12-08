@@ -1,0 +1,42 @@
+{
+  "manitobaMusicEnabled": true,
+  "showpassEnabled": true,
+  "showpassArtworkEnabled": true,
+  "retryBlockedSources": false,
+  "showpassSearchTerms": [
+    "Winnipeg",
+    "Manitoba",
+    "Brandon",
+    "Steinbach",
+    "Portage la Prairie",
+    "Dauphin",
+    "Gimli",
+    "Flin Flon",
+    "Onanole",
+    "Thompson"
+  ],
+  "maxPagesPerSearch": 4,
+  "pageSize": 20,
+  "lookAheadDays": 365,
+  "requestDelaySeconds": 1,
+  "approvedArtwork": {
+    "mbmusic-111826-2026-12-09": {
+      "approved": false,
+      "url": "https://www.manitobamusic.com/uploads/event/event_primary_photo_111826.jpg?t=1776296596",
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111826/perpetual-motion"
+    },
+    "mbmusic-113374-2026-12-11": {
+      "approved": false,
+      "url": "https://www.manitobamusic.com/uploads/event/event_primary_photo_113374.png?t=1792528303",
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary"
+    },
+    "mbmusic-113374-2026-12-12": {
+      "approved": false,
+      "url": "https://www.manitobamusic.com/uploads/event/event_primary_photo_113374.png?t=1792528303",
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary"
+    }
+  }
+}

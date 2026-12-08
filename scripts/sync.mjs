@@ -1,9 +1,8 @@
-import {readFile,writeFile,rename} from 'node:fs/promises';
-import {collectAll,merge} from '../lib/importer.mjs';
-const path=new URL('../events.json',import.meta.url);
-const old=JSON.parse(await readFile(path,'utf8'));
-const fresh=await collectAll(process.argv[2]);
-const data={...fresh,events:merge(old.events,fresh.events),lastSuccess:new Date().toISOString()};
-const tmp=new URL('../events.tmp',import.meta.url);
-await writeFile(tmp,JSON.stringify(data,null,2)+'\n');await rename(tmp,path);
-console.log(`Imported ${fresh.events.length} records; ${fresh.failures} failures`);
+// Existing GitHub Actions entry point; no new dependencies or workflow required.
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+const script = fileURLToPath(new URL('./sync_v5.py', import.meta.url));
+const python = process.platform === 'win32' ? 'python' : 'python3';
+const result = spawnSync(python, [script, ...process.argv.slice(2)], {stdio:'inherit', timeout: 600_000});
+if (result.error) console.error(result.error.message);
+process.exitCode = result.status ?? 1;
