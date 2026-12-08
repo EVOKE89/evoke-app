@@ -209,8 +209,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Stéphane Tétreault"
+        "Stéphane Tétreault",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/3-perpetual-motion/",
@@ -1986,6 +1986,61 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112749",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1575389",
+      "showpassId": "1575389",
+      "title": "Subconscious Presents Shmani",
+      "shortTitle": "Subconscious Presents Shmani",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "startTime": "21:00",
+      "startsAt": "2026-12-18T21:00:00-05:00",
+      "venue": "700 Osborne St",
+      "city": "Winnipeg",
+      "address": "700 Osborne St",
+      "description": "Subconcsious Events and Buckets of Bass Present: Shmani Shmani is an electronic producer and vocalist who experiments with the borders between dubstep, trap and hyperpop styles in her music. Shmani fell in love with electronic music from the minute she opened Ableton and has been creating brand new sounds straight from the sine wave ever since. Shmani’s vocals integrate a punk style to her otherwise bass heavy electronic drops, creating a blend of genres and themes sure to please the bass heads and new age pop crowds. Local Support from: Devon Dare CCIV @ Side Stage 700 Osborne St, Winnipeg, MB R3L 2B9",
+      "tags": [
+        "Music",
+        "music",
+        "edm",
+        "dance music",
+        "bass music",
+        "wpgelectronic",
+        "rave"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/subcon-shmani/",
+      "ticketUrl": "https://www.showpass.com/subcon-shmani/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-19T02:00:00-05:00",
+      "endTime": "02:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/subconscious-events/images/PA20IT-7a8d53df-f73.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/subconscious-events/images/PA20IT-7a8d53df-f73.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/subcon-shmani/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/subconscious-events/img-banner/7a8d53df-f73.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/subcon-shmani/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/subconscious-events/images/PA20IT-7a8d53df-f73.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/subcon-shmani/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113551-2026-12-18",
@@ -8541,8 +8596,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -9177,18 +9232,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-08T21:42:29Z",
+  "lastSuccess": "2026-12-08T22:28:56Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-08T21:42:29Z",
-      "lastAttempt": "2026-12-08T21:42:29Z",
+      "lastSuccess": "2026-12-08T22:28:56Z",
+      "lastAttempt": "2026-12-08T22:28:56Z",
       "status": "partial",
       "records": 221,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-08T21:42:29Z",
-      "lastAttempt": "2026-12-08T21:42:29Z",
+      "lastSuccess": "2026-12-08T22:28:56Z",
+      "lastAttempt": "2026-12-08T22:28:56Z",
       "status": "ok",
       "records": 82,
       "rawRecords": 120,
@@ -9200,20 +9255,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-08T21:42:29Z",
+  "lastAttempt": "2026-12-08T22:28:56Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 1,
-    "total": 306,
-    "visibleTotal": 305,
-    "eventArtwork": 82,
+    "total": 307,
+    "visibleTotal": 306,
+    "eventArtwork": 83,
     "sourceCounts": {
       "Manitoba Music": 224,
-      "Showpass": 82
+      "Showpass": 83
     }
   },
-  "artworkSearchCursor": "2026-12-08/mbmusic-113594-2026-12-08"
+  "artworkSearchCursor": "2026-12-09/mbmusic-113593-2026-12-09"
 }
