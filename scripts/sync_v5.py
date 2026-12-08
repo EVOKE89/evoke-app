@@ -1,4 +1,4 @@
-"""EVOKE V5.0: independent public RSS and Showpass Discovery API adapters.
+"""EVOKE V5.1: independent public RSS and Showpass Discovery API adapters.
 No external Python dependencies. No proxy, challenge handling, or browser scraping.
 """
 import argparse
@@ -17,6 +17,7 @@ from collections import Counter
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from rss import parse as parse_rss
+from mb_artwork import enrich as enrich_mb_artwork
 
 ROOT = Path(__file__).resolve().parents[1]
 RSS = 'https://www.manitobamusic.com/livemusic.rss'
@@ -59,7 +60,7 @@ def stamp(now=None):
 
 
 def get(url, accept):
-    req = urllib.request.Request(url, headers={'User-Agent': 'EVOKE/5.0 (public event directory; https://myevoke.com/)', 'Accept': accept})
+    req = urllib.request.Request(url, headers={'User-Agent': 'EVOKE/5.1 (public event directory; https://myevoke.com/)', 'Accept': accept})
     try:
         with urllib.request.urlopen(req, timeout=25) as response:
             raw = response.read(MAX_BYTES + 1)
@@ -93,12 +94,16 @@ def strings(items):
     return list(dict.fromkeys(clean(x, 100) for x in items if clean(x, 100)))[:15]
 
 
-def category(tags):
-    text = ' '.join(tags).casefold()
-    for key, pattern in [('Festival', r'festival'), ('Music', r'music|concert|jazz|rock|hip.hop|country|classical|live.band|dj'), ('Film', r'film|cinema|movie'), ('Art', r'art|theatre|theater|dance|comedy|exhibition')]:
-        if re.search(pattern, text):
+def category(tags, title='', description='', venue=''):
+    # Broad Showpass media category is not a film classification by itself.
+    specific = ' '.join([title, venue, *tags]).replace('_', ' ').casefold()
+    context = description.casefold()
+    if re.search(r'\b(comedy|comedian|stand[ -]?up|improv)\b', specific) or re.search(r'\b(stand[ -]?up comedy|comedy club|comedy performance)\b', context):
+        return 'Comedy'
+    for key, pattern in [('Festival', r'\bfestival\b'), ('Music', r'\b(music|concert|jazz|rock|hip.hop|country|classical|live.band|dj|orchestra)\b'), ('Film', r'\b(cinema|movie|film screening|film festival|documentary)\b'), ('Art', r'\b(art|theatre|theater|dance|exhibition|gallery)\b')]:
+        if re.search(pattern, specific):
             return key
-    return 'Community'
+    return 'Film' if any(t.casefold() == 'film' for t in tags) else 'Community'
 
 
 def showpass_event(raw, start, end, artwork_enabled=True):
@@ -133,7 +138,7 @@ def showpass_event(raw, start, end, artwork_enabled=True):
     if status and status not in ('sp_event_active', 'active', 'published') and not cancelled:
         return None
     tags = strings(raw.get('categories')) + strings(raw.get('tags'))
-    cat = category(tags)
+    cat = category(tags, title, clean(raw.get('description_without_html'), 2000), venue)
     tags = list(dict.fromkeys([cat] + tags))[:12]
     artists = [clean(a.get('name'), 150) for a in raw.get('artists', []) if isinstance(a, dict)] if isinstance(raw.get('artists'), list) else []
     sold = any(raw.get(k) is True for k in ('sold_out', 'public_inventory_sold_out', 'inventory_sold_out'))
@@ -212,9 +217,14 @@ def titles_match(a, b):
     return len(left) >= 12 and len(right) >= 12 and (left == bt or right == at)
 
 
+def venue_key(value):
+    # Only normalize a leading article; do not merge merely similar venues.
+    return norm(re.sub(r'^the\s+', '', str(value).strip(), flags=re.I))
+
+
 def cross_match(a, b):
     return (a.get('date') == b.get('date') and bool(norm(a.get('venue', ''))) and
-            norm(a.get('venue', '')) == norm(b.get('venue', '')) and
+            venue_key(a.get('venue', '')) == venue_key(b.get('venue', '')) and
             norm(a.get('city', '')) == norm(b.get('city', '')) and titles_match(a, b) and
             (not a.get('startTime') or not b.get('startTime') or a['startTime'] == b['startTime']))
 
@@ -223,14 +233,16 @@ def attach_showpass(base, sp):
     merged = dict(base)
     merged['showpassId'] = sp['showpassId']
     merged['showpassUrl'] = sp['sourceUrl']
-    if not cross_match({**base, 'startTime': None}, sp):
+    if not merged.get('description') or merged['description'].startswith('Live music at '):
+        merged['description'] = sp.get('description') or merged.get('description','')
+    if not cross_match(base, sp):
         merged.update(scheduleConflict=True, ticketUrl=sp['sourceUrl'])
         return merged
     merged.pop('scheduleConflict', None)
     for field in ('ticketUrl', 'startTime', 'endTime', 'startsAt', 'endsAt', 'soldOut', 'cancelled'):
         if field in sp:
             merged[field] = sp[field]
-    if merged.get('imageSource') != 'Approved artwork':
+    if merged.get('imageSource') not in ('Approved artwork','Manitoba Music artwork'):
         if sp.get('artwork'):
             merged.update(image=sp['image'], imageSource='Showpass', artwork=sp['artwork'])
         elif merged.get('imageSource') == 'Showpass':
@@ -283,11 +295,98 @@ def merge_events(old, mb, sp):
         elif not s.get('cancelled'):
             events[s['id']] = copy.deepcopy(s)
             added += 1
-    return sorted(events.values(), key=lambda e: (e.get('date', ''), e.get('title', ''), e['id'])), dict(matched=matched, addedShowpass=added, ambiguous=ambiguous)
+    reconciled = reconcile_existing(events)
+    return sorted(events.values(), key=lambda e: (e.get('date', ''), e.get('title', ''), e['id'])), dict(matched=matched, addedShowpass=added, ambiguous=ambiguous, reconciledDuplicates=reconciled)
+
+
+def reconcile_existing(events):
+    """Hide a duplicate only if match is unique in both directions. Keep all IDs.
+    Include already linked provider IDs in uniqueness checks, and never merge
+    different sessions merely because their names are similar.
+    """
+    mb = [e for e in events.values() if e.get('source') == 'Manitoba Music']
+    sp = [e for e in events.values() if e.get('source') == 'Showpass']
+    for e in sp:
+        e.pop('duplicateOf', None)
+    pairs = {s['id']: [m for m in mb if cross_match(m, s)] for s in sp}
+    reverse = Counter(m['id'] for matches in pairs.values() for m in matches)
+    count = 0
+    for s in sp:
+        matches = pairs[s['id']]
+        if len(matches) != 1:
+            continue
+        m = matches[0]
+        if reverse[m['id']] != 1 or (m.get('showpassId') and m['showpassId'] != s.get('showpassId')) or not s.get('showpassId'):
+            continue
+        # An independently linked Manitoba record with the same provider ID is ambiguous.
+        if any(other['id'] != m['id'] and other.get('showpassId') == s['showpassId'] for other in mb):
+            continue
+        events[m['id']] = attach_showpass(m, s)
+        s['duplicateOf'] = m['id']
+        s.pop('possibleDuplicate', None)
+        count += 1
+    return count
+
+
+def fix_existing_categories(events):
+    for e in events:
+        if e.get('source') != 'Showpass':
+            continue
+        tags = e.get('tags', [])
+        if not isinstance(tags, list):
+            tags = []
+        cat = category(tags, e.get('title',''), e.get('description',''), e.get('venue',''))
+        if cat == 'Comedy' or e.get('category') == 'Film' and cat != 'Film':
+            previous = e.get('category')
+            e['category'] = cat
+            e['tags'] = list(dict.fromkeys([cat] + [t for t in tags if t != previous and t != 'film_media_and_entertainment']))[:12]
+    return events
+
+
+def missing_artwork_search(events, settings, start, end, cursor='', fetch=None):
+    """Bounded title searches augment broad city discovery, using the same API.
+    Never attach a result with uncertain date, city, venue or session matching.
+    """
+    limit = min(12, max(0, int(settings.get('targetedArtworkSearchesPerRun', 6))))
+    eligible = sorted((e for e in events if e.get('source') == 'Manitoba Music' and not e.get('artwork') and not e.get('duplicateOf') and not e.get('cancelled') and not e.get('showpassId') and start.isoformat() <= e.get('date','') <= end.isoformat()), key=lambda e: (e['date'],e['id']))
+    if not eligible or not limit or not settings.get('showpassArtworkEnabled'):
+        return [], cursor, {'requests':0, 'matches':0}
+    key = lambda e: e['date'] + '/' + e['id']
+    ordered = [e for e in eligible if key(e)>cursor] + [e for e in eligible if key(e)<=cursor]
+    found = {}
+    meta = {'requests':0, 'matches':0}
+    for e in ordered[:limit]:
+        title = e['title'].split(':',1)[0].strip()
+        if len(norm(title)) < 12:
+            title = e['title']
+        day = dt.date.fromisoformat(e['date'])
+        params = dict(search_string=title[:180], starts_on__gte=stamp(dt.datetime.combine(day,dt.time.min,LOCAL).astimezone(UTC)), starts_on__lte=stamp(dt.datetime.combine(day,dt.time(23,59,59),LOCAL).astimezone(UTC)), page_size=20, page=1, only_parents='false')
+        meta['requests'] += 1
+        try:
+            payload = json.loads((fetch or get)(DISCOVERY+'?'+urllib.parse.urlencode(params), 'application/json'))
+            if not isinstance(payload,dict) or not isinstance(payload.get('results'),list):
+                raise ValueError('Unexpected targeted response')
+        except Exception as error:
+            meta['detail'] = str(error)[:200]
+            meta['blocked'] = isinstance(error, SourceBlocked)
+            break
+        cursor = key(e)
+        candidates = [s for row in payload['results'] if (s := showpass_event(row,start,end,True)) and cross_match(e,s)]
+        if not payload.get('next') and not payload.get('next_page_number') and not (isinstance(payload.get('num_pages'),int) and payload['num_pages']>1):
+            candidates = list({s['id']:s for s in candidates}.values())
+            if len(candidates)==1 and candidates[0].get('artwork'):
+                found[candidates[0]['id']] = candidates[0]
+                meta['matches'] += 1
+        time.sleep(max(1,settings.get('requestDelaySeconds',1)))
+    return list(found.values()), cursor, meta
+
 
 
 def apply_artwork_settings(events, settings):
     for event in events:
+        if not settings.get('manitobaMusicArtworkEnabled') and event.get('imageSource') == 'Manitoba Music artwork':
+            for key in ('image','imageSource','artwork'):
+                event.pop(key,None)
         # Revocable setting: remove previously linked Showpass artwork when disabled.
         if not settings['showpassArtworkEnabled'] and event.get('imageSource') == 'Showpass':
             for key in ('image', 'imageSource', 'artwork'):
@@ -348,12 +447,31 @@ def run(old, settings, now=None, rss_file=None, showpass_file=None, fetch_rss=No
         statuses[name] = state
         print(f'{name}: {state["status"]}, {state.get("records", 0)} records; {state.get("detail", "")}', flush=True)
     events, stats = merge_events(old['events'], mb, sp)
+    cursor = old.get('artworkSearchCursor','')
+    if statuses['Showpass']['status'] == 'ok' and not showpass_file and fetch_showpass is None:
+        targeted, cursor, meta = missing_artwork_search(events, settings, start, end, cursor)
+        if targeted:
+            events, extra = merge_events(events, [], targeted)
+            for k in ('matched','addedShowpass','ambiguous'):
+                stats[k] += extra[k]
+            stats['reconciledDuplicates'] = extra['reconciledDuplicates']
+        statuses['Showpass']['artworkSearch'] = meta
+        if meta.get('detail'):
+            statuses['Showpass'].update(status='blocked' if meta.get('blocked') else 'partial', detail=meta['detail'])
+        print('Showpass targeted artwork: '+json.dumps(meta),flush=True)
+    events = fix_existing_categories(events)
     events = apply_artwork_settings(events, settings)
-    success = any(s['status'] in ('ok', 'partial') for s in statuses.values())
+    if not rss_file and not showpass_file and fetch_rss is None and fetch_showpass is None and (settings.get('manitobaMusicArtworkEnabled') or previous.get('Manitoba Music artwork')):
+        statuses['Manitoba Music artwork'] = enrich_mb_artwork(events, settings, previous.get('Manitoba Music artwork',{}), start, end, get, safe_url, norm, titles_match, stamp)
+        print('Manitoba Music artwork: '+json.dumps(statuses['Manitoba Music artwork']),flush=True)
+    # The complete database retains original IDs; the public list hides linked duplicates.
+    visible = [e for e in events if not e.get('duplicateOf')]
+
+    success = any(statuses[n]['status'] in ('ok','partial') for n in ('Manitoba Music','Showpass'))
     return dict(old, events=events, sourceStatus=statuses, lastAttempt=stamp(now),
                 lastSuccess=stamp(now) if success else old.get('lastSuccess'),
                 failures=sum(s['status'] not in ('ok', 'disabled') for s in statuses.values()),
-                syncVersion='5.0', syncStats=dict(stats, total=len(events), eventArtwork=sum(bool(e.get('artwork')) for e in events), sourceCounts=dict(Counter(e.get('source', 'Unknown') for e in events))))
+                syncVersion='5.1', artworkSearchCursor=cursor, syncStats=dict(stats, total=len(events), visibleTotal=len(visible), eventArtwork=sum(bool(e.get('artwork')) for e in visible), sourceCounts=dict(Counter(e.get('source', 'Unknown') for e in events))))
 
 
 def main():
@@ -373,6 +491,7 @@ def main():
     if args.offline or args.rss_file or args.showpass_file:
         settings['manitobaMusicEnabled'] = bool(args.rss_file)
         settings['showpassEnabled'] = bool(args.showpass_file)
+        settings['manitobaMusicArtworkEnabled'] = False
     old = read_json(args.database)
     if not isinstance(old.get('events'), list) or not old['events']:
         raise ValueError('Existing snapshot is missing or invalid; refusing replacement')
