@@ -61,6 +61,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113392-2026-12-08",
+      "title": "An Acoustic Cowboy Christmas: George Canyon, Aaron Pritchett",
+      "shortTitle": "An Acoustic Cowboy Christmas: George Canyon, Aaron Pritchett",
+      "category": "Music",
+      "date": "2026-12-08",
+      "startDate": "2026-12-08",
+      "venue": "Club Regent Event Centre",
+      "city": "Winnipeg",
+      "address": "1425 Regent Avenue West",
+      "description": "A one-of-a-kind up close & personal acoustic performance with two of Canada's greatest country artists playing their hits, some Christmas songs and telling stories about all the above! - 6pm Doors / 7pm show / All ages",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113392/an-acoustic-cowboy-christmas",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113027-2026-12-08",
       "title": "Jann Arden and Her Holiday Orchestra: Jann Arden",
       "shortTitle": "Jann Arden and Her Holiday Orchestra: Jann Arden",
@@ -670,12 +690,13 @@
           "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/"
         }
       ],
-      "imageSource": "Showpass"
+      "imageSource": "Showpass",
+      "duplicateOf": "mbmusic-113362-2026-12-11"
     },
     {
       "id": "mbmusic-113362-2026-12-11",
-      "title": "Jazz Winnipeg's Big Winter Warm-Up, Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Daniel Roy, Zachary Rushing, Kevin Waters, Lindsay Woolgar",
-      "shortTitle": "Jazz Winnipeg's Big Winter Warm-Up, Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Daniel Roy, Zachary Rushing, Kevin Waters, Lindsay Woolgar",
+      "title": "Jazz Winnipeg's Big Winter Warm-Up: Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Raver Rouge (aka Daniel Roy), Zachary Rushing, Kevin Waters, Lindsay Woolgar",
+      "shortTitle": "Jazz Winnipeg's Big Winter Warm-Up: Marc Arnould, Emmanuel Bach, Niall Cade, Johnathan Challoner, Amber Epp (Solo, Trio Bembe, Papa Mambo), Karly Epp, Gilles Fournier, Carter Graham, Jennifer Hanson, Karl Kohut, Murray Pulver, Fabio Ragnelli, Raver Rouge (aka Daniel Roy), Zachary Rushing, Kevin Waters, Lindsay Woolgar",
       "category": "Music",
       "date": "2026-12-11",
       "startDate": "2026-12-11",
@@ -688,9 +709,39 @@
         "Live"
       ],
       "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113362",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113362/jazz-winnipeg-s-big-winter-warm-up",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "showpassId": "1572873",
+      "showpassUrl": "https://www.showpass.com/thebigwinterwarmup/",
+      "ticketUrl": "https://www.showpass.com/thebigwinterwarmup/",
+      "startTime": "19:30",
+      "endTime": "22:00",
+      "startsAt": "2026-12-11T19:30:00-05:00",
+      "endsAt": "2026-12-11T22:00:00-05:00",
+      "cancelled": false,
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/0f4643c5-f8b.png",
+      "imageSource": "Showpass",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/0f4643c5-f8b.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/img-banner/eb2cb06b-842.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/0f4643c5-f8b.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/"
+        }
+      ]
     },
     {
       "id": "mbmusic-113548-2026-12-11",
@@ -889,6 +940,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113414",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113633-2026-12-12",
+      "title": "BA Johnston, The Lizzards, Blond goth",
+      "shortTitle": "BA Johnston, The Lizzards, Blond goth",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113633",
       "imported": true,
       "soldOut": false
     },
@@ -1370,6 +1441,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113634-2026-12-13",
+      "title": "SUPERFUN Christmas Family Dance Party!: James Culleton",
+      "shortTitle": "SUPERFUN Christmas Family Dance Party!: James Culleton",
+      "category": "Music",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113634/superfun-christmas-family-dance-party",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113629-2026-12-13",
       "title": "The Brokespokes",
       "shortTitle": "The Brokespokes",
@@ -1778,6 +1869,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113635-2026-12-17",
+      "title": "Robert Allan Wrigley, Heartsleeve",
+      "shortTitle": "Robert Allan Wrigley, Heartsleeve",
+      "category": "Music",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113635",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1585106",
       "showpassId": "1585106",
       "title": "Ben Albert - Friday 6:00 PM",
@@ -1984,6 +2095,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/112749",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113636-2026-12-18",
+      "title": "Stones vs Beatles: The Honeysliders",
+      "shortTitle": "Stones vs Beatles: The Honeysliders",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113636/stones-vs-beatles",
       "imported": true,
       "soldOut": false
     },
@@ -2282,6 +2413,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113637-2026-12-19",
+      "title": "The JD Edwards Band",
+      "shortTitle": "The JD Edwards Band",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113637",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113466-2026-12-20",
       "title": "Album Release Concert: Northshore & Rivers",
       "shortTitle": "Album Release Concert: Northshore & Rivers",
@@ -2501,6 +2652,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113638-2026-12-23",
+      "title": "Music of The Tragically Hip: Killer Whale Tank",
+      "shortTitle": "Music of The Tragically Hip: Killer Whale Tank",
+      "category": "Music",
+      "date": "2026-12-23",
+      "startDate": "2026-12-23",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113638/music-of-the-tragically-hip",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113518-2026-12-23",
       "title": "Open Mic: Cary Bilcowski",
       "shortTitle": "Open Mic: Cary Bilcowski",
@@ -2619,26 +2790,6 @@
       "imageSource": "Showpass"
     },
     {
-      "id": "mbmusic-113591-2026-12-26",
-      "title": "Super Troupers: The Songs of ABBA: Super Troupers",
-      "shortTitle": "Super Troupers: The Songs of ABBA: Super Troupers",
-      "category": "Music",
-      "date": "2026-12-26",
-      "startDate": "2026-12-26",
-      "venue": "Times Change(d) High & Lonesome Club",
-      "city": "Winnipeg",
-      "address": "234 Main Street",
-      "description": "A very special Christmas show!",
-      "tags": [
-        "Music",
-        "Live"
-      ],
-      "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113591/super-troupers-the-songs-of-abba",
-      "imported": true,
-      "soldOut": false
-    },
-    {
       "id": "mbmusic-113609-2026-12-26",
       "title": "The Naughty List: A Xmas Afterparty",
       "shortTitle": "The Naughty List: A Xmas Afterparty",
@@ -2655,6 +2806,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113609/the-naughty-list-a-xmas-afterparty",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113591-2026-12-26",
+      "title": "The Songs of ABBA: Super Troupers",
+      "shortTitle": "The Songs of ABBA: Super Troupers",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "A very special Christmas show!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113591/the-songs-of-abba",
       "imported": true,
       "soldOut": false
     },
@@ -2755,6 +2926,46 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113517/tuesday-night-jazz-jam",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113639-2026-12-29",
+      "title": "elROY BLUE",
+      "shortTitle": "elROY BLUE",
+      "category": "Music",
+      "date": "2026-12-29",
+      "startDate": "2026-12-29",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Elroy Blue at Times Change Dec 29 2026 Times Change(d) is getting the NYE festivities started early on December 29th featuring the ElRoy Blue band. It promises to be a hoppin’/rockin’ evening with a 10 piece band featuring 4 horns. The ElRoy Blue band Larry Roy, Leonard Shaw, Donny Benedictson, Daniel Roy, Karly Epp, and Jennifer Hanson, have been performing in Winnipeg for 4 years, presenting a variety of dynamic mu",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113639",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113640-2026-12-30",
+      "title": "New Year’s Eve Eve: The Windups",
+      "shortTitle": "New Year’s Eve Eve: The Windups",
+      "category": "Music",
+      "date": "2026-12-30",
+      "startDate": "2026-12-30",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113640/new-year-s-eve-eve",
       "imported": true,
       "soldOut": false
     },
@@ -3030,7 +3241,7 @@
       "venue": "The Millennium Centre",
       "city": "Winnipeg",
       "address": "389 Main St",
-      "description": "COME ONE ~ COME ALL ~ NYE WAREHOUSE RAVE CRAWL A New Year. A New Crawl. A More Intimate Experience After selling out multiple years in a row, NYE:WRC is BACK! This year we're switching things up with a more intimate, dual-venue experience with even more limited capacity and a more reasonable price point. If you've missed out before, don't sleep on this one! MILLENNIUM CENTRE | 8PM–2AM We're kicking things off with immersive 360° sound and lighting, DJs from 8PM, and LC service until 1AM. Get ready for a night of music, dancing and good vibes as we count down to 2027 in one of the oldest structures in Winnipeg! NOTHEME GALLERY | 9PM–6AM We're taking the party to McDermot Avenue with a second venue, featuring PLUG + PLAY DJ SLOTS for aspiring artists! WIN A DJ SET AT BASS & UNITY FESTIVAL 2027! - 15-minute DJ slots- First to apply, first to fill- Valid NYE:WRC pass required- Judges on-site to select the winner! Whether you're coming to dance, discover new talent, jump behind the decks or celebrate with your rave family, there's something for everyone!Two venues. One massive night. One unforgettable way to ring in 2027! --- EVENT DETAILS WHEN: December 31, 2026 | 8PM – January 1, 2027",
+      "description": "COME ONE ~ COME ALL ~ NYE WAREHOUSE RAVE CRAWL A New Year. A New Crawl. A More Intimate Experience After selling out multiple years in a row, NYE:WRC is BACK! This year we're switching things up with a more intimate, dual-venue experience with even more limited capacity and a more reasonable price point. If you've missed out before, don't sleep on this one! MILLENNIUM CENTRE | 8PM–2AM We're kicking things off with immersive 360° sound and lighting, DJs from 8PM, and LC service until 1AM. Get ready for a night of music, dancing and good vibes as we count down to 2027 in one of the oldest structures in Winnipeg! NOTHEME GALLERY | 9PM–6AM We're taking the party to McDermot Avenue with a second venue, featuring PLUG + PLAY DJ SLOTS for aspiring artists! WIN A DJ SET AT BASS & UNITY FESTIVAL 2027! - 15-minute DJ slots- First to apply, first to fill- Valid NYE:WRC pass required- Judges on-site to select the winner!Whether you're coming to dance, discover new talent, jump behind the decks or celebrate with your rave family, there's something for everyone!Two venues. One massive night. One unforgettable way to ring in 2027! ---EVENT DETAILS WHEN: December 31, 2026 | 8PM – January 1, 2027 |",
       "tags": [
         "Music",
         "community_and_culture",
@@ -3191,6 +3402,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113641-2026-12-31",
+      "title": "Ring In The New Year: Irvin Miller",
+      "shortTitle": "Ring In The New Year: Irvin Miller",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Ring In The New Year with Irvin Miller and His Red-Hot Band!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113641/ring-in-the-new-year",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113395-2026-12-31",
       "title": "Streetheart",
       "shortTitle": "Streetheart",
@@ -3271,6 +3502,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113642-2027-01-02",
+      "title": "Tropical Blues: Son Of Dave, Grupo El Solar",
+      "shortTitle": "Tropical Blues: Son Of Dave, Grupo El Solar",
+      "category": "Music",
+      "date": "2027-01-02",
+      "startDate": "2027-01-02",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113642/tropical-blues",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113035-2027-01-03",
       "title": "Jam Night: Big Dave McLean",
       "shortTitle": "Jam Night: Big Dave McLean",
@@ -3287,6 +3538,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113035/jam-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113643-2027-01-07",
+      "title": "Prairie Smoke Single Release: Prairie Smoke, Jean Richards, Fortune Fable, FERNANDA",
+      "shortTitle": "Prairie Smoke Single Release: Prairie Smoke, Jean Richards, Fortune Fable, FERNANDA",
+      "category": "Music",
+      "date": "2027-01-07",
+      "startDate": "2027-01-07",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113643/prairie-smoke-single-release",
       "imported": true,
       "soldOut": false
     },
@@ -3311,6 +3582,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113644-2027-01-08",
+      "title": "NOLA Night: Dirty Catfish Brass Band",
+      "shortTitle": "NOLA Night: Dirty Catfish Brass Band",
+      "category": "Music",
+      "date": "2027-01-08",
+      "startDate": "2027-01-08",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "World-class big brass band bangin’ out the sweet sounds of New Orleans!!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113644/nola-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113430-2027-01-09",
       "title": "BS Raps, Lipstick 45, Paradise on Fire, Rough Sundays, CAR287, WHY, The 12/21, Penny-Sleeve, Mudhorn",
       "shortTitle": "BS Raps, Lipstick 45, Paradise on Fire, Rough Sundays, CAR287, WHY, The 12/21, Penny-Sleeve, Mudhorn",
@@ -3327,6 +3618,46 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113430",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113645-2027-01-09",
+      "title": "Brady Bart and The Mile Markers Album Release: Brady Bart and The Mile Markers Album Release, Horsefeathers, Barta, Blazing Star",
+      "shortTitle": "Brady Bart and The Mile Markers Album Release: Brady Bart and The Mile Markers Album Release, Horsefeathers, Barta, Blazing Star",
+      "category": "Music",
+      "date": "2027-01-09",
+      "startDate": "2027-01-09",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113645/brady-bart-and-the-mile-markers-album-release",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113632-2027-01-09",
+      "title": "Floodway, Jetsam Jettisoned, Ronnie Ladobruk",
+      "shortTitle": "Floodway, Jetsam Jettisoned, Ronnie Ladobruk",
+      "category": "Music",
+      "date": "2027-01-09",
+      "startDate": "2027-01-09",
+      "venue": "The Handsome Daughter",
+      "city": "Winnipeg",
+      "address": "61 Sherbrook Street",
+      "description": "Live music at The Handsome Daughter. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113632",
       "imported": true,
       "soldOut": false
     },
@@ -3477,6 +3808,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113606/from-the-inside-out",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113646-2027-01-15",
+      "title": "26th Anniversary Wknd: Leaf Rapids, Ridley Bent",
+      "shortTitle": "26th Anniversary Wknd: Leaf Rapids, Ridley Bent",
+      "category": "Music",
+      "date": "2027-01-15",
+      "startDate": "2027-01-15",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113646/26th-anniversary-wknd",
       "imported": true,
       "soldOut": false
     },
@@ -3656,6 +4007,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113448",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113647-2027-01-16",
+      "title": "26th Anniversary Wknd: The JD Edwards Band",
+      "shortTitle": "26th Anniversary Wknd: The JD Edwards Band",
+      "category": "Music",
+      "date": "2027-01-16",
+      "startDate": "2027-01-16",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113647/26th-anniversary-wknd",
       "imported": true,
       "soldOut": false
     },
@@ -4096,6 +4467,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113648-2027-01-21",
+      "title": "Nashville Nights: The Sharpe Brothers",
+      "shortTitle": "Nashville Nights: The Sharpe Brothers",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113648/nashville-nights",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1568661",
       "showpassId": "1568661",
       "title": "WTRPTN27 ❄︎ Cola, Show Pony, Gizmo",
@@ -4476,6 +4867,26 @@
         }
       ],
       "imageSource": "Showpass"
+    },
+    {
+      "id": "mbmusic-113649-2027-01-22",
+      "title": "Mark Reeves",
+      "shortTitle": "Mark Reeves",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113649",
+      "imported": true,
+      "soldOut": false
     },
     {
       "id": "mbmusic-112962-2027-01-22",
@@ -5782,6 +6193,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113650-2027-01-29",
+      "title": "Pink Floyd Edition: The Laird Files",
+      "shortTitle": "Pink Floyd Edition: The Laird Files",
+      "category": "Music",
+      "date": "2027-01-29",
+      "startDate": "2027-01-29",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113650/pink-floyd-edition",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1579535",
       "showpassId": "1579535",
       "title": "Speakeasy Magic - Friday",
@@ -5899,6 +6330,26 @@
         }
       ],
       "imageSource": "Showpass"
+    },
+    {
+      "id": "mbmusic-113651-2027-01-30",
+      "title": "Men In Cheap Suits",
+      "shortTitle": "Men In Cheap Suits",
+      "category": "Music",
+      "date": "2027-01-30",
+      "startDate": "2027-01-30",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113651",
+      "imported": true,
+      "soldOut": false
     },
     {
       "id": "showpass-1579537",
@@ -6990,6 +7441,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113652-2027-02-13",
+      "title": "Attica Riots",
+      "shortTitle": "Attica Riots",
+      "category": "Music",
+      "date": "2027-02-13",
+      "startDate": "2027-02-13",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113652",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1532567",
       "showpassId": "1532567",
       "title": "BU Bobcats Volleyball vs. Saskatchewan Huskies",
@@ -7918,6 +8389,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113653-2027-02-25",
+      "title": "Nashville Nights: Quinton Blair",
+      "shortTitle": "Nashville Nights: Quinton Blair",
+      "category": "Music",
+      "date": "2027-02-25",
+      "startDate": "2027-02-25",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113653/nashville-nights",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113118-2027-02-26",
       "title": "Mommy, Daddy",
       "shortTitle": "Mommy, Daddy",
@@ -8384,6 +8875,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111836/sky-dances",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113654-2027-03-18",
+      "title": "Nashville Nights: The Stanley County Cut-Ups",
+      "shortTitle": "Nashville Nights: The Stanley County Cut-Ups",
+      "category": "Music",
+      "date": "2027-03-18",
+      "startDate": "2027-03-18",
+      "venue": "Times Change(d) High & Lonesome Club",
+      "city": "Winnipeg",
+      "address": "234 Main Street",
+      "description": "Live music at Times Change(d) High & Lonesome Club. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113654/nashville-nights",
       "imported": true,
       "soldOut": false
     },
@@ -9232,17 +9743,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-08T22:59:53Z",
+  "lastSuccess": "2026-12-09T01:44:28Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-08T22:44:18Z",
-      "lastAttempt": "2026-12-08T22:59:53Z",
-      "status": "error",
-      "detail": "RuntimeError: HTTP 415"
+      "lastSuccess": "2026-12-09T01:44:28Z",
+      "lastAttempt": "2026-12-09T01:44:28Z",
+      "status": "partial",
+      "records": 242,
+      "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-08T22:59:53Z",
-      "lastAttempt": "2026-12-08T22:59:53Z",
+      "lastSuccess": "2026-12-09T01:44:28Z",
+      "lastAttempt": "2026-12-09T01:44:28Z",
       "status": "ok",
       "records": 82,
       "rawRecords": 120,
@@ -9254,20 +9766,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-08T22:59:53Z",
+  "lastAttempt": "2026-12-09T01:44:28Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 0,
     "ambiguous": 0,
-    "reconciledDuplicates": 1,
-    "total": 307,
-    "visibleTotal": 306,
+    "reconciledDuplicates": 2,
+    "total": 331,
+    "visibleTotal": 329,
     "eventArtwork": 83,
     "sourceCounts": {
-      "Manitoba Music": 224,
+      "Manitoba Music": 248,
       "Showpass": 83
     }
   },
-  "artworkSearchCursor": "2026-12-11/mbmusic-113374-2026-12-11"
+  "artworkSearchCursor": "2026-12-11/mbmusic-113626-2026-12-11"
 }
