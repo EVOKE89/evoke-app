@@ -229,8 +229,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Stéphane Tétreault"
+        "Stéphane Tétreault",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/3-perpetual-motion/",
@@ -9107,8 +9107,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -9743,18 +9743,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-09T08:19:06Z",
+  "lastSuccess": "2026-12-09T14:09:18Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-09T08:19:06Z",
-      "lastAttempt": "2026-12-09T08:19:06Z",
+      "lastSuccess": "2026-12-09T14:09:18Z",
+      "lastAttempt": "2026-12-09T14:09:18Z",
       "status": "partial",
       "records": 235,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-09T08:19:06Z",
-      "lastAttempt": "2026-12-09T08:19:06Z",
+      "lastSuccess": "2026-12-09T14:09:18Z",
+      "lastAttempt": "2026-12-09T14:09:18Z",
       "status": "ok",
       "records": 82,
       "rawRecords": 120,
@@ -9766,7 +9766,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-09T08:19:06Z",
+  "lastAttempt": "2026-12-09T14:09:18Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -9781,5 +9781,5 @@
       "Showpass": 83
     }
   },
-  "artworkSearchCursor": "2026-12-12/mbmusic-113549-2026-12-12"
+  "artworkSearchCursor": "2026-12-12/mbmusic-113612-2026-12-12"
 }
