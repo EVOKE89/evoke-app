@@ -658,8 +658,8 @@
         "fundraiser"
       ],
       "artists": [
-        "Ego Spank",
-        "Jennifer Hanson"
+        "Jennifer Hanson",
+        "Ego Spank"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/",
@@ -820,6 +820,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113554/moonlit-melodies",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113657-2026-12-11",
+      "title": "Moonlit Melodies: Lana Winterhalt",
+      "shortTitle": "Moonlit Melodies: Lana Winterhalt",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "Buffalo Crossing - FortWhyte Alive",
+      "city": "Winnipeg",
+      "address": "1961 McCreary Road",
+      "description": "Holiday special featuring Lana Winterhalt performing festiva favourites and original holiday tracks from her acclaimed Christmas album Diamonds .",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113657/moonlit-melodies",
       "imported": true,
       "soldOut": false
     },
@@ -1040,6 +1060,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113604/dinner-a-symphony",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113656-2026-12-12",
+      "title": "Emmanuel Bach, Zachary Rushing",
+      "shortTitle": "Emmanuel Bach, Zachary Rushing",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "The Nob",
+      "city": "Winnipeg",
+      "address": "3540 Pembina Highway",
+      "description": "Led by Brazilian guitarist Emmanuel Bach, this trio brings together the sophistication of modern jazz with the rhythmic richness of Brazilian music. Emmanuel, originally from Brazil, is now a key figure in the Winnipeg jazz scene, performing around the city and teaching at the U of M Jazz Program. Each Saturday night performance features an opening set by the trio, followed by a set with a different special guest eac",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113656",
       "imported": true,
       "soldOut": false
     },
@@ -7014,6 +7054,56 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "showpass-1546302",
+      "showpassId": "1546302",
+      "title": "University of Manitoba Opera Theatre",
+      "shortTitle": "University of Manitoba Opera Theatre",
+      "category": "Music",
+      "date": "2027-02-10",
+      "startDate": "2027-02-10",
+      "startTime": "19:30",
+      "startsAt": "2027-02-10T19:30:00-05:00",
+      "venue": "Desautels Concert Hall",
+      "city": "Winnipeg",
+      "address": "150 Dafoe Rd W",
+      "description": "Details to come. Doors open at 7:00 p.m.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/operatheatre1-26/",
+      "ticketUrl": "https://www.showpass.com/operatheatre1-26/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-10T21:30:00-05:00",
+      "endTime": "21:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre1-26/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/03417aa0-d69.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre1-26/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre1-26/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113492-2027-02-10",
       "title": "Warrant",
       "shortTitle": "Warrant",
@@ -7088,6 +7178,56 @@
           "kind": "event thumbnail",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/malik-elassal-thursday-conn3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1546303",
+      "showpassId": "1546303",
+      "title": "University of Manitoba Opera Theatre",
+      "shortTitle": "University of Manitoba Opera Theatre",
+      "category": "Music",
+      "date": "2027-02-11",
+      "startDate": "2027-02-11",
+      "startTime": "19:30",
+      "startsAt": "2027-02-11T19:30:00-05:00",
+      "venue": "Desautels Concert Hall",
+      "city": "Winnipeg",
+      "address": "150 Dafoe Rd W",
+      "description": "Details to come. Doors open at 7:00 p.m.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/operatheatre-2-26/",
+      "ticketUrl": "https://www.showpass.com/operatheatre-2-26/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-11T21:30:00-05:00",
+      "endTime": "21:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre-2-26/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/03417aa0-d69.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre-2-26/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/operatheatre-2-26/"
         }
       ],
       "imageSource": "Showpass"
@@ -7436,6 +7576,56 @@
           "kind": "event thumbnail",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/malik-elassal-friday-late-conn3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1535825",
+      "showpassId": "1535825",
+      "title": "University of Manitoba Concert Band & Wind Ensemble",
+      "shortTitle": "University of Manitoba Concert Band & Wind Ensemble",
+      "category": "Music",
+      "date": "2027-02-12",
+      "startDate": "2027-02-12",
+      "startTime": "19:30",
+      "startsAt": "2027-02-12T19:30:00-05:00",
+      "venue": "Desautels Concert Hall",
+      "city": "Winnipeg",
+      "address": "150 Dafoe Rd W",
+      "description": "Doors open at 6:45 p.m.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/university-of-manitoba-concert-band-wind-ensemble-4/",
+      "ticketUrl": "https://www.showpass.com/university-of-manitoba-concert-band-wind-ensemble-4/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-12T21:30:00-05:00",
+      "endTime": "21:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/14d773f9-01f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/14d773f9-01f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-concert-band-wind-ensemble-4/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/7a600115-ce8.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-concert-band-wind-ensemble-4/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/14d773f9-01f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-concert-band-wind-ensemble-4/"
         }
       ],
       "imageSource": "Showpass"
@@ -7885,8 +8075,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -8038,8 +8228,8 @@
         "piano"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -8334,8 +8524,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Kerson Leong",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Kerson Leong"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -8959,6 +9149,156 @@
       "soldOut": true
     },
     {
+      "id": "showpass-1535827",
+      "showpassId": "1535827",
+      "title": "University of Manitoba Musical Theatre",
+      "shortTitle": "University of Manitoba Musical Theatre",
+      "category": "Music",
+      "date": "2027-03-20",
+      "startDate": "2027-03-20",
+      "startTime": "14:00",
+      "startsAt": "2027-03-20T14:00:00-05:00",
+      "venue": "Gas Station Arts Centre",
+      "city": "Winnipeg",
+      "address": "445 River Ave",
+      "description": "See the original event listing for details.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre/",
+      "ticketUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-03-20T16:00:00-05:00",
+      "endTime": "16:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/03417aa0-d69.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1535828",
+      "showpassId": "1535828",
+      "title": "University of Manitoba Musical Theatre",
+      "shortTitle": "University of Manitoba Musical Theatre",
+      "category": "Music",
+      "date": "2027-03-20",
+      "startDate": "2027-03-20",
+      "startTime": "19:00",
+      "startsAt": "2027-03-20T19:00:00-05:00",
+      "venue": "Gas Station Arts Centre",
+      "city": "Winnipeg",
+      "address": "445 River Ave",
+      "description": "See the original event listing for details.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-2/",
+      "ticketUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-2/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-03-20T21:00:00-05:00",
+      "endTime": "21:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-2/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/03417aa0-d69.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-2/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-2/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1535830",
+      "showpassId": "1535830",
+      "title": "University of Manitoba Musical Theatre",
+      "shortTitle": "University of Manitoba Musical Theatre",
+      "category": "Music",
+      "date": "2027-03-21",
+      "startDate": "2027-03-21",
+      "startTime": "14:00",
+      "startsAt": "2027-03-21T14:00:00-05:00",
+      "venue": "Gas Station Arts Centre",
+      "city": "Winnipeg",
+      "address": "445 River Ave",
+      "description": "See the original event listing for details.",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-3/",
+      "ticketUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-3/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-03-21T16:00:00-05:00",
+      "endTime": "16:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-3/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/img-banner/03417aa0-d69.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-3/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/desautels-faculty-of-musc/images/12744a31-31f.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/university-of-manitoba-musical-theatre-3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113399-2027-04-01",
       "title": "Ruby Waters",
       "shortTitle": "Ruby Waters",
@@ -9190,8 +9530,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -9445,8 +9785,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Cameron Shahbazi"
+        "Cameron Shahbazi",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -9743,21 +10083,21 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-09T14:09:18Z",
+  "lastSuccess": "2026-12-09T19:29:28Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-09T14:09:18Z",
-      "lastAttempt": "2026-12-09T14:09:18Z",
+      "lastSuccess": "2026-12-09T19:29:28Z",
+      "lastAttempt": "2026-12-09T19:29:28Z",
       "status": "partial",
-      "records": 235,
+      "records": 237,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-09T14:09:18Z",
-      "lastAttempt": "2026-12-09T14:09:18Z",
+      "lastSuccess": "2026-12-09T19:29:28Z",
+      "lastAttempt": "2026-12-09T19:29:28Z",
       "status": "ok",
-      "records": 82,
-      "rawRecords": 120,
+      "records": 85,
+      "rawRecords": 123,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -9766,20 +10106,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-09T14:09:18Z",
+  "lastAttempt": "2026-12-09T19:29:28Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 6,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 331,
-    "visibleTotal": 329,
-    "eventArtwork": 83,
+    "total": 339,
+    "visibleTotal": 337,
+    "eventArtwork": 89,
     "sourceCounts": {
-      "Manitoba Music": 248,
-      "Showpass": 83
+      "Manitoba Music": 250,
+      "Showpass": 89
     }
   },
-  "artworkSearchCursor": "2026-12-12/mbmusic-113612-2026-12-12"
+  "artworkSearchCursor": "2026-12-13/mbmusic-113361-2026-12-13"
 }
