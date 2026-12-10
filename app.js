@@ -1,7 +1,9 @@
-/* EVOKE PWA prototype — local-only demo, no backend required. */
+/* EVOKE V7.0 - local-first Story Studio with optional private cloud accounts. */
 (() => {
   'use strict';
 
+  let cloudUid=''; // Empty means the original V6.x guest storage.
+  const scopedKey=(scope,key)=>scope?'evoke.account.v7.'+scope+'.'+key:key;
   const STORAGE = {
     reviews: 'evoke.reviews.v1',
     stories: 'evoke.stories.v1',
@@ -50,7 +52,7 @@
   ];
 
   const manualKey = 'evoke.manualEvents.v1';
-  function manualEvents() { try { const data = JSON.parse(localStorage.getItem(manualKey) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
+  function manualEvents() { try { const data = JSON.parse(localStorage.getItem(scopedKey(cloudUid,manualKey)) || '[]'); return Array.isArray(data) ? data : []; } catch { return []; } }
   const syncKey = 'evoke.importedEvents.v3';
   let snapshot; try { snapshot=JSON.parse(localStorage.getItem(syncKey)||'null'); } catch {}
   const coverKinds = ['classical','jazz','country','rock','holiday','karaoke','folk','electronic','festival','art','film','community','music'];
@@ -185,13 +187,14 @@
       req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(new Error('Close other EVOKE tabs and try again.'));
     });
   }
-  async function clipStore(mode, action) {
+  async function clipStoreAt(scope,mode, action) {
     const db=await openVideoDb();
     try { return await new Promise((resolve,reject)=>{
-      const tx=db.transaction('clips',mode); const request=action(tx.objectStore('clips'));
+      const tx=db.transaction('clips',mode); const raw=tx.objectStore('clips'), key=id=>scope?'account:'+scope+':'+id:id; const request=action({get:id=>raw.get(key(id)),put:(blob,id)=>raw.put(blob,key(id)),delete:id=>raw.delete(key(id))});
       tx.oncomplete=()=>resolve(request.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Video storage operation cancelled.'));
     }); } finally {db.close();}
   }
+  const clipStore=(mode,action)=>clipStoreAt(cloudUid,mode,action);
   function clearVideoPreviews() {
     previewGeneration++;
     $$('#view-preview video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();});
@@ -217,7 +220,7 @@
   }
   async function addStoryVideo(input) {
     const file=input.files?.[0];input.value=''; if(!file||!storyDraft||videoBusy)return;
-    const draft=storyDraft;
+    const draft=storyDraft, mediaScope=cloudUid;
     if(draft.clips.length>=MAX_CLIPS){toast('Add up to three short videos.');return;}
     if(file.size>VIDEO_LIMIT){toast('Video must be 25 MB or smaller.');return;}
     if(!/^video\/(mp4|webm|quicktime|x-m4v)$/i.test(file.type||'') && !/\.(mp4|webm|mov|m4v)$/i.test(file.name)){toast('Choose an MP4, WebM or compatible MOV video.');return;}
@@ -225,8 +228,8 @@
     try {
       const meta=await inspectClip(file), id=newMediaId();
       if(storyDraft!==draft)return;
-      await clipStore('readwrite',store=>store.put(file,id));
-      if(storyDraft!==draft){await clipStore('readwrite',store=>store.delete(id));return;}
+      await clipStoreAt(mediaScope,'readwrite',store=>store.put(file,id));
+      if(storyDraft!==draft||cloudUid!==mediaScope){await clipStoreAt(mediaScope,'readwrite',store=>store.delete(id));return;}
       draft.clips.push({id,name:file.name,caption:'',...meta});
       renderStoryClips();renderPageDesigner();toast('Video ready. Save draft to keep it in your story.');
     } catch(e){toast(e?.message||'Could not save this video. Check device storage.');}
@@ -267,9 +270,10 @@
   function isSaved(id){return savedPlans().some(p=>planMatches(p,id));}
   function togglePlan(id){const e=canonicalEvent(id), plans=savedPlans();if(!e)return;const exists=isSaved(id);const next=exists?plans.filter(p=>!planMatches(p,id)):[{id:e.id,event:eventSnapshot(e),savedAt:new Date().toISOString()},...plans];if(write(STORAGE.saved,next)){toast(exists?'Event removed from your plans.':'Event saved to your plans.');if(currentView==='event')renderEvent();else if(currentView==='library')renderLibrary();}}
   const visibleEvents = () => events.filter(e=>!e.duplicateOf || !events.some(other=>other.id===e.duplicateOf));
-  const read = key => { try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch { return []; } };
+  const readAt=(scope,key)=>{try{const a=JSON.parse(localStorage.getItem(scopedKey(scope,key))||'[]');return Array.isArray(a)?a:[];}catch{return [];}};
+  const read = key=>readAt(cloudUid,key);
   const write = (key, value) => {
-    try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+    try { localStorage.setItem(scopedKey(cloudUid,key), JSON.stringify(value)); return true; }
     catch (error) { console.warn('Local save failed:', error); toast('Device storage is full. Remove a few photos and try again.'); return false; }
   };
   const dateLabel = iso => {
@@ -426,7 +430,7 @@
     selectedEventId = eventId;
     storyPhotos = existing?.photos ? [...existing.photos] : [];
     storyDraft = existing ? { ...existing, photos: [...(existing.photos || [])] } : {
-      id: `story-${Date.now()}`, eventId, title: '', subtitle: '', intro: '', highlight: '', closing: '',
+      id: `story-${globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2)}`, eventId, title: '', subtitle: '', intro: '', highlight: '', closing: '',
       template: 'art', layout: 'image-text', visibility: 'private', photos: [], author: 'You', status: 'draft'
     };
     storyDraft.clips = (existing?.clips || []).map(c=>({...c}));
@@ -448,6 +452,14 @@
     const customHeadline=!['cover','contents'].includes(active.key)&&!storyDraft.chapters.some(c=>c.uid===active.key);
     const coverOptions=[[-1,'Event cover / EVOKE illustration'],...storyPhotos.map((_,i)=>[i,`Photo ${i+1}`])];
     root.innerHTML=`<div class="v62-designer-grid"><div class="v62-page-controls"><div class="field"><label for="designPageSelect">Page (${pages.length} total)</label><select id="designPageSelect">${opts(pages.map((p,i)=>[p.key,`${String(i+1).padStart(2,'0')} · ${p.name}`]),active.key)}</select></div><div class="v62-order-actions"><button class="button button-outline button-small" type="button" data-page-move="-1" ${j<=0?'disabled':''}>↑ Earlier</button><button class="button button-outline button-small" type="button" data-page-move="1" ${j<0||j===interior.length-1?'disabled':''}>↓ Later</button></div>${active.key==='cover'?`<div class="field"><label for="designCoverPhoto">Cover photograph</label><select id="designCoverPhoto">${opts(coverOptions,storyPhotos.length?storyDraft.coverPhoto:-1)}</select></div>`:''}${customHeadline?`<div class="field"><label for="designHeadline">Custom headline</label><input id="designHeadline" maxlength="90" value="${escapeHtml(d.headline||'')}" placeholder="Use default headline"></div>`:''}${!['cover','contents'].includes(active.key)&&!active.cls.includes('studio-hero')?`<div class="field"><label for="designTone">Page tone</label><select id="designTone">${opts([['default','Collection default'],['paper','Light paper'],['ink','Dark ink']],d.tone||'default')}</select></div>`:''}${active.key!=='contents'?`<div class="field"><label for="designFit">Photo framing</label><select id="designFit">${opts([['default','Default crop'],['contain','Fit entire photo'],['top','Crop towards top'],['bottom','Crop towards bottom']],d.fit||'default')}</select></div>`:''}<button type="button" class="text-button" data-action="reset-page-design">Reset page styling</button><p class="form-hint">Preview uses video stills. Use Preview story to play clips or export.</p></div><div class="v62-page-preview" aria-label="Selected page preview">${buildPublicationPages(storyDraft)[pos].replace('id="story-page-'+(pos+1)+'"','').replace(/<video[^>]*><\/video>/g,'')}</div></div>`;
+  }
+  // Text-field blur should not replace a page-design input about to receive focus.
+  function updatePageDesignerPreview(){
+    const root=$('#pageDesigner');if(!root||!storyDraft)return;
+    storyDraft.photos=[...storyPhotos];const pages=buildPublicationPages(storyDraft,false,true),pos=pages.findIndex(p=>p.key===selectedDesignPage),preview=$('.v62-page-preview',root),select=$('#designPageSelect',root);
+    if(pos<0||!preview||!select)return;
+    preview.innerHTML=buildPublicationPages(storyDraft)[pos].replace('id="story-page-'+(pos+1)+'"','').replace(/<video[^>]*><\/video>/g,'');
+    for(const opt of select.options){const i=pages.findIndex(p=>p.key===opt.value);if(i>=0)opt.textContent=String(i+1).padStart(2,'0')+' · '+pages[i].name;}
   }
   function renderStoryCreator() {
     storyDraft.clips ||= [];storyDraft.chapters ||= [];storyDraft.contents ??= true;normalizeDesign(storyDraft);
@@ -472,8 +484,8 @@
         </div>
         <div class="form-card"><p class="eyebrow">06 · EXTRA PAGES</p><h2>Build your own issue</h2><p class="form-hint">Your cover, opening, highlight and closing are included automatically. Add up to 8 extra pages, with your own headlines, text and photos.</p><label class="studio-contents"><input id="storyContents" type="checkbox" ${storyDraft.contents?'checked':''}> Include a contents page</label><div id="storyChapterList"></div><button class="button button-outline button-small" type="button" data-action="add-chapter">＋ Add a page</button></div>
         <div class="form-card v62-designer"><p class="eyebrow">07 · PAGE DESIGNER</p><h2>Compose your magazine</h2><p class="form-hint">Reorder the inside pages, choose the cover photo, change page headlines and adjust the photo framing. The cover, contents and closing stay in place.</p><div id="pageDesigner"></div></div>
-        <div class="form-card"><h2>Publishing</h2><p class="form-hint">Keep your story private or publish it on this device. You can export a read-only living magazine file from Preview. Nothing is uploaded automatically.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="storyVisibility" value="private" ${storyDraft.visibility==='private'?'checked':''}><span><strong>Private</strong><br>Only you can see it</span></label><label class="radio-card"><input type="radio" name="storyVisibility" value="public" ${storyDraft.visibility==='public'?'checked':''}><span><strong>Public</strong><br>Show on this device’s event page</span></label></div></div>
-        <div class="form-actions"><button class="button button-outline" type="button" data-action="save-story">Save draft</button><button class="button" type="button" data-action="preview-story">Preview story →</button></div>
+        <div class="form-card"><h2>Publishing</h2><p class="form-hint">Keep your story private or publish it on this device. You can export a read-only living magazine file from Preview. Nothing is uploaded automatically. Save to cloud creates a private account copy, never a public link.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="storyVisibility" value="private" ${storyDraft.visibility==='private'?'checked':''}><span><strong>Private</strong><br>Only you can see it</span></label><label class="radio-card"><input type="radio" name="storyVisibility" value="public" ${storyDraft.visibility==='public'?'checked':''}><span><strong>Public</strong><br>Show on this device’s event page</span></label></div></div>
+        <div class="form-actions"><button class="button button-outline" type="button" data-action="save-story">Save draft</button>${cloudUser?'<button class="button button-outline" type="button" data-action="cloud-save-current">Save to cloud</button>':''}<button class="button" type="button" data-action="preview-story">Preview story →</button></div>
       </div>`;
     renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');
     renderStoryClips();renderChapters();renderPageDesigner();
@@ -484,7 +496,7 @@
     const fields = ['storyTitle','storySubtitle','storyIntro','storyHighlight','storyClosing'];
     fields.forEach(id => { const node = $(`#${id}`); node?.addEventListener('input', () => { storyDraft[fieldFor(id)] = node.value; }); });
     $('#storyContents')?.addEventListener('change',e=>{storyDraft.contents=e.target.checked;renderPageDesigner();});
-    ['storyTitle','storySubtitle','storyIntro','storyHighlight','storyClosing'].forEach(id=>$('#'+id)?.addEventListener('change',renderPageDesigner));
+    ['storyTitle','storySubtitle','storyIntro','storyHighlight','storyClosing'].forEach(id=>$('#'+id)?.addEventListener('change',updatePageDesignerPreview));
     $$('input[name="storyVisibility"]').forEach(node => node.addEventListener('change', () => { storyDraft.visibility = node.value; }));
   }
   const fieldFor = id => ({storyTitle:'title',storySubtitle:'subtitle',storyIntro:'intro',storyHighlight:'highlight',storyClosing:'closing'})[id];
@@ -589,7 +601,7 @@
   function renderPreview() {
     clearVideoPreviews();
     const pages = buildPublicationPages(storyDraft);
-    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><div class="studio-toolbar-left"><button class="button button-outline button-small" data-nav="story">← Edit</button><button class="button button-outline button-small" data-nav="library">My stories</button></div><div><span class="muted small">${pages.length} pages · ${escapeHtml(collection(storyDraft.template).name)}</span></div><div class="studio-toolbar-left"><button class="button button-outline button-small" data-action="export-pdf">Export PDF</button><button class="button button-small" data-action="share-magazine">Share magazine</button></div></div><div class="studio-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<button type="button" data-page-jump="${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button><button class="button" data-action="publish-story">${storyDraft.visibility === 'public' ? 'Publish locally' : 'Save privately'}</button></div><p class="muted small print-hide" style="text-align:center">Share magazine creates a portable HTML file with playable videos. PDF export uses still frames. Your saved story stays on this device.</p>`;
+    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><div class="studio-toolbar-left"><button class="button button-outline button-small" data-nav="story">← Edit</button><button class="button button-outline button-small" data-nav="library">My stories</button></div><div><span class="muted small">${pages.length} pages · ${escapeHtml(collection(storyDraft.template).name)}</span></div><div class="studio-toolbar-left"><button class="button button-outline button-small" data-action="export-pdf">Export PDF</button><button class="button button-small" data-action="share-magazine">Share magazine</button></div></div><div class="studio-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<button type="button" data-page-jump="${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button>${cloudUser?'<button class="button button-outline" data-action="cloud-save-current">Save to cloud</button>':''}<button class="button" data-action="publish-story">${storyDraft.visibility === 'public' ? 'Publish locally' : 'Save privately'}</button></div><p class="muted small print-hide" style="text-align:center">Share magazine creates a portable HTML file with playable videos. PDF export uses still frames. Your saved story stays on this device unless you explicitly save it to your private cloud account.</p>`;
     showView('preview');hydrateStoryVideos();
   }
 
@@ -598,15 +610,119 @@
   function renderLibrary() {
     const stories = read(STORAGE.stories);
     const reviews = read(STORAGE.reviews);
-    $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}
+    $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}${cloudLibraryPanel()}
       <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="choose-create-story">＋ New story</button></div>
       ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>${story.status==='published'?'Published':'Draft'} · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="choose-create-story">Create your first story</button></div>`}
       <section class="content-section"><div class="section-heading"><div><h2>Your reviews</h2><p class="muted small">${reviews.length} saved reviews</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard(review)).join('')}</div>` : `<div class="review-empty"><p>Your event reviews will appear here.</p></div>`}</section>`;
   }
 
+  // V7.0 account library: explicit cloud snapshots, scoped local caches.
+  let cloudClient=null, cloudUser=null, cloudRows=[], cloudLoaded=false, cloudBusy=false, cloudError='', cloudRecovery=false, cloudStarting=true, authInProgress=false;
+  const cloudConfigured=()=>Boolean(window.EVOKE_CLOUD_CONFIG?.enabled);
+  const cloudApi=()=>window.EvokeCloud;
+  const cloudStatus=(text)=>{const el=$('#cloudProgressText');if(el)el.textContent=text;};
+  function cloudLock(text){
+    if(cloudBusy||videoBusy||exportBusy)return false;
+    cloudBusy=true;const el=document.createElement('div');el.id='cloudProgress';el.className='cloud-progress-overlay';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML='<div class="cloud-progress-card"><span class="eyebrow">PRIVATE CLOUD LIBRARY</span><h2>Working on your magazine</h2><p id="cloudProgressText" role="status" aria-live="polite"></p><p class="muted small">Keep this tab open. Your saved device copy will not be deleted.</p></div>';document.body.append(el);cloudStatus(text);$('.app-frame').inert=true;$('#modalRoot').inert=true;return true;
+  }
+  function cloudUnlock(){cloudBusy=false;$('#cloudProgress')?.remove();$('.app-frame').inert=false;$('#modalRoot').inert=false;}
+  function setCloudUser(user){
+    const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
+    clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
+    for(const view of ['event','review','story','preview','library','profile'])$('#view-'+view).replaceChildren();
+    cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;
+    for(let i=events.length-1;i>=0;i--)if(events[i].manual)events.splice(i,1);
+    events.push(...manualEvents());selectedEventId=events[0].id;
+    $('.avatar-button').textContent=user?.email?.slice(0,1).toUpperCase()||'M';
+    renderDiscover();renderProfile();showView('profile');
+  }
+  function refreshCloudView(){if(currentView==='profile')renderProfile();else if(currentView==='library')renderLibrary();}
+  async function initCloud(){
+    try{
+      if(!cloudConfigured())return;
+      cloudClient=await cloudApi().connect(window.EVOKE_CLOUD_CONFIG);
+      if(!cloudClient)return;
+      cloudClient.auth.onAuthStateChange((event,session)=>{
+        if(event==='PASSWORD_RECOVERY')cloudRecovery=true;
+        if(cloudStarting||authInProgress)return;
+        if(event==='SIGNED_OUT'&&cloudUid){location.reload();return;}
+        if(event==='SIGNED_IN'&&session?.user?.id!==cloudUid){location.reload();return;}
+        if(event==='PASSWORD_RECOVERY')setTimeout(async()=>{
+          try{const r=await cloudClient.auth.getUser();if(!r.error&&r.data?.user&&r.data.user.id===session?.user?.id){if(cloudUid!==r.data.user.id)setCloudUser(r.data.user);renderProfile();showView('profile');}}catch{}
+        },0);
+      });
+      const session=await cloudClient.auth.getSession();if(session.error)throw session.error;
+      if(session.data?.session){const r=await cloudClient.auth.getUser();if(r.error||!r.data?.user)throw Error('Could not verify the account. Local guest mode is available.');cloudUid=r.data.user.id;cloudUser=r.data.user;events.splice(0,events.length,...events.filter(e=>!e.manual),...manualEvents());$('.avatar-button').textContent=cloudUser.email?.slice(0,1).toUpperCase()||'M';}
+    }catch(e){cloudError=e?.message||'Cloud service unavailable.';cloudUid='';cloudUser=null;}
+    finally{cloudStarting=false;}
+  }
+  const authRedirect=()=>new URL('./',location.href).href;
+  function cloudAuthPanel(){
+    if(!cloudConfigured())return `<section class="cloud-panel"><p class="eyebrow">EVOKE CLOUD · NOT CONNECTED</p><h2>Your private creative space</h2><p>Your local editor is available. The website owner must connect a Supabase project before account sign-in and cloud storage are enabled.</p></section>`;
+    if(!cloudClient)return `<section class="cloud-panel"><p class="eyebrow">EVOKE CLOUD · UNAVAILABLE</p><h2>Continue locally</h2><p>${escapeHtml(cloudError||'Account service is not available right now.')}</p><button class="button button-outline" data-action="cloud-reload">Retry connection</button></section>`;
+    if(cloudRecovery&&cloudUser)return `<section class="cloud-panel"><p class="eyebrow">ACCOUNT RECOVERY</p><h2>Set a new password</h2><form id="cloudRecoveryForm"><div class="field"><label>New password<input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128"></label></div><button class="button button-full">Update password</button></form></section>`;
+    if(cloudUser)return `<section class="cloud-panel"><p class="eyebrow">PRIVATE ACCOUNT · CONNECTED</p><h2>Your EVOKE account</h2><p class="cloud-email">${escapeHtml(cloudUser.email||'Signed in')}</p><p>Cloud magazines are private. Your local account library is separate from guest mode and other signed-in accounts.</p><div class="cloud-actions"><button class="button" data-nav="library">Open my library</button><button class="button button-outline" data-action="cloud-signout">Sign out</button></div><p class="form-hint">Sign-out hides account drafts in this browser but does not erase the local cache or delete cloud files. Use a private device.</p></section>`;
+    return `<section class="cloud-panel"><p class="eyebrow">EVOKE CLOUD · PRIVATE LIBRARY</p><h2>Your stories, wherever you go.</h2><p>Sign in to save a magazine and its original short videos to your private account, then open it on another device.</p><form id="cloudAuthForm"><div class="field"><label>Email<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></label></div><div class="field"><label>Password<input type="password" name="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters"></label></div><div class="cloud-actions"><button class="button" type="submit" value="signin">Sign in</button>${window.EVOKE_CLOUD_CONFIG?.allowSignup?'<button class="button button-outline" type="submit" value="signup">Create account</button>':''}</div><button class="text-button" type="button" data-action="cloud-reset">Forgot password?</button><p class="form-hint" id="cloudAuthMessage" role="status">${escapeHtml(cloudError||(window.EVOKE_CLOUD_CONFIG?.allowSignup?'Email confirmation may be required.':'Private pilot: the owner creates test accounts.')+' Guest stories stay on this device until you choose to copy them into your account.')}</p></form></section>`;
+  }
+  async function authSubmit(form,mode){
+    if(!cloudClient||cloudBusy)return;
+    if(mode==='signup'&&!window.EVOKE_CLOUD_CONFIG?.allowSignup){toast('New accounts are currently limited to the private pilot.');return;}
+    const fd=new FormData(form),email=String(fd.get('email')||'').trim(),password=String(fd.get('password')||'');
+    if(!cloudLock(mode==='signup'?'Creating your account…':'Signing in…'))return;
+    authInProgress=true;
+    try{
+      const r=mode==='signup'?await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:authRedirect()}}):await cloudClient.auth.signInWithPassword({email,password});
+      if(r.error)throw r.error;
+      if(!r.data?.session){cloudError='Check your email to confirm the account, then sign in.';renderProfile();return;}
+      const verified=await cloudClient.auth.getUser();if(verified.error||!verified.data?.user)throw Error('Account verification failed. Try signing in again.');setCloudUser(verified.data.user);cloudError='';renderProfile();toast('Signed in. Your cloud library is private.');
+    }catch(e){cloudError=e?.message||'Sign-in failed.';renderProfile();}finally{authInProgress=false;cloudUnlock();}
+  }
+  async function recoverPassword(){const form=$('#cloudAuthForm'),email=form?.elements.email;if(!cloudClient||!email||!email.reportValidity())return;if(!cloudLock('Requesting password reset…'))return;try{const r=await cloudClient.auth.resetPasswordForEmail(email.value.trim(),{redirectTo:authRedirect()});if(r.error)throw r.error;cloudError='If this email has an account, check it for the reset link. Open the link in the same browser.';}catch(e){cloudError=e?.message||'Reset failed.';}finally{cloudUnlock();renderProfile();}}
+  async function updatePassword(form){if(!cloudClient||!cloudUser||!cloudRecovery||!cloudLock('Updating your password…'))return;try{const r=await cloudClient.auth.updateUser({password:String(new FormData(form).get('password'))});if(r.error)throw r.error;cloudRecovery=false;toast('Password updated.');}catch(e){toast(e?.message||'Password update failed.');}finally{cloudUnlock();renderProfile();}}
+  async function cloudSignout(){if(!cloudClient||!cloudUser||!confirm('Sign out of this EVOKE account? Saved local drafts will be hidden, not deleted.')||!cloudLock('Signing out…'))return;authInProgress=true;try{const r=await cloudClient.auth.signOut({scope:'local'});if(r.error)throw r.error;cloudRecovery=false;cloudError='';setCloudUser(null);}catch(e){toast(e?.message||'Could not sign out.');}finally{authInProgress=false;cloudUnlock();}}
+  function cloudLibraryPanel(){
+    if(!cloudUser)return `<section class="cloud-panel cloud-library"><p class="eyebrow">YOUR PRIVATE CLOUD LIBRARY</p><h2>Continue on another device.</h2><p>${cloudConfigured()?'Sign in to save or open your magazines in your account.':'Cloud connection is not configured yet. Your existing local stories remain available.'}</p><button class="button button-outline" data-nav="profile">${cloudConfigured()?'Sign in or create account':'Account settings'}</button>${read(STORAGE.stories).length?`<details class="cloud-guest"><summary>Manage device drafts</summary>${read(STORAGE.stories).map(s=>`<div class="cloud-row"><strong>${escapeHtml(s.title||'Untitled story')}</strong><button class="button button-outline button-small cloud-delete" data-action="cloud-delete-local" data-cloud-id="${escapeHtml(s.id)}">Remove device copy</button></div>`).join('')}</details>`:''}</section>`;
+    const locals=read(STORAGE.stories),guest=readAt('',STORAGE.stories),rows=cloudRows;
+    const localRows=locals.map(s=>`<div class="cloud-row"><div><strong>${escapeHtml(s.title||'Untitled story')}</strong><small>${escapeHtml(collection(s.template).name)} · ${s.cloudVersion?'Previously saved to cloud':'Device draft'}${s.cloudSavedAt?' · '+escapeHtml(dateLabel(s.cloudSavedAt)):''}</small></div><div class="cloud-actions"><button class="button button-small" data-action="cloud-save-local" data-cloud-id="${escapeHtml(s.id)}">Save to cloud</button><button class="button button-outline button-small" data-action="cloud-fork" data-cloud-id="${escapeHtml(s.id)}">Duplicate</button><button class="button button-outline button-small cloud-delete" data-action="cloud-delete-local" data-cloud-id="${escapeHtml(s.id)}">Remove device copy</button></div></div>`).join('');
+    const onlineRows=rows.map(s=>`<div class="cloud-row"><div><strong>${escapeHtml(s.title)}</strong><small>${escapeHtml(collection(s.collection).name)} · ${escapeHtml(dateLabel(s.updated_at))} · ${(Number(s.media_bytes)/1048576).toFixed(1)} MiB media</small></div><div class="cloud-actions"><button class="button button-small" data-action="cloud-open" data-cloud-id="${escapeHtml(s.story_id)}">Open / edit</button><button class="button button-outline button-small cloud-delete" data-action="cloud-delete" data-cloud-id="${escapeHtml(s.story_id)}" data-cloud-version="${escapeHtml(s.version)}">Delete cloud copy</button></div></div>`).join('');
+    return `<section class="cloud-panel cloud-library"><p class="eyebrow">YOUR PRIVATE CLOUD LIBRARY</p><h2>Magazines across devices</h2><p class="cloud-email">${escapeHtml(cloudUser.email||'Signed in')}</p><div class="cloud-actions"><button class="button button-outline button-small" data-action="cloud-refresh">Refresh cloud library</button></div><p class="form-hint" role="status">${escapeHtml(cloudError||(cloudLoaded?(rows.length+' cloud magazine'+(rows.length===1?'':'s')+' listed (up to 100).'):'Refresh to retrieve your cloud magazines.'))}</p>${onlineRows||'<p class="muted small">No cloud magazines loaded.</p>'}<h3>Save device drafts</h3>${localRows||'<p class="muted small">Create a story or open a cloud copy to begin.</p>'}<p class="form-hint">Saving is explicit. Cloud copies are private. If another device has saved a newer version, open that version or duplicate your local draft; it will not be overwritten silently.</p>${guest.length?`<details class="cloud-guest"><summary>Copy existing guest stories (${guest.length})</summary><p class="form-hint">Copy a guest draft, including its available photos and videos, into this account's local library. Nothing uploads until you choose Save to cloud. The original guest draft stays unchanged.</p>${guest.map(s=>`<div class="cloud-row"><strong>${escapeHtml(s.title||'Untitled story')}</strong><button class="button button-outline button-small" data-action="cloud-copy-guest" data-cloud-id="${escapeHtml(s.id)}">Copy to account</button></div>`).join('')}</details>`:''}</section>`;
+  }
+  async function refreshCloudRows(){if(!cloudUser||!cloudClient)return;const owner=cloudUid;try{const rows=await cloudApi().list(cloudClient,owner);if(owner!==cloudUid)return;cloudRows=rows;cloudLoaded=true;cloudError='';}catch(e){if(owner!==cloudUid)return;cloudError=e?.message||'Cloud library unavailable.';}refreshCloudView();}
+  function getLocalStory(id,scope=cloudUid){return readAt(scope,STORAGE.stories).find(s=>s.id===id);}
+  // Every restored or copied video receives a new device ID. This prevents a
+  // failed restore from overwriting the local clips referenced by older drafts.
+  async function installLocalCopy(story,media,{newId=false,expectedScope=cloudUid}={}){
+    const copy=JSON.parse(JSON.stringify(story));normalizeDesign(copy);if(newId){copy.id='story-'+crypto.randomUUID();delete copy.cloudVersion;delete copy.cloudSavedAt;}
+    const mapping=new Map(),written=[];copy.visibility='private';copy.status='draft';
+    try{
+      if(media.length!==copy.clips.length)throw Error('A magazine clip is missing.');
+      for(const c of copy.clips){const b=media.find(m=>m.id===c.id)?.blob;if(!(b instanceof Blob))throw Error('A video is not available. Re-add it first.');const id=newMediaId();mapping.set('motion-'+c.id,'motion-'+id);await clipStoreAt(expectedScope,'readwrite',store=>store.put(b,id));written.push(id);c.id=id;}
+      copy.pageOrder=copy.pageOrder.map(k=>mapping.get(k)||k);copy.pageDesign=Object.fromEntries(Object.entries(copy.pageDesign).map(([k,v])=>[mapping.get(k)||k,v]));
+      if(expectedScope!==cloudUid)throw Error('Account changed while opening the magazine.');
+      const existing=readAt(expectedScope,STORAGE.stories),old=existing.find(s=>s.id===copy.id);
+      if(!write(STORAGE.stories,[copy,...existing.filter(s=>s.id!==copy.id)]))throw Error('Not enough local storage. The existing draft and cloud copy are unchanged.');
+      if(old){for(const c of old.clips||[])if(!existing.some(s=>s.id!==old.id&&(s.clips||[]).some(v=>v.id===c.id)))try{await clipStoreAt(expectedScope,'readwrite',store=>store.delete(c.id));}catch{}}
+      return copy;
+    }catch(e){for(const id of written)try{await clipStoreAt(expectedScope,'readwrite',store=>store.delete(id));}catch{}throw e;}
+  }
+  async function copyStory(id,guest=false){if(!cloudUser||!cloudLock('Copying your local story and media…'))return;try{const scope=guest?'':cloudUid,source=getLocalStory(id,scope);if(!source)throw Error('Saved story not found.');const s=JSON.parse(JSON.stringify(source));s.clips ||= [];s.photos ||= [];normalizeDesign(s);s.eventSnapshot ||= eventSnapshot(storyEvent(s));const meta=cloudApi().storyMetadata(s);meta.photos=s.photos||[];if(meta.photos.some(p=>!portableImage(p))||s.clips.some(c=>!portableImage(c.poster)))throw Error('An existing image is not a supported uploaded photograph. Re-add the media before copying.');meta.clips=meta.clips.map((c,i)=>({...c,poster:s.clips[i].poster}));const media=[];for(const c of meta.clips)media.push({id:c.id,blob:await clipStoreAt(scope,'readonly',store=>store.get(c.id))});await installLocalCopy(meta,media,{newId:true});toast('Magazine copied to your account on this device.');renderLibrary();}catch(e){toast(e?.message||'Copy failed.');}finally{cloudUnlock();}}
+  async function saveToCloud(id){
+    if(!cloudUser||!cloudClient){toast('Sign in before saving a magazine to cloud.');return;}
+    const local=getLocalStory(id);if(!local){toast('Save the story draft first.');return;}
+    if(!confirm('Upload this magazine, its text, photos and short videos to your private EVOKE account?')||!cloudLock('Preparing your magazine…'))return;
+    const owner=cloudUid;
+    try{const story=JSON.parse(JSON.stringify(local));normalizeDesign(story);story.eventSnapshot ||= eventSnapshot(storyEvent(story));const r=await cloudApi().save(cloudClient,owner,story,id=>clipStoreAt(owner,'readonly',store=>store.get(id)),cloudStatus);if(owner!==cloudUid)throw Error('Account changed.');const all=read(STORAGE.stories),s=all.find(s=>s.id===id);if(!s)throw Error('The local copy changed. Open the saved cloud version.');s.cloudVersion=r.version;s.cloudSavedAt=new Date().toISOString();const ok=write(STORAGE.stories,all);if(ok&&storyDraft?.id===id){storyDraft.cloudVersion=r.version;storyDraft.cloudSavedAt=s.cloudSavedAt;}toast(!ok?'Cloud saved. Open the cloud copy to refresh this device.':r.cleanupWarning?'Cloud saved. Old media cleanup needs review.':'Private cloud magazine saved.');await refreshCloudRows();}catch(e){cloudError=e?.message||'Cloud save failed.';toast(cloudError);refreshCloudView();}finally{cloudUnlock();}
+  }
+  async function openCloud(id){if(!cloudUser||!cloudClient)return;if(getLocalStory(id)&&!confirm('Open the cloud version and replace this account’s local saved draft? Duplicate the local draft first if you need to keep its changes.'))return;if(!cloudLock('Opening private cloud magazine…'))return;try{const owner=cloudUid,r=await cloudApi().load(cloudClient,owner,id,cloudStatus);if(owner!==cloudUid)throw Error('Account changed.');const saved=await installLocalCopy(r.story,r.clips,{expectedScope:owner});startStory(saved.eventId,saved);toast('Cloud magazine opened. Save to cloud after editing.');}catch(e){cloudError=e?.message||'Cloud magazine could not be opened.';toast(cloudError);refreshCloudView();}finally{cloudUnlock();}}
+  async function deleteLocalStory(id){
+    const scope=cloudUid,all=read(STORAGE.stories),story=all.find(s=>s.id===id);if(!story||!confirm('Remove this saved device draft and its local video files? Any private cloud copy stays unchanged. Export or save first if you need a backup.')||!cloudLock('Removing the device copy…'))return;
+    try{const remaining=all.filter(s=>s.id!==id);if(!write(STORAGE.stories,remaining))throw Error('Could not remove the draft.');if(storyDraft?.id===id){storyDraft=null;storyPhotos=[];clearVideoPreviews();}for(const c of story.clips||[])if(!remaining.some(s=>(s.clips||[]).some(v=>v.id===c.id)))try{await clipStoreAt(scope,'readwrite',store=>store.delete(c.id));}catch{}toast('Device copy removed. Cloud copy unchanged.');renderLibrary();}catch(e){toast(e?.message||'Could not remove draft.');}finally{cloudUnlock();}
+  }
+  async function deleteCloud(id,version){if(!cloudUser||!confirm('Delete this private cloud copy and its associated media? Any local draft remains on this device.')||!cloudLock('Deleting cloud copy…'))return;try{const owner=cloudUid,r=await cloudApi().remove(cloudClient,owner,id,version);if(owner!==cloudUid)throw Error('Account changed.');const locals=read(STORAGE.stories),s=locals.find(s=>s.id===id);if(s){delete s.cloudVersion;delete s.cloudSavedAt;write(STORAGE.stories,locals);}toast(r.cleanupWarning?'Cloud listing deleted. Media cleanup needs review.':'Cloud copy deleted.');await refreshCloudRows();}catch(e){cloudError=e?.message||'Cloud delete failed.';toast(cloudError);refreshCloudView();}finally{cloudUnlock();}}
+
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">M</div><h2>EVOKE Explorer</h2><p class="muted small">Local prototype profile · Not connected to an account</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Stories</span></div><div class="profile-stat"><strong>${stories.filter(s=>s.status==='published').length}</strong><span>Published</span></div></div><button class="button button-outline button-full" data-action="edit-profile">Profile settings (demo)</button></div><div class="form-card" style="margin-top:18px"><h2>About this prototype</h2><p class="form-hint">EVOKE is currently a local-first PWA prototype. Your reviews, stories and compressed photographs are stored in this browser. Short video files use local IndexedDB storage. They are not uploaded or shared with other users.</p><button class="button button-outline button-small" data-action="clear-demo">Clear local prototype data</button></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Public links are not available in V7.0.</p></div>`;
   }
 
   function openCreateMenu() {
@@ -674,13 +790,14 @@
   function navigate(name) {
     if(videoBusy){toast('Video is still being prepared.');return;}
     if (name === 'event') { renderEvent(); showView('event'); }
-    else if (name === 'library') { renderLibrary(); showView('library'); }
+    else if (name === 'library') { renderLibrary(); showView('library'); if(cloudUser&&!cloudLoaded&&!cloudBusy)refreshCloudRows(); }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
     else if (name === 'story') { renderStoryCreator(); showView('story'); }
     else if (name === 'discover') { renderDiscover(); showView('discover'); }
   }
 
   document.addEventListener('click', async event => {
+    if(cloudBusy||cloudStarting)return;
     const nav = event.target.closest('[data-nav]');
     if (nav) { navigate(nav.dataset.nav); return; }
     const eventTarget = event.target.closest('[data-event]');
@@ -735,18 +852,18 @@
           toast(storyDraft.visibility === 'public' ? 'Story published locally in this prototype.' : 'Story saved privately on this device.');
           renderLibrary(); showView('library'); break;
         }
-        case 'edit-profile': toast('Account profiles will be connected when the backend is added.'); break;
-        case 'clear-demo': {
-          if (confirm('Delete all reviews, stories and suggestions saved by this prototype on this device?')) {
-            if(videoBusy){toast('Wait for video preparation to finish.');break;}
-            try{await clipStore('readwrite',store=>store.clear());}catch(e){console.warn('Video storage clear failed',e);toast('Could not clear video storage. Try again.');break;}
-            Object.values(STORAGE).forEach(key => localStorage.removeItem(key));
-            storyDraft=null;storyPhotos=[];clearVideoPreviews();
-            localStorage.removeItem('evoke.eventSuggestions.v1'); localStorage.removeItem(manualKey); events.splice(0, events.length, ...baseEvents); selectedEventId=events[0].id;
-            renderProfile(); toast('Local prototype data cleared.');
-          }
-          break;
-        }
+        case 'edit-profile': navigate('profile');break;
+        case 'cloud-reload': location.reload();break;
+        case 'cloud-reset': await recoverPassword();break;
+        case 'cloud-signout': await cloudSignout();break;
+        case 'cloud-refresh': if(cloudLock('Refreshing your private library…')){try{await refreshCloudRows();}finally{cloudUnlock();}}break;
+        case 'cloud-save-current': if(saveStory(false))await saveToCloud(storyDraft.id);break;
+        case 'cloud-save-local': await saveToCloud(event.target.closest('[data-cloud-id]')?.dataset.cloudId);break;
+        case 'cloud-open': await openCloud(event.target.closest('[data-cloud-id]')?.dataset.cloudId);break;
+        case 'cloud-delete': {const el=event.target.closest('[data-cloud-id]');await deleteCloud(el?.dataset.cloudId,el?.dataset.cloudVersion);break;}
+        case 'cloud-copy-guest': await copyStory(event.target.closest('[data-cloud-id]')?.dataset.cloudId,true);break;
+        case 'cloud-fork': await copyStory(event.target.closest('[data-cloud-id]')?.dataset.cloudId,false);break;
+        case 'cloud-delete-local': await deleteLocalStory(event.target.closest('[data-cloud-id]')?.dataset.cloudId);break;
       }
       return;
     }
@@ -845,15 +962,17 @@
   });
 
   document.addEventListener('change', async event => {
-    if (event.target.id === 'reviewPhotoInput') reviewPhotos = await handleFileInput(event.target, $('#reviewPhotoPreview'), reviewPhotos, 5, 'review');
-    if (event.target.id === 'storyPhotoInput') {storyPhotos = await handleFileInput(event.target, $('#storyPhotoPreview'), storyPhotos, 8, 'story');if(storyDraft.coverPhoto===-1&&storyPhotos.length===1)storyDraft.coverPhoto=0;renderChapters();renderPageDesigner();}
+    if (event.target.id === 'reviewPhotoInput') {const scope=cloudUid,photos=await handleFileInput(event.target, $('#reviewPhotoPreview'), [...reviewPhotos], 5, 'review');if(scope===cloudUid)reviewPhotos=photos;}
+    if (event.target.id === 'storyPhotoInput') {const scope=cloudUid,draft=storyDraft,photos=await handleFileInput(event.target, $('#storyPhotoPreview'), [...storyPhotos], 8, 'story');if(scope!==cloudUid||draft!==storyDraft)return;storyPhotos=photos;if(storyDraft.coverPhoto===-1&&storyPhotos.length===1)storyDraft.coverPhoto=0;renderChapters();renderPageDesigner();}
     if (event.target.id === 'storyVideoInput') await addStoryVideo(event.target);
-    const t=event.target;if(storyDraft&&t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;renderPageDesigner();}
-    if(storyDraft&&t.dataset.clipCaption!==undefined)renderPageDesigner();
+    const t=event.target;if(storyDraft&&t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;if(['title','text'].includes(t.dataset.chapterField))updatePageDesignerPreview();else renderPageDesigner();}
+    if(storyDraft&&t.dataset.clipCaption!==undefined)updatePageDesignerPreview();
     if(storyDraft){if(t.id==='designPageSelect'){selectedDesignPage=t.value;renderPageDesigner();}else if(t.id==='designCoverPhoto'){storyDraft.coverPhoto=Number(t.value);renderPageDesigner();}else if(['designTone','designFit'].includes(t.id)){const field={designHeadline:'headline',designTone:'tone',designFit:'fit'}[t.id];storyDraft.pageDesign[selectedDesignPage]={...(storyDraft.pageDesign[selectedDesignPage]||{}),[field]:t.value};renderPageDesigner();}}
   });
 
   document.addEventListener('submit', event => {
+    if(event.target.id==='cloudAuthForm'){event.preventDefault();authSubmit(event.target,event.submitter?.value||'signin');return;}
+    if(event.target.id==='cloudRecoveryForm'){event.preventDefault();updatePassword(event.target);return;}
     if (event.target.id === 'reviewForm') { event.preventDefault(); onReviewSubmit(event.target); }
   });
 
@@ -899,8 +1018,12 @@
   $('#artworkSort').addEventListener('change',e=>{artworkFirst=e.target.value==='artwork';renderDiscover();});
   $('.hero-intro .lead').textContent='Discover events, experience them, and transform those experiences into beautiful living magazines.';
   $('.hero-intro').insertAdjacentHTML('beforeend',`<div class="journey-strip"><div><span>01</span><strong>Discover</strong><small>Find something worth experiencing.</small></div><div><span>02</span><strong>Experience</strong><small>Collect your own moments.</small></div><div><span>03</span><strong>Create</strong><small>Make a living magazine.</small></div><button class="button button-outline button-small" data-nav="library">My plans & stories →</button></div>`);
-  renderDiscover();
-  $('#refreshEvents').addEventListener('click', refreshEvents);
-  refreshEvents();
-  setInterval(refreshEvents, 15*60*1000);
+  async function boot(){
+    if(cloudConfigured())$('.app-frame').inert=true;
+    await initCloud();
+    $('.app-frame').inert=false;renderDiscover();
+    if(cloudRecovery&&cloudUser){renderProfile();showView('profile');}
+    $('#refreshEvents').addEventListener('click', refreshEvents);refreshEvents();setInterval(refreshEvents,15*60*1000);
+  }
+  boot();
 })();
