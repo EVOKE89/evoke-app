@@ -1,4 +1,4 @@
-/* EVOKE V7.1 - local-first Story Studio with independent online editions. */
+/* EVOKE V7.2 - local-first Story Studio with independent online editions. */
 (() => {
   'use strict';
 
@@ -726,6 +726,7 @@
   const publicParams=new URLSearchParams(location.search);
   const publicRoute=publicParams.has('magazine')||publicParams.has('community');
   const baseHref=()=>new URL('./',location.href).href;
+  const communitySpaceHref=()=>{const u=new URL(baseHref());u.searchParams.set('community','1');u.searchParams.set('tab','account');return u.href;};
   const galleryHref=(offset=0)=>{const u=new URL(baseHref());u.searchParams.set('community','1');if(offset)u.searchParams.set('offset',String(offset));return u.href;};
   const linkFor=token=>publishingApi().publicLink(token,location.href);
   function publicationsPanel(){
@@ -781,9 +782,11 @@
         for(const video of $$('#view-public video[data-clip-id]')){
           const status=video.parentElement.querySelector('.studio-video-status'),button=document.createElement('button');button.className='button button-small pub-load-video';button.textContent='Load & play video';status.textContent='Video loads when you choose to play.';video.controls=false;video.after(button);button.addEventListener('click',async()=>{button.disabled=true;status.textContent='Loading video…';try{const blob=await edition.getVideo(video.dataset.clipId),url=URL.createObjectURL(blob);video.src=url;video.controls=true;videoUrls.add(url);button.remove();status.textContent='Press play to relive the moment.';await video.play().catch(()=>{});}catch{status.textContent='Video unavailable. The edition may have been unpublished or the connection interrupted.';button.disabled=false;}});
         }
+        if(window.EvokeCommunity)await window.EvokeCommunity.mountReader($('#view-public'),client,row);
       }else{
         const offset=Math.min(1200,Math.max(0,Math.floor(Number(publicParams.get('offset'))||0))),rows=await publishingApi().gallery(client,offset);document.title='Community editions | EVOKE';
         $('#view-public').innerHTML=publicHeader('COMMUNITY EDITIONS')+`<section class="pub-community-intro"><p class="eyebrow">THE EVOKE COMMUNITY</p><h1>Every experience.<br><em>A story worth telling.</em></h1><p class="lead">Read living magazines published by EVOKE creators. Only public editions appear here.</p></section><div class="pub-community-grid">${rows.map(r=>`<a class="pub-community-card" href="${escapeHtml(linkFor(r.token))}"><div class="pub-cover collection-${collectionId(r.collection)}"><span>VOL. 01 · EVOKE</span><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(collection(r.collection).name)}</small></div><h2>${escapeHtml(r.title)}</h2><p>${escapeHtml(r.subtitle)}</p><small>By ${escapeHtml(r.author_name)} · ${escapeHtml(dateLabel(r.published_at))}</small></a>`).join('')||'<p class="muted">No public editions on this page yet. Be the first to publish a story.</p>'}</div><div class="pub-pagination">${offset>0?`<a class="button button-outline pub-link" href="${escapeHtml(galleryHref(Math.max(0,offset-12)))}">← Previous</a>`:''}${rows.length===12&&offset<1200?`<a class="button pub-link" href="${escapeHtml(galleryHref(offset+12))}">Next editions →</a>`:''}</div>`;
+        if(window.EvokeCommunity)await window.EvokeCommunity.mountGallery($('#view-public'),client,publicParams);
       }
     }catch(e){console.warn('EVOKE public reader:',e?.message);publicMessage('This edition is unavailable.','It may be private, unpublished, the link may be incorrect, or the publishing service may be offline.');}
   }
@@ -792,7 +795,7 @@
 
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
   }
 
   function openCreateMenu() {
@@ -1101,7 +1104,7 @@
     if(cloudConfigured())$('.app-frame').inert=true;
     await initCloud();
     $('.app-frame').inert=false;renderDiscover();
-    if(cloudRecovery&&cloudUser){renderProfile();showView('profile');}
+    if((cloudRecovery&&cloudUser)||publicParams.has('account')){renderProfile();showView('profile');}
     $('#refreshEvents').addEventListener('click', refreshEvents);refreshEvents();setInterval(refreshEvents,15*60*1000);
   }
   boot();
