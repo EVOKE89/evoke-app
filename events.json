@@ -8716,8 +8716,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -8869,8 +8869,8 @@
         "piano"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -10171,8 +10171,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -10426,8 +10426,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Cameron Shahbazi",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Cameron Shahbazi"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -10724,18 +10724,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T19:15:23Z",
+  "lastSuccess": "2026-12-10T19:53:08Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T19:15:23Z",
-      "lastAttempt": "2026-12-10T19:15:23Z",
+      "lastSuccess": "2026-12-10T19:53:08Z",
+      "lastAttempt": "2026-12-10T19:53:08Z",
       "status": "partial",
       "records": 253,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T19:15:23Z",
-      "lastAttempt": "2026-12-10T19:15:23Z",
+      "lastSuccess": "2026-12-10T19:53:08Z",
+      "lastAttempt": "2026-12-10T19:53:08Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 124,
@@ -10743,14 +10743,14 @@
       "cappedSearches": [],
       "artworkSearch": {
         "requests": 6,
-        "matches": 1
+        "matches": 0
       }
     }
   },
-  "lastAttempt": "2026-12-10T19:15:23Z",
+  "lastAttempt": "2026-12-10T19:53:08Z",
   "syncVersion": "5.1",
   "syncStats": {
-    "matched": 1,
+    "matched": 0,
     "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
@@ -10762,5 +10762,5 @@
       "Showpass": 91
     }
   },
-  "artworkSearchCursor": "2026-12-19/mbmusic-112813-2026-12-19"
+  "artworkSearchCursor": "2026-12-19/mbmusic-113637-2026-12-19"
 }
