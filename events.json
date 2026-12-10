@@ -10754,18 +10754,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T21:53:59Z",
+  "lastSuccess": "2026-12-10T21:55:01Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T21:53:59Z",
-      "lastAttempt": "2026-12-10T21:53:59Z",
+      "lastSuccess": "2026-12-10T21:55:01Z",
+      "lastAttempt": "2026-12-10T21:55:01Z",
       "status": "partial",
       "records": 253,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T21:53:59Z",
-      "lastAttempt": "2026-12-10T21:53:59Z",
+      "lastSuccess": "2026-12-10T21:55:01Z",
+      "lastAttempt": "2026-12-10T21:55:01Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 125,
@@ -10777,7 +10777,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-10T21:53:59Z",
+  "lastAttempt": "2026-12-10T21:55:01Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -10792,5 +10792,5 @@
       "Showpass": 91
     }
   },
-  "artworkSearchCursor": "2026-12-28/mbmusic-113586-2026-12-28"
+  "artworkSearchCursor": "2026-12-30/mbmusic-113228-2026-12-30"
 }
