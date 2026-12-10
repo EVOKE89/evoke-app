@@ -229,8 +229,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Stéphane Tétreault",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Stéphane Tétreault"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/3-perpetual-motion/",
@@ -404,58 +404,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-09",
-      "startDate": "2026-12-09",
-      "startTime": "09:30",
-      "startsAt": "2026-12-09T09:30:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "mbmusic-113631-2026-12-10",
       "title": "A Winter Classic: Whitehorse",
       "shortTitle": "A Winter Classic: Whitehorse",
@@ -554,6 +502,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113593/whitehorse-a-winter-classic",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-10",
+      "startDate": "2026-12-10",
+      "startTime": "09:15",
+      "startsAt": "2026-12-10T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113568-2026-12-11",
@@ -3271,8 +3271,8 @@
     {
       "id": "showpass-1584734",
       "showpassId": "1584734",
-      "title": "NYE Rave Crawl",
-      "shortTitle": "NYE Rave Crawl",
+      "title": "NYE WRC",
+      "shortTitle": "NYE WRC",
       "category": "Music",
       "date": "2026-12-31",
       "startDate": "2026-12-31",
@@ -3281,7 +3281,7 @@
       "venue": "The Millennium Centre",
       "city": "Winnipeg",
       "address": "389 Main St",
-      "description": "COME ONE ~ COME ALL ~ NYE WAREHOUSE RAVE CRAWL A New Year. A New Crawl. A More Intimate Experience After selling out multiple years in a row, NYE:WRC is BACK! This year we're switching things up with a more intimate, dual-venue experience with even more limited capacity and a more reasonable price point. If you've missed out before, don't sleep on this one! MILLENNIUM CENTRE | 8PM–2AM We're kicking things off with immersive 360° sound and lighting, DJs from 8PM, and LC service until 1AM. Get ready for a night of music, dancing and good vibes as we count down to 2027 in one of the oldest structures in Winnipeg! NOTHEME GALLERY | 9PM–6AM We're taking the party to McDermot Avenue with a second venue, featuring PLUG + PLAY DJ SLOTS for aspiring artists! WIN A DJ SET AT BASS & UNITY FESTIVAL 2027! - 15-minute DJ slots- First to apply, first to fill- Valid NYE:WRC pass required- Judges on-site to select the winner!Whether you're coming to dance, discover new talent, jump behind the decks or celebrate with your rave family, there's something for everyone!Two venues. One massive night. One unforgettable way to ring in 2027! ---EVENT DETAILS WHEN: December 31, 2026 | 8PM – January 1, 2027 |",
+      "description": "COME ONE ~ COME ALL ~ NYE WRC A New Year. A New Crawl. A More Intimate Experience After selling out multiple years in a row, NYE:WRC is BACK! This year we're switching things up with a more intimate, dual-venue experience with even more limited capacity and a more reasonable price point. If you've missed out before, don't sleep on this one! MILLENNIUM CENTRE | 8PM–2AM We're kicking things off with immersive 360° sound and lighting, DJs from 8PM, and LC service until 2AM. Get ready for a night of music, dancing and good vibes as we count down to 2027 in one of the oldest structures in Winnipeg! NOTHEME GALLERY | 9PM–6AM We're taking the party to McDermot Avenue with a second venue, featuring PLUG + PLAY DJ SLOTS for aspiring artists! WIN A DJ SET AT BASS & UNITY FESTIVAL 2027! - 15-minute DJ slots- First to apply, first to fill- Valid NYE:WRC pass required- Judges on-site to select the winner!Whether you're coming to dance, discover new talent, jump behind the decks or celebrate with your rave family, there's something for everyone!Two venues. One massive night. One unforgettable way to ring in 2027! ---EVENT DETAILS WHEN: December 31, 2026 | 8PM – January 1, 2027 | 6AM WHERE: Winni",
       "tags": [
         "Music",
         "community_and_culture",
@@ -8075,8 +8075,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -10083,21 +10083,21 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-09T19:29:28Z",
+  "lastSuccess": "2026-12-10T02:10:21Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-09T19:29:28Z",
-      "lastAttempt": "2026-12-09T19:29:28Z",
+      "lastSuccess": "2026-12-10T02:10:21Z",
+      "lastAttempt": "2026-12-10T02:10:21Z",
       "status": "partial",
       "records": 237,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-09T19:29:28Z",
-      "lastAttempt": "2026-12-09T19:29:28Z",
+      "lastSuccess": "2026-12-10T02:10:21Z",
+      "lastAttempt": "2026-12-10T02:10:21Z",
       "status": "ok",
       "records": 85,
-      "rawRecords": 123,
+      "rawRecords": 125,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -10106,11 +10106,11 @@
       }
     }
   },
-  "lastAttempt": "2026-12-09T19:29:28Z",
+  "lastAttempt": "2026-12-10T02:10:21Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 6,
+    "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
     "total": 339,
@@ -10121,5 +10121,5 @@
       "Showpass": 89
     }
   },
-  "artworkSearchCursor": "2026-12-13/mbmusic-113361-2026-12-13"
+  "artworkSearchCursor": "2026-12-13/mbmusic-113628-2026-12-13"
 }
