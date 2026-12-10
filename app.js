@@ -1,4 +1,4 @@
-/* EVOKE V7.0 - local-first Story Studio with optional private cloud accounts. */
+/* EVOKE V7.1 - local-first Story Studio with independent online editions. */
 (() => {
   'use strict';
 
@@ -484,7 +484,7 @@
         </div>
         <div class="form-card"><p class="eyebrow">06 · EXTRA PAGES</p><h2>Build your own issue</h2><p class="form-hint">Your cover, opening, highlight and closing are included automatically. Add up to 8 extra pages, with your own headlines, text and photos.</p><label class="studio-contents"><input id="storyContents" type="checkbox" ${storyDraft.contents?'checked':''}> Include a contents page</label><div id="storyChapterList"></div><button class="button button-outline button-small" type="button" data-action="add-chapter">＋ Add a page</button></div>
         <div class="form-card v62-designer"><p class="eyebrow">07 · PAGE DESIGNER</p><h2>Compose your magazine</h2><p class="form-hint">Reorder the inside pages, choose the cover photo, change page headlines and adjust the photo framing. The cover, contents and closing stay in place.</p><div id="pageDesigner"></div></div>
-        <div class="form-card"><h2>Publishing</h2><p class="form-hint">Keep your story private or publish it on this device. You can export a read-only living magazine file from Preview. Nothing is uploaded automatically. Save to cloud creates a private account copy, never a public link.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="storyVisibility" value="private" ${storyDraft.visibility==='private'?'checked':''}><span><strong>Private</strong><br>Only you can see it</span></label><label class="radio-card"><input type="radio" name="storyVisibility" value="public" ${storyDraft.visibility==='public'?'checked':''}><span><strong>Public</strong><br>Show on this device’s event page</span></label></div></div>
+        <div class="form-card"><p class="eyebrow">08 · PUBLISH & SHARE</p><h2>Every story deserves an audience.</h2><p class="form-hint">Your draft stays private. Preview your magazine to export a portable copy or publish an independent online edition. Nothing goes online automatically.</p></div>
         <div class="form-actions"><button class="button button-outline" type="button" data-action="save-story">Save draft</button>${cloudUser?'<button class="button button-outline" type="button" data-action="cloud-save-current">Save to cloud</button>':''}<button class="button" type="button" data-action="preview-story">Preview story →</button></div>
       </div>`;
     renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');
@@ -505,7 +505,7 @@
     if (!storyDraft || videoBusy) return false;
     storyDraft.photos = [...storyPhotos];
     storyDraft.updatedAt = new Date().toISOString();
-    storyDraft.status = storyDraft.status === 'published' ? 'published' : 'draft';
+    storyDraft.status = 'draft';storyDraft.visibility = 'private';
     const stories = read(STORAGE.stories);
     const index = stories.findIndex(item => item.id === storyDraft.id);
     if (index >= 0) stories[index] = { ...stories[index], ...storyDraft };
@@ -601,7 +601,7 @@
   function renderPreview() {
     clearVideoPreviews();
     const pages = buildPublicationPages(storyDraft);
-    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><div class="studio-toolbar-left"><button class="button button-outline button-small" data-nav="story">← Edit</button><button class="button button-outline button-small" data-nav="library">My stories</button></div><div><span class="muted small">${pages.length} pages · ${escapeHtml(collection(storyDraft.template).name)}</span></div><div class="studio-toolbar-left"><button class="button button-outline button-small" data-action="export-pdf">Export PDF</button><button class="button button-small" data-action="share-magazine">Share magazine</button></div></div><div class="studio-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<button type="button" data-page-jump="${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button>${cloudUser?'<button class="button button-outline" data-action="cloud-save-current">Save to cloud</button>':''}<button class="button" data-action="publish-story">${storyDraft.visibility === 'public' ? 'Publish locally' : 'Save privately'}</button></div><p class="muted small print-hide" style="text-align:center">Share magazine creates a portable HTML file with playable videos. PDF export uses still frames. Your saved story stays on this device unless you explicitly save it to your private cloud account.</p>`;
+    $('#view-preview').innerHTML = `<div class="preview-toolbar print-hide"><div class="studio-toolbar-left"><button class="button button-outline button-small" data-nav="story">← Edit</button><button class="button button-outline button-small" data-nav="library">My stories</button></div><div><span class="muted small">${pages.length} pages · ${escapeHtml(collection(storyDraft.template).name)}</span></div><div class="studio-toolbar-left"><button class="button button-outline button-small" data-action="export-pdf">Export PDF</button><button class="button button-small" data-action="share-magazine">Share magazine</button></div></div><div class="studio-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<button type="button" data-page-jump="${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('')}</div><div class="preview-book">${pages.join('')}</div><div class="form-actions print-hide"><button class="button button-outline" data-action="save-story">Save draft</button>${cloudUser?'<button class="button button-outline" data-action="cloud-save-current">Save to cloud</button>':''}${cloudUser?'<button class="button" data-action="pub-open">Publish online ↗</button>':'<button class="button" data-nav="profile">Sign in to publish</button>'}</div><p class="muted small print-hide" style="text-align:center">Share magazine exports a portable HTML file. PDF export uses still frames. Publish online creates a separate edition with its own link; private drafts stay private.</p>`;
     showView('preview');hydrateStoryVideos();
   }
 
@@ -610,9 +610,9 @@
   function renderLibrary() {
     const stories = read(STORAGE.stories);
     const reviews = read(STORAGE.reviews);
-    $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}${cloudLibraryPanel()}
+    $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}${cloudLibraryPanel()}${publicationsPanel()}
       <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="choose-create-story">＋ New story</button></div>
-      ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>${story.status==='published'?'Published':'Draft'} · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="choose-create-story">Create your first story</button></div>`}
+      ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>Device draft · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="choose-create-story">Create your first story</button></div>`}
       <section class="content-section"><div class="section-heading"><div><h2>Your reviews</h2><p class="muted small">${reviews.length} saved reviews</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard(review)).join('')}</div>` : `<div class="review-empty"><p>Your event reviews will appear here.</p></div>`}</section>`;
   }
 
@@ -630,7 +630,7 @@
     const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
     clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
     for(const view of ['event','review','story','preview','library','profile'])$('#view-'+view).replaceChildren();
-    cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;
+    cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;publicationRows=[];publicationLoaded=false;publicationError='';publishingStoryId='';
     for(let i=events.length-1;i>=0;i--)if(events[i].manual)events.splice(i,1);
     events.push(...manualEvents());selectedEventId=events[0].id;
     $('.avatar-button').textContent=user?.email?.slice(0,1).toUpperCase()||'M';
@@ -720,9 +720,79 @@
   }
   async function deleteCloud(id,version){if(!cloudUser||!confirm('Delete this private cloud copy and its associated media? Any local draft remains on this device.')||!cloudLock('Deleting cloud copy…'))return;try{const owner=cloudUid,r=await cloudApi().remove(cloudClient,owner,id,version);if(owner!==cloudUid)throw Error('Account changed.');const locals=read(STORAGE.stories),s=locals.find(s=>s.id===id);if(s){delete s.cloudVersion;delete s.cloudSavedAt;write(STORAGE.stories,locals);}toast(r.cleanupWarning?'Cloud listing deleted. Media cleanup needs review.':'Cloud copy deleted.');await refreshCloudRows();}catch(e){cloudError=e?.message||'Cloud delete failed.';toast(cloudError);refreshCloudView();}finally{cloudUnlock();}}
 
+  // V7.1: publications are separate, explicitly shared snapshots, never private drafts.
+  const publishingApi=()=>window.EvokePublishing;
+  let publicationRows=[],publicationLoaded=false,publicationError='',publishingStoryId='';
+  const publicParams=new URLSearchParams(location.search);
+  const publicRoute=publicParams.has('magazine')||publicParams.has('community');
+  const baseHref=()=>new URL('./',location.href).href;
+  const galleryHref=(offset=0)=>{const u=new URL(baseHref());u.searchParams.set('community','1');if(offset)u.searchParams.set('offset',String(offset));return u.href;};
+  const linkFor=token=>publishingApi().publicLink(token,location.href);
+  function publicationsPanel(){
+    const community=`<a class="button button-outline button-small pub-link" href="${escapeHtml(galleryHref())}">Explore community editions ↗</a>`;
+    if(!cloudUser)return `<section class="cloud-panel pub-panel"><p class="eyebrow">PUBLISH & SHARE</p><h2>Every story deserves an audience.</h2><p>Sign in to publish an online edition, or explore magazines shared by other authors.</p>${community}</section>`;
+    const active=publicationRows.filter(p=>p.active_version&&p.visibility!=='private');
+    return `<section class="cloud-panel pub-panel"><p class="eyebrow">YOUR PUBLISHED EDITIONS</p><h2>Publish & share</h2><p>Online editions are snapshots. Your private edits never change them automatically.</p><div class="cloud-actions"><button class="button button-outline button-small" data-action="pub-refresh">Refresh publications</button>${community}</div><p class="form-hint" role="status">${escapeHtml(publicationError||(publicationLoaded?`${active.length} online edition${active.length===1?'':'s'} (up to 100 listed).`:'Refresh to see your online editions.'))}</p>${active.map(p=>`<div class="cloud-row"><div><strong>${escapeHtml(p.manifest?.title||'Magazine')}</strong><small>${escapeHtml(p.visibility==='public'?'Public · community gallery':'Unlisted · link only')} · ${escapeHtml(p.author_name)} · ${escapeHtml(dateLabel(p.published_at))}</small></div><div class="cloud-actions"><a class="button button-small pub-link" href="${escapeHtml(linkFor(p.token))}" target="_blank" rel="noopener noreferrer">Read ↗</a><button class="button button-outline button-small" data-action="pub-copy" data-pub-token="${escapeHtml(p.token)}">Copy link</button><button class="button button-outline button-small cloud-delete" data-action="pub-unpublish" data-pub-token="${escapeHtml(p.token)}">Unpublish</button></div></div>`).join('')||'<p class="muted small">Preview a saved magazine and choose Publish online to begin.</p>'}<p class="form-hint">Deleting a device or private cloud draft does not unpublish an online edition. Unpublish it here separately.</p></section>`;
+  }
+  async function refreshPublications(){
+    if(!cloudClient||!cloudUser)return;
+    const uid=cloudUid;
+    try{const rows=await publishingApi().list(cloudClient,uid);if(uid!==cloudUid)return;publicationRows=rows;publicationLoaded=true;publicationError='';}
+    catch(e){if(uid!==cloudUid)return;publicationError='Publishing is unavailable: '+(e?.message||'Check the V7.1 SQL migration.');}
+    if(currentView==='library')renderLibrary();
+  }
+  async function openPublishDialog(){
+    if(!cloudUser||!cloudClient){toast('Sign in before publishing online.');return;}
+    if(!storyDraft||!storyDraft.title.trim()){toast('Give your story a title first.');return;}
+    if(!saveStory(false)||!cloudLock('Checking your published editions…'))return;
+    const uid=cloudUid,id=storyDraft.id;
+    try{await refreshPublications();if(uid!==cloudUid||storyDraft?.id!==id)return;if(publicationError){toast(publicationError);return;}
+      publishingStoryId=id;const row=publicationRows.find(p=>p.story_id===id),active=Boolean(row?.active_version);
+      $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal pub-modal" role="dialog" aria-modal="true" aria-labelledby="pubTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">EVOKE · PUBLISH & SHARE</p><h2 id="pubTitle">${active?'Update online edition':'Publish your magazine'}</h2><p>${escapeHtml(storyDraft.title)}</p>${active?`<p class="pub-notice">Your ${escapeHtml(row.visibility)} edition is already online. Publishing again replaces its snapshot at the same link.</p>`:''}<form id="pubForm"><input type="hidden" name="expected" value="${escapeHtml(row?.active_version||'')}"><div class="field"><label>Public author name<input name="author" required maxlength="80" value="${escapeHtml(row?.author_name||((storyDraft.author&&storyDraft.author!=='You')?storyDraft.author:''))}" placeholder="Your name or pen name"></label></div><div class="field"><label>About the author (optional)<textarea name="bio" maxlength="300" placeholder="A few words about you">${escapeHtml(row?.author_bio||'')}</textarea></label></div><fieldset class="pub-visibility"><legend>Who can read this edition?</legend><label><input type="radio" name="visibility" value="unlisted" ${row?.visibility!=='public'?'checked':''}><span><strong>Unlisted</strong><small>Anyone with the link. Not shown in the gallery.</small></span></label><label><input type="radio" name="visibility" value="public" ${row?.visibility==='public'?'checked':''}><span><strong>Public</strong><small>Anyone can read it; listed in the community.</small></span></label></fieldset><p class="form-hint">Your draft stays private. The online edition contains your selected text, author details, event details, uploaded photos and videos. It uses additional cloud storage. Anyone who can read it can save or redistribute it.</p><label class="pub-consent"><input name="consent" type="checkbox" required><span>I have permission to publish the media and personal information in this edition, and I understand that shared copies cannot be recalled.</span></label><div class="modal-actions"><button class="button button-full" type="submit">${active?'Replace published edition':'Publish online'}</button><button type="button" class="button button-outline button-full" data-close-modal>Keep draft private</button></div></form></div></div>`;
+    }finally{cloudUnlock();}
+  }
+  async function publishSubmit(form){
+    if(!storyDraft||storyDraft.id!==publishingStoryId||!cloudUser||!cloudClient||!form.reportValidity())return;
+    const fd=new FormData(form),opts={visibility:String(fd.get('visibility')),author:String(fd.get('author')||''),bio:String(fd.get('bio')||''),expectedVersion:String(fd.get('expected')||'')||null,consent:fd.get('consent')==='on'};
+    const uid=cloudUid,story=JSON.parse(JSON.stringify(storyDraft));story.eventSnapshot ||= eventSnapshot(storyEvent(story));
+    if(!cloudLock('Preparing your published edition…'))return;
+    try{const r=await publishingApi().publish(cloudClient,uid,story,id=>clipStoreAt(uid,'readonly',store=>store.get(id)),opts,cloudStatus);if(uid!==cloudUid)return;await refreshPublications();const href=linkFor(r.row.token);$('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal pub-modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">YOUR STORY IS ONLINE</p><h2>Every experience deserves a story.</h2><p>${escapeHtml(r.row.visibility==='public'?'Public · listed in the community':'Unlisted · anyone with this link can read')}</p><label class="field">Magazine link<input id="pubShareUrl" readonly value="${escapeHtml(href)}"></label><div class="modal-actions"><button class="button button-full" data-action="pub-copy" data-pub-token="${escapeHtml(r.row.token)}">Copy sharing link</button><button class="button button-outline button-full" data-action="pub-share" data-pub-token="${escapeHtml(r.row.token)}">Share link…</button><a class="button button-outline button-full pub-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">Open online magazine ↗</a></div>${r.cleanupWarning?'<p class="form-hint">Published successfully. Previous media cleanup needs review.</p>':''}</div></div>`;toast('Your online edition is ready.');}
+    catch(e){toast(e?.message||'Publishing failed. Your previous edition is unchanged unless the server confirmed a new snapshot.');await refreshPublications();}
+    finally{cloudUnlock();}
+  }
+  async function unpublishEdition(token){
+    const row=publicationRows.find(p=>p.token===token&&p.active_version);if(!row||!cloudUser||!confirm('Unpublish this online edition? New readers will lose access. Previously saved or cached copies cannot be recalled. Your private draft remains unchanged.')||!cloudLock('Unpublishing your online edition…'))return;
+    try{const uid=cloudUid,r=await publishingApi().unpublish(cloudClient,uid,row);if(uid!==cloudUid)return;toast(r.cleanupWarning?'Edition unpublished. Media cleanup needs review.':'Online edition unpublished.');await refreshPublications();}catch(e){toast(e?.message||'Unpublishing failed.');await refreshPublications();}finally{cloudUnlock();}
+  }
+  async function shareLink(token,native=false){
+    try{const url=linkFor(token);if(native&&navigator.share){await navigator.share({title:'EVOKE living magazine',url});return;}if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(url);toast('Sharing link copied.');return;}catch{}}window.prompt('Copy your magazine link:',url);}catch(e){if(e.name!=='AbortError')toast('Copy the link from the address bar.');}
+  }
+  function publicHeader(label){return `<header class="pub-reader-header print-hide"><a href="${escapeHtml(baseHref())}" class="brand pub-link"><span class="brand-mark">e</span> EVOKE</a><span>${escapeHtml(label)}</span><a class="pub-link" href="${escapeHtml(galleryHref())}">Community ↗</a></header>`;}
+  function publicMessage(title,message){$('#view-public').innerHTML=publicHeader('LIVING MAGAZINES')+`<div class="pub-empty"><p class="eyebrow">EVOKE · LIVING MAGAZINES</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><a class="button pub-link" href="${escapeHtml(galleryHref())}">Explore public editions</a></div>`;}
+  async function bootPublic(){
+    cloudStarting=false;document.body.classList.add('evoke-public-route');showView('public');$('#appMain').blur();
+    publicMessage('Opening EVOKE…','Retrieving your online edition.');
+    try{
+      const client=await cloudApi().connect(window.EVOKE_CLOUD_CONFIG,{reader:true});if(!client)throw Error('Cloud publishing is not configured.');
+      if(publicParams.has('magazine')){
+        const token=publicParams.get('magazine'),edition=await publishingApi().read(client,token,progress=>publicMessage('Opening your magazine…',progress));
+        const {row,story}=edition,pages=buildPublicationPages(story,true);if(row.visibility==='unlisted'){const robots=document.createElement('meta');robots.name='robots';robots.content='noindex, nofollow';document.head.append(robots);}document.title=story.title+' | EVOKE';document.body.classList.add('studio-reading');
+        $('#view-public').innerHTML=publicHeader('LIVING MAGAZINE')+`<section class="pub-reader-intro print-hide"><p class="eyebrow">${escapeHtml(row.visibility==='public'?'COMMUNITY EDITION':'SHARED EDITION')} · ${escapeHtml(collection(story.template).name)}</p><h1>${escapeHtml(story.title)}</h1><p>By ${escapeHtml(story.author)} · ${escapeHtml(dateLabel(row.published_at))}</p>${row.author_bio?`<p class="pub-bio">${escapeHtml(String(row.author_bio).slice(0,300))}</p>`:''}<button class="button button-outline button-small" data-public-share="${escapeHtml(row.token)}">Share this edition ↗</button></section><nav class="studio-page-nav pub-page-nav print-hide" aria-label="Jump to page">${pages.map((_,i)=>`<a href="#story-page-${i+1}" aria-label="Go to page ${i+1}">${String(i+1).padStart(2,'0')}</a>`).join('')}</nav><div class="preview-book">${pages.join('')}</div><footer class="pub-reader-footer print-hide">Discover events, experience them, and transform those experiences into beautiful living magazines.<br><a href="${escapeHtml(baseHref())}">Create your own with EVOKE.</a></footer>`;
+        for(const video of $$('#view-public video[data-clip-id]')){
+          const status=video.parentElement.querySelector('.studio-video-status'),button=document.createElement('button');button.className='button button-small pub-load-video';button.textContent='Load & play video';status.textContent='Video loads when you choose to play.';video.controls=false;video.after(button);button.addEventListener('click',async()=>{button.disabled=true;status.textContent='Loading video…';try{const blob=await edition.getVideo(video.dataset.clipId),url=URL.createObjectURL(blob);video.src=url;video.controls=true;videoUrls.add(url);button.remove();status.textContent='Press play to relive the moment.';await video.play().catch(()=>{});}catch{status.textContent='Video unavailable. The edition may have been unpublished or the connection interrupted.';button.disabled=false;}});
+        }
+      }else{
+        const offset=Math.min(1200,Math.max(0,Math.floor(Number(publicParams.get('offset'))||0))),rows=await publishingApi().gallery(client,offset);document.title='Community editions | EVOKE';
+        $('#view-public').innerHTML=publicHeader('COMMUNITY EDITIONS')+`<section class="pub-community-intro"><p class="eyebrow">THE EVOKE COMMUNITY</p><h1>Every experience.<br><em>A story worth telling.</em></h1><p class="lead">Read living magazines published by EVOKE creators. Only public editions appear here.</p></section><div class="pub-community-grid">${rows.map(r=>`<a class="pub-community-card" href="${escapeHtml(linkFor(r.token))}"><div class="pub-cover collection-${collectionId(r.collection)}"><span>VOL. 01 · EVOKE</span><strong>${escapeHtml(r.title)}</strong><small>${escapeHtml(collection(r.collection).name)}</small></div><h2>${escapeHtml(r.title)}</h2><p>${escapeHtml(r.subtitle)}</p><small>By ${escapeHtml(r.author_name)} · ${escapeHtml(dateLabel(r.published_at))}</small></a>`).join('')||'<p class="muted">No public editions on this page yet. Be the first to publish a story.</p>'}</div><div class="pub-pagination">${offset>0?`<a class="button button-outline pub-link" href="${escapeHtml(galleryHref(Math.max(0,offset-12)))}">← Previous</a>`:''}${rows.length===12&&offset<1200?`<a class="button pub-link" href="${escapeHtml(galleryHref(offset+12))}">Next editions →</a>`:''}</div>`;
+      }
+    }catch(e){console.warn('EVOKE public reader:',e?.message);publicMessage('This edition is unavailable.','It may be private, unpublished, the link may be incorrect, or the publishing service may be offline.');}
+  }
+  window.addEventListener('pagehide',()=>{if(publicRoute){videoUrls.forEach(u=>URL.revokeObjectURL(u));videoUrls.clear();}});
+  window.addEventListener('pageshow',e=>{if(publicRoute&&e.persisted)location.reload();});
+
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Public links are not available in V7.0.</p></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
   }
 
   function openCreateMenu() {
@@ -790,13 +860,14 @@
   function navigate(name) {
     if(videoBusy){toast('Video is still being prepared.');return;}
     if (name === 'event') { renderEvent(); showView('event'); }
-    else if (name === 'library') { renderLibrary(); showView('library'); if(cloudUser&&!cloudLoaded&&!cloudBusy)refreshCloudRows(); }
+    else if (name === 'library') { renderLibrary(); showView('library'); if(cloudUser&&!cloudBusy){if(!cloudLoaded)refreshCloudRows();if(!publicationLoaded)refreshPublications();} }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
     else if (name === 'story') { renderStoryCreator(); showView('story'); }
     else if (name === 'discover') { renderDiscover(); showView('discover'); }
   }
 
   document.addEventListener('click', async event => {
+    if(publicRoute){const share=event.target.closest('[data-public-share]');if(share)await shareLink(share.dataset.publicShare,true);return;}
     if(cloudBusy||cloudStarting)return;
     const nav = event.target.closest('[data-nav]');
     if (nav) { navigate(nav.dataset.nav); return; }
@@ -853,6 +924,11 @@
           renderLibrary(); showView('library'); break;
         }
         case 'edit-profile': navigate('profile');break;
+        case 'pub-open': await openPublishDialog();break;
+        case 'pub-refresh': if(cloudLock('Refreshing published editions…')){try{await refreshPublications();}finally{cloudUnlock();}}break;
+        case 'pub-unpublish': await unpublishEdition(event.target.closest('[data-pub-token]')?.dataset.pubToken);break;
+        case 'pub-copy': await shareLink(event.target.closest('[data-pub-token]')?.dataset.pubToken);break;
+        case 'pub-share': await shareLink(event.target.closest('[data-pub-token]')?.dataset.pubToken,true);break;
         case 'cloud-reload': location.reload();break;
         case 'cloud-reset': await recoverPassword();break;
         case 'cloud-signout': await cloudSignout();break;
@@ -970,7 +1046,8 @@
     if(storyDraft){if(t.id==='designPageSelect'){selectedDesignPage=t.value;renderPageDesigner();}else if(t.id==='designCoverPhoto'){storyDraft.coverPhoto=Number(t.value);renderPageDesigner();}else if(['designTone','designFit'].includes(t.id)){const field={designHeadline:'headline',designTone:'tone',designFit:'fit'}[t.id];storyDraft.pageDesign[selectedDesignPage]={...(storyDraft.pageDesign[selectedDesignPage]||{}),[field]:t.value};renderPageDesigner();}}
   });
 
-  document.addEventListener('submit', event => {
+  document.addEventListener('submit', async event => {
+    if(event.target.id==='pubForm'){event.preventDefault();await publishSubmit(event.target);return;}
     if(event.target.id==='cloudAuthForm'){event.preventDefault();authSubmit(event.target,event.submitter?.value||'signin');return;}
     if(event.target.id==='cloudRecoveryForm'){event.preventDefault();updatePassword(event.target);return;}
     if (event.target.id === 'reviewForm') { event.preventDefault(); onReviewSubmit(event.target); }
@@ -1018,7 +1095,9 @@
   $('#artworkSort').addEventListener('change',e=>{artworkFirst=e.target.value==='artwork';renderDiscover();});
   $('.hero-intro .lead').textContent='Discover events, experience them, and transform those experiences into beautiful living magazines.';
   $('.hero-intro').insertAdjacentHTML('beforeend',`<div class="journey-strip"><div><span>01</span><strong>Discover</strong><small>Find something worth experiencing.</small></div><div><span>02</span><strong>Experience</strong><small>Collect your own moments.</small></div><div><span>03</span><strong>Create</strong><small>Make a living magazine.</small></div><button class="button button-outline button-small" data-nav="library">My plans & stories →</button></div>`);
+  $('.story-highlights-block .section-heading').insertAdjacentHTML('beforeend',`<a class="button button-outline button-small pub-link" href="${escapeHtml(galleryHref())}">Community editions ↗</a>`);
   async function boot(){
+    if(publicRoute){await bootPublic();return;}
     if(cloudConfigured())$('.app-frame').inert=true;
     await initCloud();
     $('.app-frame').inert=false;renderDiscover();
