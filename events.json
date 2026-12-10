@@ -9071,6 +9071,56 @@
       "soldOut": true
     },
     {
+      "id": "showpass-1587365",
+      "showpassId": "1587365",
+      "title": "Hello Fiasco + Federal Lights | CCFM",
+      "shortTitle": "Hello Fiasco + Federal Lights | CCFM",
+      "category": "Music",
+      "date": "2027-02-20",
+      "startDate": "2027-02-20",
+      "startTime": "20:00",
+      "startsAt": "2027-02-20T20:00:00-05:00",
+      "venue": "Centre Culturel Franco-Manitobain",
+      "city": "Winnipeg",
+      "address": "340 Provencher Blvd",
+      "description": "Le Festival du Voyageur présente Hello Fiasco avec Federal Lights en première partie!DétailsDate : le samedi 20 févrierPortes ouvertes : 19h30Spectacle : 20hLieu : Relais du Voyageur - Scène SiriusXM (CCFM, Salle Pauline-Boutal - 340, boul. Provencher)NB : La passe Voyageur et les passes de fin de semaine ne sont pas admissible aux spectacles du CCFM.+++Festival du Voyageur presents Hello Fiasco with opener Federal Lights!DetailsDate: Saturday, February 20Doors open: 19h30Concert: 20hLocation: Relais du Voyageur - Scène SiriusXM (CCFM, Pauline-Boutal Room - 340 Provencher Blvd)Note: The Voyageur pass and the weekend passes are not admissible for the concerts at the CCFM. Hello Fiasco est un groupe de pop rock canado-américain dans la veine de Panic! At The Disco, The Killers et David Bowie. Leur premier album, « Find The Shoreline », se distingue avec plus de 7 millions d'écoutes et plus de 1,5 million de vues sur YouTube. Le nouvel album du groupe « Exiting the Universe » sortira en 2027.Hello Fiasco is a Canadian-American Pop Rock band in the vein of Panic! At The Disco, The Killers, and David Bowie. Their debut album “Find The Shoreline” is a standout with over 7M+ streams and 1",
+      "tags": [
+        "Music",
+        "music"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/fdv2027-feb20fev-ccfm/",
+      "ticketUrl": "https://www.showpass.com/fdv2027-feb20fev-ccfm/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-20T22:30:00-05:00",
+      "endTime": "22:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/12ce83d4-2ff.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/12ce83d4-2ff.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb20fev-ccfm/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/img-banner/f95b793a-2e1.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb20fev-ccfm/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/12ce83d4-2ff.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb20fev-ccfm/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113251-2027-02-21",
       "title": "Eluveitie, NiNi, Illumishade",
       "shortTitle": "Eluveitie, NiNi, Illumishade",
@@ -10754,18 +10804,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T21:56:32Z",
+  "lastSuccess": "2026-12-10T22:20:29Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T21:56:32Z",
-      "lastAttempt": "2026-12-10T21:56:32Z",
+      "lastSuccess": "2026-12-10T22:20:29Z",
+      "lastAttempt": "2026-12-10T22:20:29Z",
       "status": "partial",
       "records": 253,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T21:56:32Z",
-      "lastAttempt": "2026-12-10T21:56:32Z",
+      "lastSuccess": "2026-12-10T22:20:29Z",
+      "lastAttempt": "2026-12-10T22:20:29Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 125,
@@ -10777,20 +10827,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-10T21:56:32Z",
+  "lastAttempt": "2026-12-10T22:20:29Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 366,
-    "visibleTotal": 364,
-    "eventArtwork": 93,
+    "total": 367,
+    "visibleTotal": 365,
+    "eventArtwork": 94,
     "sourceCounts": {
       "Manitoba Music": 275,
-      "Showpass": 91
+      "Showpass": 92
     }
   },
-  "artworkSearchCursor": "2026-12-31/mbmusic-113611-2026-12-31"
+  "artworkSearchCursor": "2027-01-02/mbmusic-113662-2027-01-02"
 }
