@@ -6173,6 +6173,57 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1586584",
+      "showpassId": "1586584",
+      "title": "AMCC (Accounting Matrix Case Competition) 2027",
+      "shortTitle": "AMCC (Accounting Matrix Case Competition) 2027",
+      "category": "Community",
+      "date": "2027-01-29",
+      "startDate": "2027-01-29",
+      "startTime": "17:00",
+      "startsAt": "2027-01-29T17:00:00-05:00",
+      "venue": "Holiday Inn Winnipeg-South by IHG",
+      "city": "Winnipeg",
+      "address": "1330 Pembina Hwy",
+      "description": "The Asper School of Business Accounting Association is excited to present the second annual Accounting Matrix Case Competition (AMCC), a two-day event taking place in January 2027. AMCC is composed of two accounting cases: a 40-hour prepared case, as well as a 3-hour traditional case.However, the event goes beyond the competition itself, featuring engaging activities such as the Matrix Hour for networking with competing teams and judges, and the Gala Dinner to connect with sponsoring companies and celebrate participants’ achievements during the competition.ASBAA invites undergraduate students from across Manitoba to compete in this year's AMCC, including students from the University of Manitoba, University of Winnipeg, RRC Polytech and Assiniboine Community College!ASBAA Member TicketsA special ticket tier is available exclusively to ASBAA members for $25. To obtain the password required to access these tickets, please email amcc.asbaa@gmail.com and CC asbaaexec@gmail.com. Please include your full name so we can confirm your ASBAA membership.Please note that refunds will not be issued. For more information about AMCC, visit our Instagram page @asbaa.uofm.",
+      "tags": [
+        "Community",
+        "business_and_professional",
+        "education"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/amcc-accounting-matrix-case-competition-2027/",
+      "ticketUrl": "https://www.showpass.com/amcc-accounting-matrix-case-competition-2027/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-01-30T21:00:00-05:00",
+      "endTime": "21:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/asper-school-of-business-accounting-association/images/1e620b07-081.jpg",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/asper-school-of-business-accounting-association/images/1e620b07-081.jpg",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/amcc-accounting-matrix-case-competition-2027/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/asper-school-of-business-accounting-association/img-banner/b2d4bac9-2d7.jpg",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/amcc-accounting-matrix-case-competition-2027/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/asper-school-of-business-accounting-association/images/1e620b07-081.jpg",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/amcc-accounting-matrix-case-competition-2027/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "showpass-1532564",
       "showpassId": "1532564",
       "title": "BU Bobcats Volleyball vs. Winnipeg Wesmen",
@@ -8524,8 +8575,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Kerson Leong"
+        "Kerson Leong",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -9447,8 +9498,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -9530,8 +9581,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -10083,18 +10134,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T02:10:21Z",
+  "lastSuccess": "2026-12-10T08:32:45Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T02:10:21Z",
-      "lastAttempt": "2026-12-10T02:10:21Z",
+      "lastSuccess": "2026-12-10T08:32:45Z",
+      "lastAttempt": "2026-12-10T08:32:45Z",
       "status": "partial",
-      "records": 237,
+      "records": 231,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T02:10:21Z",
-      "lastAttempt": "2026-12-10T02:10:21Z",
+      "lastSuccess": "2026-12-10T08:32:45Z",
+      "lastAttempt": "2026-12-10T08:32:45Z",
       "status": "ok",
       "records": 85,
       "rawRecords": 125,
@@ -10106,20 +10157,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-10T02:10:21Z",
+  "lastAttempt": "2026-12-10T08:32:45Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 339,
-    "visibleTotal": 337,
-    "eventArtwork": 89,
+    "total": 340,
+    "visibleTotal": 338,
+    "eventArtwork": 90,
     "sourceCounts": {
       "Manitoba Music": 250,
-      "Showpass": 89
+      "Showpass": 90
     }
   },
-  "artworkSearchCursor": "2026-12-13/mbmusic-113628-2026-12-13"
+  "artworkSearchCursor": "2026-12-15/mbmusic-113517-2026-12-15"
 }
