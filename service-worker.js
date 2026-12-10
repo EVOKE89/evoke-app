@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v7.2';
+const CACHE_NAME = 'evoke-shell-v7.3';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -9,6 +9,7 @@ const APP_SHELL = [
   'assets/cloud-v7.js',
   'assets/publishing-v71.js',
   'assets/community-v72.js',
+  'assets/organizers-v73.js',
   'assets/swmm-2026.svg',
   'assets/covers/classical.svg',
   'assets/covers/jazz.svg',

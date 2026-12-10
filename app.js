@@ -1,4 +1,4 @@
-/* EVOKE V7.2 - local-first Story Studio with independent online editions. */
+/* EVOKE V7.3 - local-first Story Studio with independent online editions. */
 (() => {
   'use strict';
 
@@ -120,9 +120,35 @@
   },true);
 
   const events = [...new Map([...baseEvents, ...manualEvents(), ...(Array.isArray(snapshot?.events)?snapshot.events:[]).filter(validImported).map(normalizeImported)].map(e=>[e.id,e])).values()];
+  // Reviewed organizer listings are an independent live feed, never written into events.json.
+  const organizerUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function normalizeOrganizer(row){
+    const api=window.EvokeOrganizers;
+    if(!api||!row||!organizerUUID.test(row.id)||!organizerUUID.test(row.organizer_id)||!/^\d{4}-\d{2}-\d{2}$/.test(row.starts)||!/^\d{4}-\d{2}-\d{2}$/.test(row.ends)||typeof row.title!=='string'||!row.title.trim())return null;
+    const sourceUrl=api.safeUrl(row.source_url);if(!sourceUrl)return null;
+    const e={id:'organizer-'+row.id,organizerId:row.organizer_id,organizerEventId:row.id,title:row.title.slice(0,150),category:['Music','Comedy','Art','Film','Festival','Community','Other'].includes(row.category)?row.category:'Other',date:row.starts,startDate:row.starts,endDate:row.ends,startTime:/^\d{2}:\d{2}$/.test(row.start_time||'')?row.start_time:'',city:String(row.city||'').slice(0,80)+', Manitoba',venue:String(row.venue||'').slice(0,150),description:String(row.description||'').slice(0,2000),source:'Organizer submission · reviewed by EVOKE',sourceUrl,ticketUrl:api.safeUrl(row.ticket_url),tags:[String(row.organizer_name||'').slice(0,100),'Organizer'],imported:true,brief:!!row.brief};
+    const poster=api.safeImage(row.poster);e.image=poster||fallbackCover(e);e.artwork=poster?[{url:poster,source:String(row.organizer_name||'Organizer').slice(0,100),sourceUrl,kind:'organizer-supplied poster'}]:[];return e;
+  }
+  let orgRefreshing=false;
+  async function refreshOrganizerEvents(){
+    if(orgRefreshing||!window.EvokeOrganizers)return;orgRefreshing=true;
+    const status=document.getElementById('organizerSyncStatus');let next=[],error=false;
+    try{next=(await window.EvokeOrganizers.discover()).map(normalizeOrganizer).filter(Boolean);
+      if(currentView==='event'&&selectedEventId.startsWith('organizer-')&&!next.some(e=>e.id===selectedEventId)){
+        const detail=normalizeOrganizer(await window.EvokeOrganizers.eventById(selectedEventId.slice(10)));if(detail)next.push(detail);
+      }
+    }catch{error=true;}
+    finally{
+      for(let i=events.length-1;i>=0;i--)if(events[i].organizerId)events.splice(i,1);
+      events.push(...next);orgRefreshing=false;
+      if(status)status.textContent=error?'Organizer feed unavailable. Existing imported events remain available.':`${next.length} reviewed organizer listing${next.length===1?'':'s'} loaded · up to 40 upcoming. Browse Organizers for all listings.`;
+      renderDiscover();
+      if(currentView==='event'&&selectedEventId.startsWith('organizer-')){if(!canonicalEvent(selectedEventId)){showView('discover');toast('Organizer listing is no longer available.');}else renderEvent();}
+    }
+  }
   let syncing=false;
   async function refreshEvents(){
-    if(syncing)return; syncing=true;
+    if(syncing)return; syncing=true;void refreshOrganizerEvents();
     const button=document.getElementById('refreshEvents'), status=document.getElementById('syncStatus');
     button.disabled=true; status.textContent='Checking event directory...';
     try{
@@ -325,7 +351,7 @@
     $('#eventGrid').innerHTML = filtered.map(event => `
       <article class="event-card" data-event="${escapeHtml(event.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
         <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"></div>
-        <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p><div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
+        <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p><div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.organizerId?'Reviewed organizer listing':event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
       </article>`).join('');
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
@@ -359,7 +385,8 @@
       ${event.address?`<p class="tiny-note">${escapeHtml(event.address)} · ${escapeHtml(event.city)}</p>`:''}
       ${event.cancelled?'<p class="evoke-event-notice">Cancelled according to the source. Check the original listing.</p>':event.scheduleConflict?'<p class="evoke-event-notice">Source schedule differs from the saved listing. Confirm the date with the ticket provider.</p>':event.soldOut?'<p class="evoke-event-notice">Sold out according to the source. Check for changes.</p>':''}
       <div class="evoke-source-links">${httpsUrl(event.sourceUrl)?`<a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a>`:''}${event.ticketUrl&&!event.cancelled?`<a class="button button-outline button-small" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Tickets / availability ↗</a>`:''}${event.manitobaMusicUrl?`<a href="${escapeHtml(event.manitobaMusicUrl)}" target="_blank" rel="noopener noreferrer">Manitoba Music listing ↗</a>`:''}${httpsUrl(event.officialListing?.url)&&event.officialListing.url!==event.sourceUrl?`<a href="${escapeHtml(event.officialListing.url)}" target="_blank" rel="noopener noreferrer">Official organizer listing ↗</a>`:''}</div>
-      ${hasArtwork(event)?`<section class="evoke-artwork-gallery"><div class="section-heading"><div><p class="eyebrow">FROM THE EVENT SOURCE</p><h2>Event artwork</h2></div></div><div class="evoke-artwork-grid">${event.artwork.map(a=>`<figure><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(a.url)}" data-artwork-gallery-image referrerpolicy="no-referrer" alt="${escapeHtml(a.kind+' for '+event.title)}" loading="lazy"></a><figcaption><a href="${escapeHtml(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a> · <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>`).join('')}</div></section>`:''}
+      ${event.organizerId?`<section class="org-event-source"><p class="eyebrow">DIRECT FROM THE ORGANIZER</p><p>Reviewed listing${event.brief?' · creator opportunity available':''}. Confirm details and tickets with the organizer.</p><a class="button button-outline button-small" href="${escapeHtml(organizerHref({event:event.organizerEventId}))}">Organizer event & collaboration ↗</a></section>`:''}
+      ${hasArtwork(event)&&!event.organizerId?`<section class="evoke-artwork-gallery"><div class="section-heading"><div><p class="eyebrow">FROM THE EVENT SOURCE</p><h2>Event artwork</h2></div></div><div class="evoke-artwork-grid">${event.artwork.map(a=>`<figure><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(a.url)}" data-artwork-gallery-image referrerpolicy="no-referrer" alt="${escapeHtml(a.kind+' for '+event.title)}" loading="lazy"></a><figcaption><a href="${escapeHtml(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a> · <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>`).join('')}</div></section>`:''}
       <section class="journey-event"><p class="eyebrow">MAKE IT YOUR MEMORY</p><h2>Experience it. Tell your story.</h2><p>Save an event for later, or turn the moments you experienced into a living magazine.</p><div class="action-row"><button class="button" data-action="remember-event" data-event-id="${escapeHtml(event.id)}">Create my magazine →</button><button class="button button-outline" data-action="toggle-plan" data-event-id="${escapeHtml(event.id)}" aria-pressed="${isSaved(event.id)}">${isSaved(event.id)?'✓ Saved to my plans':'＋ Save event'}</button><button class="button button-outline" data-action="write-review" data-event-id="${escapeHtml(event.id)}">Write a review</button></div></section>
       <section class="content-section"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Attendee reviews</h2></div><span class="muted small">${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}</span></div>
         ${avg ? `<p class="muted small">${avg} average rating · Based on ${reviews.filter(r=>r.rating).length} rated reviews</p>` : ''}
@@ -724,8 +751,9 @@
   const publishingApi=()=>window.EvokePublishing;
   let publicationRows=[],publicationLoaded=false,publicationError='',publishingStoryId='';
   const publicParams=new URLSearchParams(location.search);
-  const publicRoute=publicParams.has('magazine')||publicParams.has('community');
+  const publicRoute=publicParams.has('magazine')||publicParams.has('community')||publicParams.has('organizers');
   const baseHref=()=>new URL('./',location.href).href;
+  const organizerHref=(params={})=>{const u=new URL(baseHref());u.searchParams.set('organizers','1');for(const [k,v] of Object.entries(params))u.searchParams.set(k,String(v));return u.href;};
   const communitySpaceHref=()=>{const u=new URL(baseHref());u.searchParams.set('community','1');u.searchParams.set('tab','account');return u.href;};
   const galleryHref=(offset=0)=>{const u=new URL(baseHref());u.searchParams.set('community','1');if(offset)u.searchParams.set('offset',String(offset));return u.href;};
   const linkFor=token=>publishingApi().publicLink(token,location.href);
@@ -768,13 +796,14 @@
   async function shareLink(token,native=false){
     try{const url=linkFor(token);if(native&&navigator.share){await navigator.share({title:'EVOKE living magazine',url});return;}if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(url);toast('Sharing link copied.');return;}catch{}}window.prompt('Copy your magazine link:',url);}catch(e){if(e.name!=='AbortError')toast('Copy the link from the address bar.');}
   }
-  function publicHeader(label){return `<header class="pub-reader-header print-hide"><a href="${escapeHtml(baseHref())}" class="brand pub-link"><span class="brand-mark">e</span> EVOKE</a><span>${escapeHtml(label)}</span><a class="pub-link" href="${escapeHtml(galleryHref())}">Community ↗</a></header>`;}
+  function publicHeader(label){return `<header class="pub-reader-header print-hide"><a href="${escapeHtml(baseHref())}" class="brand pub-link"><span class="brand-mark">e</span> EVOKE</a><span>${escapeHtml(label)}</span><a class="pub-link" href="${escapeHtml(galleryHref())}">Community ↗</a><a class="pub-link org-header-link" href="${escapeHtml(organizerHref())}">Organizers ↗</a></header>`;}
   function publicMessage(title,message){$('#view-public').innerHTML=publicHeader('LIVING MAGAZINES')+`<div class="pub-empty"><p class="eyebrow">EVOKE · LIVING MAGAZINES</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><a class="button pub-link" href="${escapeHtml(galleryHref())}">Explore public editions</a></div>`;}
   async function bootPublic(){
     cloudStarting=false;document.body.classList.add('evoke-public-route');showView('public');$('#appMain').blur();
     publicMessage('Opening EVOKE…','Retrieving your online edition.');
     try{
       const client=await cloudApi().connect(window.EVOKE_CLOUD_CONFIG,{reader:true});if(!client)throw Error('Cloud publishing is not configured.');
+      if(publicParams.has('organizers')){document.title='Organizers & business | EVOKE';$('#view-public').innerHTML=publicHeader('ORGANIZERS & BUSINESS');if(!window.EvokeOrganizers)throw Error('Organizer module not installed.');await window.EvokeOrganizers.mount($('#view-public'),client,publicParams);return;}
       if(publicParams.has('magazine')){
         const token=publicParams.get('magazine'),edition=await publishingApi().read(client,token,progress=>publicMessage('Opening your magazine…',progress));
         const {row,story}=edition,pages=buildPublicationPages(story,true);if(row.visibility==='unlisted'){const robots=document.createElement('meta');robots.name='robots';robots.content='noindex, nofollow';document.head.append(robots);}document.title=story.title+' | EVOKE';document.body.classList.add('studio-reading');
@@ -795,7 +824,7 @@
 
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Your event workspace</h2><p>Submit reviewed business profiles, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
   }
 
   function openCreateMenu() {
@@ -1094,10 +1123,12 @@
   const browseTools=document.createElement('div');browseTools.className='browse-tools';
   browseTools.innerHTML=`<label>Dates<select id="dateFilter"><option value="upcoming">Upcoming</option><option value="all">All dates</option><option value="past">Past events</option></select></label><label>Sort<select id="artworkSort"><option value="date">By date</option><option value="artwork">Artwork first</option></select></label>`;
   $('#syncStatus').after(browseTools);
+  browseTools.insertAdjacentHTML('afterend','<p id="organizerSyncStatus" class="org-hint" role="status">Checking reviewed organizer listings…</p>');
   $('#dateFilter').addEventListener('change',e=>{dateFilter=e.target.value;renderDiscover();});
   $('#artworkSort').addEventListener('change',e=>{artworkFirst=e.target.value==='artwork';renderDiscover();});
   $('.hero-intro .lead').textContent='Discover events, experience them, and transform those experiences into beautiful living magazines.';
   $('.hero-intro').insertAdjacentHTML('beforeend',`<div class="journey-strip"><div><span>01</span><strong>Discover</strong><small>Find something worth experiencing.</small></div><div><span>02</span><strong>Experience</strong><small>Collect your own moments.</small></div><div><span>03</span><strong>Create</strong><small>Make a living magazine.</small></div><button class="button button-outline button-small" data-nav="library">My plans & stories →</button></div>`);
+  $('.hero-intro').insertAdjacentHTML('beforeend',`<div class="org-discover-banner"><div><p class="eyebrow">EVOKE · ORGANIZERS & BUSINESS</p><h2>Meet the people behind the experience.</h2><p>Explore local organizers and creator opportunities.</p></div><div class="org-actions"><a class="button button-small" href="${escapeHtml(organizerHref())}">Explore organizers →</a><a class="button button-outline button-small" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace</a></div></div>`);
   $('.story-highlights-block .section-heading').insertAdjacentHTML('beforeend',`<a class="button button-outline button-small pub-link" href="${escapeHtml(galleryHref())}">Community editions ↗</a>`);
   async function boot(){
     if(publicRoute){await bootPublic();return;}
@@ -1105,6 +1136,7 @@
     await initCloud();
     $('.app-frame').inert=false;renderDiscover();
     if((cloudRecovery&&cloudUser)||publicParams.has('account')){renderProfile();showView('profile');}
+    else if(/^organizer-[0-9a-f-]{36}$/i.test(publicParams.get('event')||'')){try{const e=normalizeOrganizer(await window.EvokeOrganizers.eventById(publicParams.get('event').slice(10)));if(!e)throw Error('Unavailable');events.push(e);openEvent(e.id);}catch{toast('This organizer listing is unavailable.');}}
     $('#refreshEvents').addEventListener('click', refreshEvents);refreshEvents();setInterval(refreshEvents,15*60*1000);
   }
   boot();
