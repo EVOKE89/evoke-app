@@ -2376,7 +2376,37 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113674/public-domain-holiday-special",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "showpassId": "1585901",
+      "showpassUrl": "https://www.showpass.com/public-domain-holiday-special/",
+      "ticketUrl": "https://www.showpass.com/public-domain-holiday-special/",
+      "startTime": "21:00",
+      "endTime": "02:00",
+      "startsAt": "2026-12-18T21:00:00-05:00",
+      "endsAt": "2026-12-19T02:00:00-05:00",
+      "cancelled": false,
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/public-domain/images/1b1d7dd8-006.png",
+      "imageSource": "Showpass",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/public-domain/images/1b1d7dd8-006.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/public-domain-holiday-special/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/public-domain/img-banner/9166773a-96e.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/public-domain-holiday-special/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/public-domain/images/1b1d7dd8-006.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/public-domain-holiday-special/"
+        }
+      ]
     },
     {
       "id": "mbmusic-113636-2026-12-18",
@@ -10694,18 +10724,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T19:12:28Z",
+  "lastSuccess": "2026-12-10T19:15:23Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T19:12:28Z",
-      "lastAttempt": "2026-12-10T19:12:28Z",
+      "lastSuccess": "2026-12-10T19:15:23Z",
+      "lastAttempt": "2026-12-10T19:15:23Z",
       "status": "partial",
       "records": 253,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T19:12:28Z",
-      "lastAttempt": "2026-12-10T19:12:28Z",
+      "lastSuccess": "2026-12-10T19:15:23Z",
+      "lastAttempt": "2026-12-10T19:15:23Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 124,
@@ -10713,24 +10743,24 @@
       "cappedSearches": [],
       "artworkSearch": {
         "requests": 6,
-        "matches": 0
+        "matches": 1
       }
     }
   },
-  "lastAttempt": "2026-12-10T19:12:28Z",
+  "lastAttempt": "2026-12-10T19:15:23Z",
   "syncVersion": "5.1",
   "syncStats": {
-    "matched": 0,
+    "matched": 1,
     "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
     "total": 366,
     "visibleTotal": 364,
-    "eventArtwork": 91,
+    "eventArtwork": 92,
     "sourceCounts": {
       "Manitoba Music": 275,
       "Showpass": 91
     }
   },
-  "artworkSearchCursor": "2026-12-18/mbmusic-113661-2026-12-18"
+  "artworkSearchCursor": "2026-12-19/mbmusic-112813-2026-12-19"
 }
