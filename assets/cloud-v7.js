@@ -26,7 +26,7 @@
     return {url:url.origin,key};
   }
   let sdkPromise;
-  async function connect(config){
+  async function connect(config,{reader=false}={}){
     const c=publicConfig(config);if(!c)return null;
     if(!globalThis.supabase?.createClient){
       sdkPromise ||= new Promise((resolve,reject)=>{
@@ -35,7 +35,7 @@
         script.onload=()=>{clearTimeout(timeout);globalThis.supabase?.createClient?resolve():reject(Error('Account service library failed to initialize.'));};script.onerror=()=>{clearTimeout(timeout);reject(Error('Could not load account service library.'));};document.head.append(script);
       });await sdkPromise;
     }
-    return globalThis.supabase.createClient(c.url,c.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'evoke.cloud.auth.v7'}});
+    return globalThis.supabase.createClient(c.url,c.key,reader?{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'evoke.public.reader.v71'},global:{fetch:(input,init)=>fetch(input,{...init,cache:'no-store'})}}:{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'pkce',storageKey:'evoke.cloud.auth.v7'}});
   }
   function safeSnapshot(e){
     const o={};for(const k of ['id','title','category','city','venue','date','startDate','endDate','startTime','endTime','source'])o[k]=str(e?.[k],500);
