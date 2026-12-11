@@ -8899,8 +8899,8 @@
         "piano"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -10168,8 +10168,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -10506,8 +10506,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Cameron Shahbazi",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Cameron Shahbazi"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -10804,18 +10804,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-10T22:22:15Z",
+  "lastSuccess": "2026-12-11T02:04:38Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-10T22:22:15Z",
-      "lastAttempt": "2026-12-10T22:22:15Z",
+      "lastSuccess": "2026-12-11T02:04:38Z",
+      "lastAttempt": "2026-12-11T02:04:38Z",
       "status": "partial",
       "records": 253,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-10T22:22:15Z",
-      "lastAttempt": "2026-12-10T22:22:15Z",
+      "lastSuccess": "2026-12-11T02:04:38Z",
+      "lastAttempt": "2026-12-11T02:04:38Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 125,
@@ -10827,7 +10827,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-10T22:22:15Z",
+  "lastAttempt": "2026-12-11T02:04:38Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -10842,5 +10842,5 @@
       "Showpass": 92
     }
   },
-  "artworkSearchCursor": "2027-01-09/mbmusic-113430-2027-01-09"
+  "artworkSearchCursor": "2027-01-14/mbmusic-113606-2027-01-14"
 }
