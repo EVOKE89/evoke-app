@@ -666,8 +666,8 @@
         "fundraiser"
       ],
       "artists": [
-        "Ego Spank",
-        "Jennifer Hanson"
+        "Jennifer Hanson",
+        "Ego Spank"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/",
@@ -948,6 +948,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113676-2026-12-11",
+      "title": "Unh!nged, Axcid, Gumby, Chronic Flow, Freeze-or-Burn, Ziah, KVLT.BABY",
+      "shortTitle": "Unh!nged, Axcid, Gumby, Chronic Flow, Freeze-or-Burn, Ziah, KVLT.BABY",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "River City Sports Bar",
+      "city": "Winnipeg",
+      "address": "300-1395 Ellice Avenue",
+      "description": "👽🎄🛸 BASS INVASION: HOLIDAY TAKEOVER!! 🛸🎄👽 Forget the North Pole... this Christmas, the party's coming from ANOTHER GALAXY!! 🔊🔥 On Friday, December 11th, Paramour Electronic Showcase is invading River City Sports Bar for a festive extraterrestrial adventure! The mothership is decked out in Christmas lights, the bass cannons are fully charged, and our alien friends are ready to spread a little holiday chaos! We're brin",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113676",
       "imported": true,
       "soldOut": false
     },
@@ -10168,8 +10188,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -10251,8 +10271,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -10804,18 +10824,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-11T02:04:38Z",
+  "lastSuccess": "2026-12-11T08:16:36Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-11T02:04:38Z",
-      "lastAttempt": "2026-12-11T02:04:38Z",
+      "lastSuccess": "2026-12-11T08:16:36Z",
+      "lastAttempt": "2026-12-11T08:16:36Z",
       "status": "partial",
-      "records": 253,
+      "records": 248,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-11T02:04:38Z",
-      "lastAttempt": "2026-12-11T02:04:38Z",
+      "lastSuccess": "2026-12-11T08:16:36Z",
+      "lastAttempt": "2026-12-11T08:16:36Z",
       "status": "ok",
       "records": 84,
       "rawRecords": 125,
@@ -10827,20 +10847,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-11T02:04:38Z",
+  "lastAttempt": "2026-12-11T08:16:36Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 367,
-    "visibleTotal": 365,
+    "total": 368,
+    "visibleTotal": 366,
     "eventArtwork": 94,
     "sourceCounts": {
-      "Manitoba Music": 275,
+      "Manitoba Music": 276,
       "Showpass": 92
     }
   },
-  "artworkSearchCursor": "2027-01-14/mbmusic-113606-2027-01-14"
+  "artworkSearchCursor": "2027-01-16/mbmusic-113406-2027-01-16"
 }
