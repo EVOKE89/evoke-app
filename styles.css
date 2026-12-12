@@ -17,7 +17,7 @@
   text-rendering: optimizeLegibility;
 }
 * { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; background: var(--paper); }
+html { min-width: 0; scroll-behavior: smooth; background: var(--paper); }
 body { margin: 0; min-height: 100vh; background: var(--paper); }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
@@ -231,8 +231,8 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0 0 8px; }
 .toast { position: fixed; z-index: 70; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%,15px); opacity: 0; pointer-events: none; padding: 12px 17px; background: #252621; color: #fffaf1; border-radius: 99px; font-size: 12px; box-shadow: var(--shadow); transition: .2s ease; max-width: calc(100vw - 30px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%,0); }
 .offline-banner { position: sticky; top: 68px; z-index: 19; background: #554b3b; color: #fff8e8; padding: 8px 15px; text-align: center; font-size: 11px; }
-/* V8.5.1: constrain the bar itself, not its padding, to the desktop width. */
-.bottom-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; width: 100%; max-width: 600px; margin-inline: auto; min-height: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; background: rgba(255,253,249,.95); border-top: 1px solid var(--line); backdrop-filter: blur(18px); }
+/* V8.5.2: anchor mobile navigation to the viewport, independent of content width. */
+.bottom-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; width: min(100%, 600px); max-width: 100%; margin: 0 auto; min-height: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 8px max(8px, env(safe-area-inset-right, 0px), env(safe-area-inset-left, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; background: rgba(255,253,249,.95); border-top: 1px solid var(--line); backdrop-filter: blur(18px); }
 .nav-item { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 48px; padding: 2px 1px; color: #756f65; font-size: 11px; font-weight: 650; line-height: 1.15; text-align: center; }
 .nav-item > span:last-child { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 .nav-item > svg, .nav-item > .plus-circle { flex: 0 0 27px; }
@@ -689,3 +689,29 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 @media(max-width:480px){.v85-calendar,.v85-experience{padding:14px;}.v85-agenda-row{grid-template-columns:57px minmax(0,1fr);gap:8px;}.v85-days{gap:3px;}.v85-day{min-height:46px;}.v85-cal-tools{gap:6px;}}
 
 @media (max-width: 360px) { .bottom-nav .nav-item { font-size: 10px; } }
+
+/* V8.5.2 responsive shell. Screen-only: keep print/export unchanged. */
+@media screen {
+  html, body { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+  .app-frame { width: 100%; max-width: 100%; min-width: 0; overflow-x: clip; }
+  #appMain, #appMain > .view { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+  .bottom-nav { box-sizing: border-box; min-width: 0; column-gap: 0; }
+  .bottom-nav > .nav-item { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
+  .bottom-nav > .nav-item > span:last-child { display: block; width: 100%; min-width: 0; text-align: center; overflow-wrap: anywhere; }
+  #view-profile.active::after { content: "EVOKE V8.5.2 - Mobile layout update"; display: block; margin: 24px auto 0; text-align: center; font-size: 11px; color: var(--muted); }
+}
+@media screen and (max-width: 600px), screen and (hover: none) and (pointer: coarse) {
+  .bottom-nav { left: 0; right: 0; width: auto; max-width: none; margin: 0; border-left: 0; border-right: 0; border-radius: 0; padding-inline: max(4px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+  .bottom-nav > .nav-item { font-size: clamp(10px, 2.8vw, 11px); padding-inline: 1px; min-height: 48px; }
+  .section-heading { flex-wrap: wrap; align-items: center; gap: 8px; }
+  .section-heading > *, .screen-header > * { min-width: 0; max-width: 100%; }
+  .section-heading > div:first-child { flex: 1 1 100%; }
+  .browse-tools label { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+  .topbar-actions, .brand { min-width: 0; }
+  .topbar-actions > * { flex-shrink: 0; }
+}
+@media screen and (max-width: 360px) {
+  .bottom-nav > .nav-item { font-size: 10px; }
+  .topbar { padding-inline: 10px; }
+  .topbar-actions { gap: 6px; }
+}

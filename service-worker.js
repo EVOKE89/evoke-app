@@ -1,9 +1,10 @@
-const CACHE_NAME = 'evoke-shell-v8.5.1-navigation';
+const CACHE_NAME = 'evoke-shell-v8.5.2-mobile-layout';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
   'index.html',
   'styles.css',
+  'styles.css?v=8.5.2',
   'app.js',
   'assets/visual-v82.js',
   'assets/calendar-v85.js',
@@ -40,7 +41,7 @@ const APP_SHELL = [
 // Cache only the known static shell, not arbitrary URLs, query strings, media or API responses.
 const SHELL_SET = new Set(APP_SHELL);
 const INDEX = new URL('index.html',BASE_URL).href;
-const ROOT = BASE_URL.href;
+const VERSIONED_STYLE = new URL('styles.css?v=8.5.2', BASE_URL).href;
 self.addEventListener('install',event=>{
   // Fail atomically if the deployed shell is incomplete. Existing worker stays active.
   event.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'})))));
@@ -59,6 +60,6 @@ self.addEventListener('fetch',event=>{
     // Query parameters still reach the page via location; never use them as cache keys.
     event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(INDEX)).then(x=>x||fetch(r)));return;
   }
-  if(u.search||u.hash||!SHELL_SET.has(u.href))return;
+  if(u.hash||!SHELL_SET.has(u.href)||(u.search&&u.href!==VERSIONED_STYLE))return;
   event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(u.href)).then(x=>x||fetch(r)));
 });
