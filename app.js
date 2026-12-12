@@ -1,4 +1,4 @@
-/* EVOKE V7.3 - local-first Story Studio with independent online editions. */
+/* EVOKE V8.0 - intelligent local Story Studio with independent online editions. */
 (() => {
   'use strict';
 
@@ -257,7 +257,7 @@
       await clipStoreAt(mediaScope,'readwrite',store=>store.put(file,id));
       if(storyDraft!==draft||cloudUid!==mediaScope){await clipStoreAt(mediaScope,'readwrite',store=>store.delete(id));return;}
       draft.clips.push({id,name:file.name,caption:'',...meta});
-      renderStoryClips();renderPageDesigner();toast('Video ready. Save draft to keep it in your story.');
+      renderStoryClips();renderPageDesigner();renderComposeCounts();toast('Video ready. Save draft to keep it in your story.');
     } catch(e){toast(e?.message||'Could not save this video. Check device storage.');}
     finally{videoBusy=false;input.disabled=(storyDraft===draft && draft.clips.length>=MAX_CLIPS);}
   }
@@ -453,7 +453,66 @@
     });
   }
 
-  function startStory(eventId = selectedEventId, existing = null) {
+  // V8.0: an entirely local editorial proposal. No upload, save or publication is implicit.
+  let composePending=null,composeUndo=null,composeRun=0,photoBusy=false;
+  const composeApi=()=>window.EvokeCompose;
+  function composeSnapshot(){return {...storyDraft,photos:[...storyPhotos]};}
+  function composeSignature(){return storyDraft?JSON.stringify(composeSnapshot()):'';}
+  function clearCompose(){composePending=null;composeUndo=null;composeRun++;}
+  function renderComposeCounts(){const el=$('#composeMediaCount');if(el&&storyDraft)el.textContent=`${storyPhotos.length}/8 photographs · ${(storyDraft.clips||[]).length}/3 short videos`;}
+  function scrollToComposerMedia(id){const input=$('#'+id);if(!input)return;input.closest('.form-card')?.scrollIntoView({behavior:'smooth',block:'center'});input.focus({preventScroll:true});}
+  function composerCard(){return `<section class="form-card compose-card" id="smartComposer"><div class="compose-hero"><div><p class="eyebrow">V8.0 · INTELLIGENT STORY STUDIO</p><h2>Memories in. <em>Magazine out.</em></h2><p>Add your photographs and short clips, then share a few thoughts. EVOKE will suggest a collection, cover, page layouts and a story sequence for you to review.</p></div><div class="compose-emblem" aria-hidden="true"><i></i><b>e.</b><span>THE EDITION</span></div></div><p class="compose-count" id="composeMediaCount">${storyPhotos.length}/8 photographs · ${(storyDraft.clips||[]).length}/3 short videos</p><div class="compose-actions"><button type="button" class="button button-outline button-small" data-action="compose-add-photos">＋ Photos</button><button type="button" class="button button-outline button-small" data-action="compose-add-video">▶ Video</button><button type="button" class="button" data-action="compose-open">Compose automatically →</button>${composeUndo?.id===storyDraft.id&&composeUndo.scope===cloudUid?'<button type="button" class="button button-outline button-small" data-action="compose-undo">Undo composition</button>':''}</div><p class="form-hint compose-privacy">On-device editorial rules · no generative AI, extra service or automatic publishing. Your existing writing and media are kept.</p></section>`;}
+  function composeOptions(){return {notes:$('#composeNotes')?.value||'',style:$('#composeStyle')?.value||'auto',density:$('#composeDensity')?.value||'balanced'};}
+  function openComposer(){
+    if(!storyDraft||currentView!=='story')return;
+    if(videoBusy||photoBusy){toast('Finish preparing your media first.');return;}
+    if(!composeApi()){toast('The composer is not loaded. Refresh EVOKE; the manual editor still works.');return;}
+    composePending=null;composeRun++;
+    const event=storyEvent(storyDraft),rec=composeApi().recommend(event);
+    $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal compose-modal" role="dialog" aria-modal="true" aria-labelledby="composeTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">EVOKE · YOUR CREATIVE DIRECTOR</p><h2 id="composeTitle">Tell us a little about the experience.</h2><p class="compose-context">${escapeHtml(event.title)} · ${storyPhotos.length} photos · ${storyDraft.clips.length} videos</p><div class="field"><label for="composeNotes">Personal notes (optional)</label><textarea id="composeNotes" maxlength="2400" rows="6" placeholder="What brought you here?&#10;What stood out?&#10;What will you remember?&#10;Write one thought per line, in your own words."></textarea><small class="form-hint">Up to 2,400 characters. Notes fill empty story fields or become extra pages; existing text is preserved. No facts or quotations are invented.</small></div><div class="compose-option-grid"><div class="field"><label for="composeStyle">Visual collection</label><select id="composeStyle"><option value="auto">Automatic · ${escapeHtml(collection(rec.id).name)} suggested</option>${Object.entries(collections).map(([id,c])=>`<option value="${id}">${escapeHtml(c.name)}</option>`).join('')}</select></div><div class="field"><label for="composeDensity">Editorial pace</label><select id="composeDensity"><option value="compact">Essential · no extra photo features</option><option value="balanced" selected>Balanced · up to one extra photo feature</option><option value="feature">Feature issue · up to three extra photo features</option></select></div></div><p class="form-hint">Composition may change collection, main layout and cover selection. Existing page text, custom headlines, styles and page ordering are retained. The next step is a preview, not a save.</p><div class="compose-actions"><button class="button" type="button" data-action="compose-generate">Compose a draft →</button><button class="button button-outline" type="button" data-close-modal>Cancel</button></div><p id="composeStatus" class="form-hint" role="status" aria-live="polite"></p><div id="composeResult" hidden></div></div></div>`;
+    $('#composeNotes')?.focus();
+  }
+  async function generateComposition(){
+    const root=$('#composeResult'),status=$('#composeStatus'),button=$('[data-action=compose-generate]');
+    if(!root||!status||!button||!storyDraft||videoBusy||photoBusy||!composeApi())return;
+    const draft=storyDraft,scope=cloudUid,signature=composeSignature(),opts=composeOptions(),optionSignature=JSON.stringify(opts),run=++composeRun;
+    composePending=null;root.hidden=true;root.innerHTML='';button.disabled=true;status.textContent='Reviewing your photographs and assembling an editorial sequence…';
+    try{
+      const snap=JSON.parse(signature),metrics=await Promise.all(snap.photos.map(src=>composeApi().inspectPhoto(src)));
+      if(run!==composeRun||scope!==cloudUid||draft!==storyDraft||!root.isConnected)return;
+      if(signature!==composeSignature()||optionSignature!==JSON.stringify(composeOptions()))throw Error('Your draft or choices changed. Compose again to review the latest version.');
+      const proposal=composeApi().plan(snap,storyEvent(snap),opts,metrics);
+      const pages=buildPublicationPages(proposal.draft,true,true),cover=buildPublicationPages(proposal.draft,true)[0].replace('id="story-page-1"','');
+      composePending={proposal,signature,optionSignature,draft,scope,run};
+      const previewNotes=[['Introduction',proposal.draft.intro],['Highlight',proposal.draft.highlight],...proposal.draft.chapters.filter(c=>c.text).map(c=>[c.title,c.text]),['Closing',proposal.draft.closing]].filter(([,v])=>v);
+      root.innerHTML=`<section class="compose-proposal"><p class="eyebrow">YOUR PROPOSED EDITION</p><h3>${escapeHtml(proposal.styleName)} · ${pages.length} pages</h3><div class="compose-result-grid"><div class="v62-page-preview compose-cover-preview" aria-label="Proposed magazine cover">${cover}</div><div class="compose-outline"><p>${escapeHtml(proposal.reason)}.</p><p><strong>${proposal.cover<0?'Event illustration':`Photo ${proposal.cover+1} selected for the cover`}</strong><br><span class="form-hint">${escapeHtml(proposal.coverReason)}</span></p><ol>${pages.map(p=>`<li>${escapeHtml(p.name)}</li>`).join('')}</ol></div></div><p class="compose-count">${proposal.notesUsed} note segment${proposal.notesUsed===1?'':'s'} placed · ${proposal.newPages} extra page${proposal.newPages===1?'':'s'} added · ${proposal.photos} photo${proposal.photos===1?'':'s'} and ${proposal.videos} video${proposal.videos===1?'':'s'} retained</p>${previewNotes.length?`<details class="compose-notes-review"><summary>Review the proposed writing</summary>${previewNotes.map(([k,v])=>`<p><strong>${escapeHtml(k)}</strong><br>${escapeHtml(v)}</p>`).join('')}</details>`:''}<p class="form-hint">Nothing has been saved yet. Apply the proposal, then edit any page or save privately using the existing Story Studio.</p><div class="compose-actions"><button class="button" type="button" data-action="compose-apply">Apply to my draft</button><button class="button button-outline" type="button" data-close-modal>Keep current draft</button></div></section>`;
+      root.hidden=false;status.textContent='Your proposed magazine is ready to review.';root.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){if(root.isConnected&&run===composeRun)status.textContent=e?.message||'Composition could not be completed. Your draft is unchanged.';}
+    finally{if(button.isConnected&&run===composeRun)button.disabled=false;}
+  }
+  function applyComposition(){
+    const p=composePending;if(!p||p.run!==composeRun||p.scope!==cloudUid||p.draft!==storyDraft||photoBusy||videoBusy||p.signature!==composeSignature()||p.optionSignature!==JSON.stringify(composeOptions())){const s=$('#composeStatus');if(s)s.textContent='Your draft or choices changed. Compose again before applying.';return;}
+    const before=JSON.parse(p.signature),after=p.proposal.draft;
+    storyDraft=after;storyPhotos=[...after.photos];normalizeDesign(storyDraft);selectedDesignPage='cover';
+    composeUndo={id:storyDraft.id,scope:cloudUid,before,after:composeSignature()};closeModal();renderStoryCreator();$('#smartComposer')?.scrollIntoView({behavior:'smooth',block:'start'});toast('Composition applied. Edit or save your private draft when ready.');
+  }
+  function undoComposition(){
+    const u=composeUndo;if(!u||u.scope!==cloudUid||u.id!==storyDraft?.id||u.after!==composeSignature()){toast('Your draft has changed since composition. Use the page editor to keep your newer edits.');return;}
+    storyDraft=u.before;storyPhotos=[...storyDraft.photos];composeUndo=null;selectedDesignPage='cover';renderStoryCreator();$('#smartComposer')?.scrollIntoView({behavior:'smooth',block:'start'});toast('The previous draft design has been restored.');
+  }
+  function openPersonalStory(){
+    $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="personalStoryTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">EVOKE · BEYOND EVENTS</p><h2 id="personalStoryTitle">Your own experience.</h2><p>Create a private magazine from a trip, meal, family memory or other experience that is not listed in Discover.</p><form id="personalStoryForm"><div class="field"><label for="personalTitle">Experience name *</label><input id="personalTitle" maxlength="70" required placeholder="A weekend away"></div><div class="field"><label for="personalCategory">Type of experience</label><select id="personalCategory">${['Personal','Travel','Music','Art','Gala','Food','Conference','Community','Other'].map(v=>`<option>${v}</option>`).join('')}</select></div><div class="field"><label for="personalCity">Location (optional)</label><input id="personalCity" maxlength="100"></div><div class="field"><label for="personalDate">Date (optional)</label><input id="personalDate" type="date"></div><button class="button button-full" type="submit">Start my magazine →</button></form></div></div>`;
+    $('#personalTitle')?.focus();
+  }
+  function startPersonalStory(){
+    const name=$('#personalTitle')?.value.trim();if(!name){toast('Enter the experience name.');return;}
+    const id='personal-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
+    const event={id,title:name,category:$('#personalCategory')?.value||'Personal',city:$('#personalCity')?.value.trim()||'',venue:'',date:$('#personalDate')?.value||'Date not specified',image:'assets/covers/community.svg',source:'Personal experience'};
+    closeModal();startStory(id,null,event);
+  }
+
+  function startStory(eventId = selectedEventId, existing = null, personalEvent = null) {
+    clearCompose();
     selectedEventId = eventId;
     storyPhotos = existing?.photos ? [...existing.photos] : [];
     storyDraft = existing ? { ...existing, photos: [...(existing.photos || [])] } : {
@@ -464,7 +523,8 @@
     storyDraft.chapters = (existing?.chapters || []).map(c=>({...c}));
     storyDraft.contents = existing?.contents ?? true;
     selectedDesignPage="cover";normalizeDesign(storyDraft);
-    storyDraft.eventSnapshot = existing?.eventSnapshot || eventSnapshot(storyEvent(storyDraft));
+    storyDraft.eventSnapshot = personalEvent || existing?.eventSnapshot || eventSnapshot(storyEvent(storyDraft));
+    if(personalEvent)storyDraft.title=personalEvent.title;
     renderStoryCreator();
     showView('story');
   }
@@ -495,6 +555,7 @@
       <div class="screen-header"><button class="back-button" data-nav="library">←</button><div><h1>Story Studio</h1><p>Make a living magazine from your experience.</p></div></div>
       <div class="form-shell">
         <div class="step-caption"><span>YOUR STORY</span><span>Magazine editor · Saved on this device</span></div><div class="stepper"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+        ${composerCard()}
         <div class="form-card"><p class="eyebrow">01 · EVENT</p><h2>${escapeHtml(event.title)}</h2><p class="form-hint">${escapeHtml(event.date)} · ${escapeHtml(event.city)}</p><button class="button button-outline button-small" data-action="select-story-event">Choose another event</button></div>
         <div class="form-card"><p class="eyebrow">02 · THE STORY</p><h2>Give your story a title</h2>
           <div class="field"><label for="storyTitle">Title</label><input id="storyTitle" maxlength="70" placeholder="My JUNO Art Diary" value="${escapeHtml(storyDraft.title)}"></div>
@@ -529,7 +590,7 @@
   const fieldFor = id => ({storyTitle:'title',storySubtitle:'subtitle',storyIntro:'intro',storyHighlight:'highlight',storyClosing:'closing'})[id];
 
   function saveStory(showMessage = true) {
-    if (!storyDraft || videoBusy) return false;
+    if (!storyDraft || videoBusy || photoBusy) return false;
     storyDraft.photos = [...storyPhotos];
     storyDraft.updatedAt = new Date().toISOString();
     storyDraft.status = 'draft';storyDraft.visibility = 'private';
@@ -649,13 +710,13 @@
   const cloudApi=()=>window.EvokeCloud;
   const cloudStatus=(text)=>{const el=$('#cloudProgressText');if(el)el.textContent=text;};
   function cloudLock(text){
-    if(cloudBusy||videoBusy||exportBusy)return false;
+    if(cloudBusy||videoBusy||photoBusy||exportBusy)return false;
     cloudBusy=true;const el=document.createElement('div');el.id='cloudProgress';el.className='cloud-progress-overlay';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.innerHTML='<div class="cloud-progress-card"><span class="eyebrow">PRIVATE CLOUD LIBRARY</span><h2>Working on your magazine</h2><p id="cloudProgressText" role="status" aria-live="polite"></p><p class="muted small">Keep this tab open. Your saved device copy will not be deleted.</p></div>';document.body.append(el);cloudStatus(text);$('.app-frame').inert=true;$('#modalRoot').inert=true;return true;
   }
   function cloudUnlock(){cloudBusy=false;$('#cloudProgress')?.remove();$('.app-frame').inert=false;$('#modalRoot').inert=false;}
   function setCloudUser(user){
     const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
-    clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
+    clearCompose();clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
     for(const view of ['event','review','story','preview','library','profile'])$('#view-'+view).replaceChildren();
     cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;publicationRows=[];publicationLoaded=false;publicationError='';publishingStoryId='';
     for(let i=events.length-1;i>=0;i--)if(events[i].manual)events.splice(i,1);
@@ -828,7 +889,7 @@
   }
 
   function openCreateMenu() {
-    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">What would you like to create?</h2><p>Choose a quick review or a personal visual story.</p><div class="modal-actions"><button class="button button-full" data-action="choose-create-review">✎ &nbsp; Write a review</button><button class="button button-outline button-full" data-action="choose-create-story">▤ &nbsp; Create a story</button></div></div></div>`;
+    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">What would you like to create?</h2><p>Choose a quick review, a magazine linked to an event, or your own personal experience.</p><div class="modal-actions"><button class="button button-full" data-action="choose-create-review">✎ &nbsp; Write a review</button><button class="button button-outline button-full" data-action="choose-create-story">▤ &nbsp; Create a story from an event</button><button class="button button-outline button-full" data-action="create-personal">✳ &nbsp; Create a personal magazine</button></div></div></div>`;
   }
 
   function openEventPicker() {
@@ -855,7 +916,7 @@
   }
   document.addEventListener('submit', e=>{if(e.target.id==='manualEventForm'){e.preventDefault();addManualEvent(e.target);}});
 
-  function closeModal() { if(exportBusy)return; preparedMagazine=null; $('#modalRoot').innerHTML = ''; }
+  function closeModal() { if(exportBusy)return; composeRun++;composePending=null;preparedMagazine=null; $('#modalRoot').innerHTML = ''; }
 
   async function onReviewSubmit(form) {
     const text = $('#reviewText').value.trim();
@@ -871,7 +932,7 @@
     renderEvent(); showView('event');
   }
 
-  async function handleFileInput(input, target, current, maxCount, removeTarget) {
+  async function handleFileInput(input, target, current, maxCount, removeTarget, renderNow=true) {
     const remaining = maxCount - current.length;
     if (remaining <= 0) { toast(`You can add up to ${maxCount} photos.`); input.value = ''; return current; }
     const files = [...input.files].slice(0, remaining);
@@ -881,7 +942,7 @@
       try { current.push(await compressImage(file)); }
       catch (error) { toast(error.message); }
     }
-    renderPhotoPreviews(target, current, removeTarget);
+    if(renderNow)renderPhotoPreviews(target, current, removeTarget);
     input.value = '';
     toast(`${current.length} photo${current.length===1?'':'s'} ready.`);
     return current;
@@ -890,7 +951,7 @@
   function startReview(id) { selectedEventId = id || selectedEventId; renderReviewForm(); }
 
   function navigate(name) {
-    if(videoBusy){toast('Video is still being prepared.');return;}
+    if(videoBusy||photoBusy){toast('Media is still being prepared.');return;}
     if (name === 'event') { renderEvent(); showView('event'); }
     else if (name === 'library') { renderLibrary(); showView('library'); if(cloudUser&&!cloudBusy){if(!cloudLoaded)refreshCloudRows();if(!publicationLoaded)refreshPublications();} }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
@@ -909,6 +970,13 @@
     if (action) {
       switch (action) {
         case 'create-menu': openCreateMenu(); break;
+        case 'create-personal': openPersonalStory();break;
+        case 'compose-add-photos': scrollToComposerMedia('storyPhotoInput');break;
+        case 'compose-add-video': scrollToComposerMedia('storyVideoInput');break;
+        case 'compose-open': openComposer();break;
+        case 'compose-generate': await generateComposition();break;
+        case 'compose-apply': applyComposition();break;
+        case 'compose-undo': undoComposition();break;
         case 'toggle-plan': togglePlan(event.target.closest('[data-event-id]')?.dataset.eventId||selectedEventId);break;
         case 'remove-plan': {const id=event.target.closest('[data-event-id]')?.dataset.eventId;if(write(STORAGE.saved,savedPlans().filter(p=>!planMatches(p,id))))renderLibrary();break;}
         case 'remember-event': rememberEvent(event.target.closest('[data-event-id]')?.dataset.eventId||selectedEventId);break;
@@ -919,7 +987,7 @@
         case 'write-review': startReview(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
         case 'create-story': startStory(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
         case 'choose-create-review': closeModal(); openEventPicker(); $('#modalRoot').dataset.next = 'review'; break;
-        case 'choose-create-story': closeModal(); storyDraft=null;storyPhotos=[];openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
+        case 'choose-create-story': closeModal(); clearCompose();storyDraft=null;storyPhotos=[];openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
         case 'select-story-event': openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
         case 'suggest-event': openSuggestEvent(); break;
         case 'save-event-suggestion': {
@@ -936,9 +1004,9 @@
         }
         case 'reset-page-design': delete storyDraft.pageDesign[selectedDesignPage];renderPageDesigner();break;
         case 'add-chapter': if(storyDraft.chapters.length>=8){toast('You can add up to eight extra pages.');break;} storyDraft.chapters.push({uid:pageId(),title:'',text:'',layout:'split',photo:storyPhotos.length?0:-1});renderChapters();renderPageDesigner();break;
-        case 'save-story': if(videoBusy){toast('Video is still being prepared.');break;} saveStory(); break;
+        case 'save-story': if(videoBusy||photoBusy){toast('Media is still being prepared.');break;} saveStory(); break;
         case 'preview-story': {
-          if(videoBusy){toast('Video is still being prepared.');break;}
+          if(videoBusy||photoBusy){toast('Media is still being prepared.');break;}
           storyDraft.title = $('#storyTitle')?.value.trim() ?? storyDraft.title;
           storyDraft.subtitle = $('#storySubtitle')?.value.trim() ?? storyDraft.subtitle;
           storyDraft.intro = $('#storyIntro')?.value.trim() ?? storyDraft.intro;
@@ -976,7 +1044,7 @@
       return;
     }
     const jump=event.target.closest('[data-page-jump]');if(jump){$('#story-page-'+jump.dataset.pageJump)?.scrollIntoView({behavior:'smooth',block:'start'});return;}
-    const clipRemove=event.target.closest('[data-remove-clip]');if(clipRemove&&storyDraft){const clip=storyDraft.clips.splice(Number(clipRemove.dataset.removeClip),1)[0];if(clip&&!read(STORAGE.stories).some(s=>(s.clips||[]).some(c=>c.id===clip.id)))clipStore('readwrite',store=>store.delete(clip.id)).catch(()=>{});renderStoryClips();renderPageDesigner();return;}
+    const clipRemove=event.target.closest('[data-remove-clip]');if(clipRemove&&storyDraft){const clip=storyDraft.clips.splice(Number(clipRemove.dataset.removeClip),1)[0];if(clip&&!read(STORAGE.stories).some(s=>(s.clips||[]).some(c=>c.id===clip.id)))clipStore('readwrite',store=>store.delete(clip.id)).catch(()=>{});renderStoryClips();renderPageDesigner();renderComposeCounts();return;}
     const movePage=event.target.closest('[data-page-move]');if(movePage&&storyDraft){const keys=buildPublicationPages(storyDraft,false,true).filter(p=>!['cover','contents','ending'].includes(p.key)).map(p=>p.key),i=keys.indexOf(selectedDesignPage),j=i+Number(movePage.dataset.pageMove);if(i>=0&&j>=0&&j<keys.length){[keys[i],keys[j]]=[keys[j],keys[i]];storyDraft.pageOrder=keys;renderPageDesigner();}return;}
     const chapterCopy=event.target.closest('[data-chapter-copy]');if(chapterCopy&&storyDraft){if(storyDraft.chapters.length>=8){toast('You can add up to eight extra pages.');return;}const i=Number(chapterCopy.dataset.chapterCopy),c=storyDraft.chapters[i],uid=pageId(),keys=buildPublicationPages(storyDraft,false,true).filter(p=>!['cover','contents','ending'].includes(p.key)).map(p=>p.key);keys.splice(keys.indexOf(c.uid)+1,0,uid);storyDraft.pageOrder=keys;storyDraft.chapters.splice(i+1,0,{...c,uid});if(storyDraft.pageDesign[c.uid])storyDraft.pageDesign[uid]={...storyDraft.pageDesign[c.uid]};renderChapters();renderPageDesigner();return;}
     const chapterRemove=event.target.closest('[data-chapter-remove]');if(chapterRemove&&storyDraft){const c=storyDraft.chapters.splice(Number(chapterRemove.dataset.chapterRemove),1)[0];if(c)delete storyDraft.pageDesign[c.uid];renderChapters();renderPageDesigner();return;}
@@ -1013,7 +1081,7 @@
     if (remove) {
       const index = Number(remove.dataset.removePhoto);
       if (remove.dataset.removeTarget === 'review') { reviewPhotos.splice(index,1); renderPhotoPreviews($('#reviewPhotoPreview'), reviewPhotos, 'review'); }
-      else { storyPhotos.splice(index,1);if(storyDraft.coverPhoto===index)storyDraft.coverPhoto=storyPhotos.length?0:-1;else if(storyDraft.coverPhoto>index)storyDraft.coverPhoto--;storyDraft.chapters.forEach(c=>{if(c.photo===index)c.photo=-1;else if(c.photo>index)c.photo--;});renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');renderChapters();renderPageDesigner(); }
+      else { storyPhotos.splice(index,1);if(storyDraft.coverPhoto===index)storyDraft.coverPhoto=storyPhotos.length?0:-1;else if(storyDraft.coverPhoto>index)storyDraft.coverPhoto--;storyDraft.chapters.forEach(c=>{if(c.photo===index)c.photo=-1;else if(c.photo>index)c.photo--;});renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');renderChapters();renderPageDesigner();renderComposeCounts(); }
       return;
     }
     const picked = event.target.closest('[data-pick-event]');
@@ -1032,7 +1100,7 @@
     const openStory = event.target.closest('[data-story]');
     if (openStory) {
       const story = read(STORAGE.stories).find(item => item.id === openStory.dataset.story);
-      if (story) { storyDraft = {...story,clips:(story.clips||[]).map(c=>({...c})),chapters:(story.chapters||[]).map(c=>({...c}))}; storyPhotos=[...(story.photos||[])]; renderPreview(); }
+      if (story) { clearCompose();storyDraft = {...story,clips:(story.clips||[]).map(c=>({...c})),chapters:(story.chapters||[]).map(c=>({...c}))}; storyPhotos=[...(story.photos||[])]; renderPreview(); }
       else toast('This is an example story cover. Create your own story to try the editor.');
       return;
     }
@@ -1071,7 +1139,7 @@
 
   document.addEventListener('change', async event => {
     if (event.target.id === 'reviewPhotoInput') {const scope=cloudUid,photos=await handleFileInput(event.target, $('#reviewPhotoPreview'), [...reviewPhotos], 5, 'review');if(scope===cloudUid)reviewPhotos=photos;}
-    if (event.target.id === 'storyPhotoInput') {const scope=cloudUid,draft=storyDraft,photos=await handleFileInput(event.target, $('#storyPhotoPreview'), [...storyPhotos], 8, 'story');if(scope!==cloudUid||draft!==storyDraft)return;storyPhotos=photos;if(storyDraft.coverPhoto===-1&&storyPhotos.length===1)storyDraft.coverPhoto=0;renderChapters();renderPageDesigner();}
+    if (event.target.id === 'storyPhotoInput') {if(photoBusy||!storyDraft)return;const scope=cloudUid,draft=storyDraft,input=event.target;photoBusy=true;input.disabled=true;try{const photos=await handleFileInput(input, null, [...storyPhotos], 8, 'story',false);if(scope!==cloudUid||draft!==storyDraft)return;storyPhotos=photos;if(storyDraft.coverPhoto===-1&&storyPhotos.length)storyDraft.coverPhoto=0;renderPhotoPreviews($('#storyPhotoPreview'),storyPhotos,'story');renderChapters();renderPageDesigner();renderComposeCounts();}finally{photoBusy=false;input.disabled=false;}}
     if (event.target.id === 'storyVideoInput') await addStoryVideo(event.target);
     const t=event.target;if(storyDraft&&t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;if(['title','text'].includes(t.dataset.chapterField))updatePageDesignerPreview();else renderPageDesigner();}
     if(storyDraft&&t.dataset.clipCaption!==undefined)updatePageDesignerPreview();
@@ -1079,6 +1147,7 @@
   });
 
   document.addEventListener('submit', async event => {
+    if(event.target.id==='personalStoryForm'){event.preventDefault();startPersonalStory();return;}
     if(event.target.id==='pubForm'){event.preventDefault();await publishSubmit(event.target);return;}
     if(event.target.id==='cloudAuthForm'){event.preventDefault();authSubmit(event.target,event.submitter?.value||'signin');return;}
     if(event.target.id==='cloudRecoveryForm'){event.preventDefault();updatePassword(event.target);return;}
