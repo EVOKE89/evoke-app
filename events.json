@@ -666,8 +666,8 @@
         "fundraiser"
       ],
       "artists": [
-        "Jennifer Hanson",
-        "Ego Spank"
+        "Ego Spank",
+        "Jennifer Hanson"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/thebigwinterwarmup/",
@@ -932,6 +932,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113690-2026-12-11",
+      "title": "The Coveralls",
+      "shortTitle": "The Coveralls",
+      "category": "Music",
+      "date": "2026-12-11",
+      "startDate": "2026-12-11",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113690",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113374-2026-12-11",
       "title": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
       "shortTitle": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
@@ -970,58 +990,6 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113676",
       "imported": true,
       "soldOut": false
-    },
-    {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-11",
-      "startDate": "2026-12-11",
-      "startTime": "09:15",
-      "startsAt": "2026-12-11T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113414-2026-12-12",
@@ -1421,6 +1389,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113691-2026-12-12",
+      "title": "Red Apple Valley Band",
+      "shortTitle": "Red Apple Valley Band",
+      "category": "Music",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113691",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113374-2026-12-12",
       "title": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
       "shortTitle": "The JP Hoe Hoe Hoe Holiday Show - 20th Anniversary!: JP Hoe",
@@ -1439,6 +1427,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113374/the-jp-hoe-hoe-hoe-holiday-show-20th-anniversary",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-12",
+      "startDate": "2026-12-12",
+      "startTime": "09:15",
+      "startsAt": "2026-12-12T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113603-2026-12-12",
@@ -2359,6 +2399,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113677-2026-12-18",
+      "title": "Dan Frechette",
+      "shortTitle": "Dan Frechette",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Dan Frechette is a musical force; As anyone who has ever met him can attest, he is a living, breathing folk festival who's songwriting has been appreciated by the likes of Bob Dylan, Tim O'Brien, Doc Watson, and David Bowie. Raised in the small town of Pinawa, Manitoba, where the vast prairies meet the Canadian shield, Dan took an early obsession with music to the extreme, garnering the attention of major publishing ",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113677",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-112749-2026-12-18",
       "title": "In Time",
       "shortTitle": "In Time",
@@ -2560,6 +2620,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113664",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113692-2026-12-18",
+      "title": "The Specialists",
+      "shortTitle": "The Specialists",
+      "category": "Music",
+      "date": "2026-12-18",
+      "startDate": "2026-12-18",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113692",
       "imported": true,
       "soldOut": false
     },
@@ -2833,6 +2913,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113693-2026-12-19",
+      "title": "Run It By Red",
+      "shortTitle": "Run It By Red",
+      "category": "Music",
+      "date": "2026-12-19",
+      "startDate": "2026-12-19",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113693",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113552-2026-12-19",
       "title": "Slow Train Home",
       "shortTitle": "Slow Train Home",
@@ -3029,6 +3129,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113394/the-original-eagles-tribute",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113678-2026-12-21",
+      "title": "Carols & Songs for a Winter's Night: Cara Luft",
+      "shortTitle": "Carols & Songs for a Winter's Night: Cara Luft",
+      "category": "Music",
+      "date": "2026-12-21",
+      "startDate": "2026-12-21",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "In what has become a Winter Solstice tradition, Cara Luft returns to the S&P for an intimate evening of songs for the season. 6 pm start; phone the pub to reserve a table - first come, first served!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113678/carols-songs-for-a-winter-s-night",
       "imported": true,
       "soldOut": false
     },
@@ -3268,6 +3388,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113553",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113694-2026-12-26",
+      "title": "Primetime",
+      "shortTitle": "Primetime",
+      "category": "Music",
+      "date": "2026-12-26",
+      "startDate": "2026-12-26",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113694",
       "imported": true,
       "soldOut": false
     },
@@ -3921,6 +4061,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113679-2026-12-31",
+      "title": "NYE with The Spectacles: Grant Simpson, Jaxon Haldane, Tim Osmond",
+      "shortTitle": "NYE with The Spectacles: Grant Simpson, Jaxon Haldane, Tim Osmond",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Join us for the hottest New Year's Eve party in the area! Featuring live music with The Spectacles, FREE party favours, FREE munchies, and a FREE glass of bubbly at midnight! All the fun starts at 9 pm. Dinner reservations before that are more than welcome. The Spectacles are a trio (Grant Simpson, Jaxon Haldane, and Tim Osmond) who feature a mix of bluegrass, ragtime, western swing and older country/jazz. Despite th",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113679/nye-with-the-spectacles",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1585456",
       "showpassId": "1585456",
       "title": "New Year's Eve with Hearts on Fire",
@@ -3970,6 +4130,26 @@
         }
       ],
       "imageSource": "Showpass"
+    },
+    {
+      "id": "mbmusic-113695-2026-12-31",
+      "title": "New Year's Even: Rockbuster",
+      "shortTitle": "New Year's Even: Rockbuster",
+      "category": "Music",
+      "date": "2026-12-31",
+      "startDate": "2026-12-31",
+      "venue": "King's Head Pub",
+      "city": "Winnipeg",
+      "address": "120 King Street",
+      "description": "Live music at King's Head Pub. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113695/new-year-s-even",
+      "imported": true,
+      "soldOut": false
     },
     {
       "id": "mbmusic-113543-2026-12-31",
@@ -6098,6 +6278,26 @@
         }
       ],
       "imageSource": "Showpass"
+    },
+    {
+      "id": "mbmusic-113680-2027-01-23",
+      "title": "Sol James",
+      "shortTitle": "Sol James",
+      "category": "Music",
+      "date": "2027-01-23",
+      "startDate": "2027-01-23",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Winnipeg-based Sol James is a force to be reckoned with, with a voice to match. A unique take on roots/blues with a soulful flair, her music is joyful and honest, leaving audiences smiling, dancing, and celebrating the great stuff of life. Sol’s stage presence calls out to even the meekest of souls, breaking down walls and bringing the light in. She does this with a dependable dose of hilarity; you can hear a Sol Jam",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113680",
+      "imported": true,
+      "soldOut": false
     },
     {
       "id": "showpass-1584416",
@@ -8596,6 +8796,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113681-2027-02-14",
+      "title": "Valentine's Day: Mommy, Daddy",
+      "shortTitle": "Valentine's Day: Mommy, Daddy",
+      "category": "Music",
+      "date": "2027-02-14",
+      "startDate": "2027-02-14",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Join us for an extra special Valentine's Day, with live music from Mommy, Daddy, 6-9 pm. Further details to come about special features for the occasion, stay tuned to this site! TICKETS ON SALE SOON!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113681/valentine-s-day",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113250-2027-02-16",
       "title": "Do You Need To Be Entertained? The Tour: Valley, The Hits",
       "shortTitle": "Do You Need To Be Entertained? The Tour: Valley, The Hits",
@@ -8766,8 +8986,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9051,6 +9271,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113682-2027-02-19",
+      "title": "Big Dave McLean",
+      "shortTitle": "Big Dave McLean",
+      "category": "Music",
+      "date": "2027-02-19",
+      "startDate": "2027-02-19",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "2025 JUNO award-winner (Blues Album of the Year) Big Dave McLean is a veteran guitarist and vocalist whose style tips its hat to the past masters of the form. McLean's singing is gritty and evokes the sound of endless one-night stands on a tour that never ends, while his picking and slide work generate a lean, sharp tone that puts a Northern spin on classic Chicago blues. He'll be performing with sidekick Brendan Nag",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113682",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113501-2027-02-19",
       "title": "Revisiting Creedence",
       "shortTitle": "Revisiting Creedence",
@@ -9089,6 +9329,57 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113231/st-patrick-s-day-tour-2027",
       "imported": true,
       "soldOut": true
+    },
+    {
+      "id": "mbmusic-113683-2027-02-20",
+      "title": "Big Dave McLean",
+      "shortTitle": "Big Dave McLean",
+      "category": "Music",
+      "date": "2027-02-20",
+      "startDate": "2027-02-20",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "2025 JUNO award-winner (Blues Album of the Year) Big Dave McLean is a veteran guitarist and vocalist whose style tips its hat to the past masters of the form. McLean's singing is gritty and evokes the sound of endless one-night stands on a tour that never ends, while his picking and slide work generate a lean, sharp tone that puts a Northern spin on classic Chicago blues. He'll be performing with sidekick Brendan Nag",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113683",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "showpass-1587527",
+      "showpassId": "1587527",
+      "title": "CWE Presents The 18th Anniversary Tour",
+      "shortTitle": "CWE Presents The 18th Anniversary Tour",
+      "category": "Community",
+      "date": "2027-02-20",
+      "startDate": "2027-02-20",
+      "startTime": "19:00",
+      "startsAt": "2027-02-20T19:00:00-05:00",
+      "venue": "Canad Inns Destination Centre Portage la Prairie",
+      "city": "Portage la Prairie",
+      "address": "2401 Saskatchewan Ave W",
+      "description": "CWE Presents The 18th Anniversary TourFebruary 20, 2027 • Canad Inns Destination Centre Portage la Prairie - 2401 Saskatchewan Ave W - Portage la Prairie, ManitobaVIP / Meet & Greet: 6:00 p.m.General admission doors: 6:30 p.m.Bell time: 7:00 p.m.VIP: $31 in advance / $36 at the doorGeneral admission: $26 in advance / $31 at the doorAdvance tickets: Mil Jeanne Flowers (106 Saskatchewan Ave. E)Online: cwetickets.comFood and liquor served by Canad Inns.",
+      "tags": [
+        "Community",
+        "sports",
+        "family_friendly",
+        "film_media_and_entertainment",
+        "food"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/cwe-presents-the-18th-anniversary-tour-10/",
+      "ticketUrl": "https://www.showpass.com/cwe-presents-the-18th-anniversary-tour-10/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-20T21:00:00-05:00",
+      "endTime": "21:00"
     },
     {
       "id": "showpass-1587365",
@@ -9139,6 +9430,36 @@
         }
       ],
       "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1587528",
+      "showpassId": "1587528",
+      "title": "CWE Presents The 18th Anniversary Tour",
+      "shortTitle": "CWE Presents The 18th Anniversary Tour",
+      "category": "Music",
+      "date": "2027-02-21",
+      "startDate": "2027-02-21",
+      "startTime": "18:00",
+      "startsAt": "2027-02-21T18:00:00-05:00",
+      "venue": "Houstons Country Roadhouse",
+      "city": "Brandon",
+      "address": "3130 Victoria Ave",
+      "description": "CWE Presents The 18th Anniversary TourFebruary 21, 2027 • Houstons Country Roadhouse - 3130 Victoria Ave - Brandon, ManitobaVIP / Meet & Greet: 5:00 p.m.General admission doors: 5:30 p.m.Bell time: 6:00 p.m.VIP: $31 in advance / $36 at the doorGeneral admission: $26 in advance / $31 at the doorAdvance tickets: Clarion Hotel (3130 Victoria Ave.); Catch A Tan (1502 Rosser Ave.)Online: cwetickets.comAll ages and licensed.",
+      "tags": [
+        "Music",
+        "family_friendly",
+        "sports",
+        "film_media_and_entertainment"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/cwe-presents-the-18th-anniversary-tour-11/",
+      "ticketUrl": "https://www.showpass.com/cwe-presents-the-18th-anniversary-tour-11/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-21T20:00:00-05:00",
+      "endTime": "20:00"
     },
     {
       "id": "mbmusic-113251-2027-02-21",
@@ -9265,8 +9586,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Kerson Leong"
+        "Kerson Leong",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -9628,6 +9949,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113684-2027-03-12",
+      "title": "Romi Mayes, Grant Siemens",
+      "shortTitle": "Romi Mayes, Grant Siemens",
+      "category": "Music",
+      "date": "2027-03-12",
+      "startDate": "2027-03-12",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Winnipeg rocker Romi Mayes makes a return appearance at the S&P, bringing her new duo show with fellow Winnipegger Grant Siemens. This show is not to be missed! TICKETS ON SALE SOON!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113684",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113232-2027-03-13",
       "title": "April Wine",
       "shortTitle": "April Wine",
@@ -9806,6 +10147,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111836/sky-dances",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113685-2027-03-17",
+      "title": "St. Patrick's Day",
+      "shortTitle": "St. Patrick's Day",
+      "category": "Music",
+      "date": "2027-03-17",
+      "startDate": "2027-03-17",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Join us for one of the most fun St. Patrick's Day celebrations around! Featuring live music, and in-house food and drink specials. Be sure to wear green and shake your shamrocks! Further details to be announced.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113685/st-patrick-s-day",
       "imported": true,
       "soldOut": false
     },
@@ -10040,6 +10401,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113686-2027-03-27",
+      "title": "JP Lepage",
+      "shortTitle": "JP Lepage",
+      "category": "Music",
+      "date": "2027-03-27",
+      "startDate": "2027-03-27",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "JP Lepage has had a long relationship with the blues, dating back nearly 30 years. Scoring his first blues albums from former high school teacher, now well-known music historian, John Einarson, JP embarked on a quest to find the essence of the style. A dedicated student of the idiom, specifically the post-war electric blues, he has followed a path that has taken him from his home in small town Manitoba to southern Ca",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113686",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113399-2027-04-01",
       "title": "Ruby Waters",
       "shortTitle": "Ruby Waters",
@@ -10271,8 +10652,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -10418,6 +10799,26 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113687-2027-04-16",
+      "title": "Ryan McMahon",
+      "shortTitle": "Ryan McMahon",
+      "category": "Music",
+      "date": "2027-04-16",
+      "startDate": "2027-04-16",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "His dynamic blend of folk, Americana, and rock has earned him multiple Vancouver Island Music Awards and tour dates with Burton Cummings & Tom Cochrane. 8 pm start; TICKETS ON SALE SOON!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113687",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113160-2027-04-17",
       "title": "Bruce Cockburn",
       "shortTitle": "Bruce Cockburn",
@@ -10478,6 +10879,26 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113688-2027-05-01",
+      "title": "Bob Wiseman",
+      "shortTitle": "Bob Wiseman",
+      "category": "Music",
+      "date": "2027-05-01",
+      "startDate": "2027-05-01",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Bob Wiseman has spent four decades doing the thing festival audiences remember longest: making a room laugh, then making it go quiet. He co-founded Blue Rodeo in 1984 and left in 1992 to follow a solo path that has produced 13 albums, more than 40 film and television scores, a 350-page book, and a suitcase of Super 8 films he scores live on accordion, guitar and piano. Along the way he discovered and produced Ron Sex",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113688",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "mbmusic-113494-2027-05-07",
       "title": "Hello Fiasco, WHY",
       "shortTitle": "Hello Fiasco, WHY",
@@ -10494,6 +10915,26 @@
       ],
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113494",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113689-2027-05-15",
+      "title": "Brent Parkin",
+      "shortTitle": "Brent Parkin",
+      "category": "Music",
+      "date": "2027-05-15",
+      "startDate": "2027-05-15",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "Brent Parkin is a veteran of the Winnipeg music scene and has been playing for audiences in Winnipeg and across Canada for more than 50 years! His music is a mix of Chicago style blues, swing, roots, with some country and roots rock 'n' oll thrown in for good measure. Don't miss it!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113689",
       "imported": true,
       "soldOut": false
     },
@@ -10526,8 +10967,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Cameron Shahbazi"
+        "Cameron Shahbazi",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -10824,21 +11265,21 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-11T19:49:37Z",
+  "lastSuccess": "2026-12-12T02:02:30Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-11T19:49:37Z",
-      "lastAttempt": "2026-12-11T19:49:37Z",
+      "lastSuccess": "2026-12-12T02:02:30Z",
+      "lastAttempt": "2026-12-12T02:02:30Z",
       "status": "partial",
-      "records": 248,
+      "records": 267,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-11T19:49:37Z",
-      "lastAttempt": "2026-12-11T19:49:37Z",
+      "lastSuccess": "2026-12-12T02:02:30Z",
+      "lastAttempt": "2026-12-12T02:02:30Z",
       "status": "ok",
-      "records": 84,
-      "rawRecords": 127,
+      "records": 86,
+      "rawRecords": 129,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -10847,20 +11288,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-11T19:49:37Z",
+  "lastAttempt": "2026-12-12T02:02:30Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 2,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 368,
-    "visibleTotal": 366,
+    "total": 389,
+    "visibleTotal": 387,
     "eventArtwork": 94,
     "sourceCounts": {
-      "Manitoba Music": 276,
-      "Showpass": 92
+      "Manitoba Music": 295,
+      "Showpass": 94
     }
   },
-  "artworkSearchCursor": "2027-01-22/mbmusic-112962-2027-01-22"
+  "artworkSearchCursor": "2027-01-22/mbmusic-113305-2027-01-22"
 }
