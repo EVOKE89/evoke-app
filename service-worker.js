@@ -1,10 +1,11 @@
-const CACHE_NAME = 'evoke-shell-v8.1-groq-final';
+const CACHE_NAME = 'evoke-shell-v8.2-visual-studio';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
   'index.html',
   'styles.css',
   'app.js',
+  'assets/visual-v82.js',
   'assets/cloud-config.js',
   'assets/cloud-v7.js',
   'assets/publishing-v71.js',
