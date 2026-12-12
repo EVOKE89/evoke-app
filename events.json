@@ -9046,8 +9046,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9199,8 +9199,8 @@
         "piano"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -10712,8 +10712,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11325,18 +11325,17 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-12T17:06:49Z",
+  "lastSuccess": "2026-12-12T18:47:29Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-12T17:06:49Z",
-      "lastAttempt": "2026-12-12T17:06:49Z",
-      "status": "partial",
-      "records": 252,
-      "skipped": 1
+      "lastAttempt": "2026-12-12T18:47:29Z",
+      "status": "error",
+      "detail": "RuntimeError: HTTP 415"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-12T17:06:49Z",
-      "lastAttempt": "2026-12-12T17:06:49Z",
+      "lastSuccess": "2026-12-12T18:47:29Z",
+      "lastAttempt": "2026-12-12T18:47:29Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 127,
@@ -11348,7 +11347,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-12T17:06:49Z",
+  "lastAttempt": "2026-12-12T18:47:29Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11363,5 +11362,5 @@
       "Showpass": 95
     }
   },
-  "artworkSearchCursor": "2027-01-31/mbmusic-113035-2027-01-31"
+  "artworkSearchCursor": "2027-02-07/mbmusic-113183-2027-02-07"
 }
