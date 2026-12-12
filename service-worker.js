@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v8.3-readiness';
+const CACHE_NAME = 'evoke-shell-v8.4-feelings';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',

@@ -639,3 +639,27 @@ body.studio-reading .bottom-nav{display:none}body.studio-reading .app-frame{padd
 .v83-panel #v83Storage{display:grid;gap:10px;margin-top:12px}.v83-storage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.v83-metric{display:flex;flex-direction:column;gap:5px;border:1px solid #d5ccbd;border-radius:12px;padding:12px;background:#fbf8f2;overflow-wrap:anywhere}.v83-metric strong{font-size:20px}.v83-metric span,.v83-metric small{font-size:12px;color:#625b50}
 .v83-ops{max-width:840px;width:min(94vw,840px);max-height:90vh;overflow:auto}.v83-queue-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.v83-queue-summary span{padding:10px;background:#eee7db;border-radius:8px;font-size:12px}.v83-queue-summary strong{display:block;font-size:23px}.v83-queue{border-top:1px solid #d6ccba;padding:14px 0}.v83-queue summary{cursor:pointer;font-weight:650}.v83-review{border:1px solid #d6ccba;border-radius:10px;margin-top:12px;padding:13px;overflow-wrap:anywhere}.v83-review h3{margin:0 0 6px}.v83-review-details{display:grid;gap:4px}.v83-review-details p{font-size:13px;line-height:1.5;margin:0}.v83-review-art{max-width:100%;max-height:180px;object-fit:contain;display:block;margin:10px 0}.v83-review label{display:block;font-size:12px;margin:12px 0}.v83-review textarea{width:100%;font:inherit;padding:8px;border:1px solid #c9bcaa;background:#fffdf9;border-radius:6px;resize:vertical}.v83-update{position:sticky;top:0;width:100%;z-index:101;color:#fff;background:#3e5844;padding:10px 15px;border:0;cursor:pointer;font-size:12px;text-align:center}.v83-update:focus-visible,.v83-review summary:focus-visible{outline:2px solid #a47737;outline-offset:3px}
 @media(max-width:420px){.v83-storage-grid{grid-template-columns:1fr}.v83-queue-summary span{padding:8px}.v83-queue-summary strong{font-size:19px}}
+
+/* EVOKE V8.4 / Feeling Engine */
+.v84-discovery { margin: 18px 0 20px; padding: 18px 18px 12px; border: 1px solid var(--line); background: var(--surface); border-radius: 20px; }
+.v84-discovery h2 { font-size: clamp(24px, 4vw, 34px); margin: 5px 0 14px; }
+.v84-discovery h2 em { color: var(--terracotta-dark); }
+.v84-discovery .chip-row { margin: 0 0 8px; flex-wrap: wrap; overflow: visible; }
+.v84-feeling-chip[aria-pressed=true] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.v84-mood-label { color: var(--terracotta-dark); font-size: .73rem; font-weight: 600; margin: 4px 0; }
+.v84-feeling { padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+.v84-bars { display: grid; gap: 13px; margin: 18px 0; }
+.v84-bar-row { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; align-items: center; font-size: .9rem; }
+.v84-track { grid-column: 1 / -1; height: 8px; overflow: hidden; border-radius: 10px; background: var(--line); }
+.v84-track>div { height: 100%; background: var(--terracotta); border-radius: inherit; }
+.v84-own-row { border-bottom: 1px solid var(--line); padding: 12px 0; display: grid; gap: 6px; }
+.v84-own-row small { color: var(--muted); }
+.v84-report { justify-self: start; margin: -4px 0 8px; }
+.v84-story { display: block; color: inherit; text-decoration: none; }
+.v84-story:focus-visible, .v84-feeling-chip:focus-visible { outline: 2px solid var(--terracotta-dark); outline-offset: 3px; }
+@media (max-width: 500px) { .v84-discovery,.v84-feeling {padding: 14px;} .v84-discovery .chip-row {gap: 6px;} }
+/* Wrap long feedback disclosures and scroll controls clear of the sticky header/nav. */
+#view-event .tiny-note,.v84-feeling .tiny-note,.v84-own-row small { white-space: normal; overflow-wrap: anywhere; }
+#view-event .review-card p,#view-event .review-card h3,.v84-own-row strong { overflow-wrap: anywhere; }
+#view-event button,#view-review button { scroll-margin-block: 88px; }
+html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }

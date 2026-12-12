@@ -1,4 +1,4 @@
-/* EVOKE V8.3 - readiness, bounded browsing, account storage and operator tools. */
+/* EVOKE V8.4 - Feeling Engine; preserves V8.3 readiness and all creative tools. */
 (() => {
   'use strict';
 
@@ -18,35 +18,35 @@
       id: 'juno-2027', title: 'JUNO Week — Winnipeg', shortTitle: 'JUNO Week', category: 'Music',
       date: 'April 1–4, 2027', venue: 'Various venues', city: 'Winnipeg, Manitoba',
       image: image('photo-1516280440614-37939bbacd81', 1400),
-      description: 'A city-wide celebration of Canadian music, creativity and community. This sample event page is inspired by the Winnipeg JUNO host-city story in your reference diary.',
+      description: 'Archived illustrative listing. Confirm official information with the organizer.',
       tags: ['Music', 'Art', 'Community'], isDemo: true
     },
     {
       id: 'best-film-2026', title: 'BEST Film Festival Gala', shortTitle: 'BEST Film Gala', category: 'Film',
       date: 'October 3–4, 2026', venue: 'Winnipeg Art Gallery', city: 'Winnipeg, Manitoba',
       image: image('photo-1518998053901-5348d3961a04', 1200),
-      description: 'A film and arts celebration bringing emerging screen talent, creative voices and the local community together. Sample content based on the supplied Cadillac Edition reference.',
+      description: 'Archived illustrative listing. Confirm official information with the organizer.',
       tags: ['Film', 'Art', 'Gala'], isDemo: true
     },
     {
       id: 'gallery-after-hours', title: 'Gallery After Hours', shortTitle: 'Gallery After Hours', category: 'Art',
       date: 'Sample listing · Date to be confirmed', venue: 'Winnipeg', city: 'Winnipeg, Manitoba',
       image: image('photo-1577083552431-6e5fd01aa342', 1000),
-      description: 'A sample art-night listing used to demonstrate browsing and event pages in the EVOKE prototype.',
+      description: 'Archived illustrative listing.',
       tags: ['Art', 'Exhibition', 'Community'], isDemo: true
     },
     {
       id: 'prairie-sounds', title: 'Prairie Sounds Live', shortTitle: 'Prairie Sounds', category: 'Festival',
       date: 'Sample listing · Date to be confirmed', venue: 'Winnipeg', city: 'Winnipeg, Manitoba',
       image: image('photo-1501386761578-eac5c94b800a', 1000),
-      description: 'A sample live-music event showing how festival listings, attendee feedback and personal stories could appear.',
+      description: 'Archived illustrative listing.',
       tags: ['Music', 'Festival', 'Live'], isDemo: true
     },
     {
       id: 'makers-market', title: 'The Makers Market', shortTitle: 'Makers Market', category: 'Community',
       date: 'Sample listing · Date to be confirmed', venue: 'Winnipeg', city: 'Winnipeg, Manitoba',
       image: image('photo-1528698827591-e19ccd7bc23d', 1000),
-      description: 'A fictional sample community event for exploring the EVOKE interface. Not an actual event listing.',
+      description: 'Archived illustrative listing. Not an actual event.',
       tags: ['Community', 'Art', 'Local'], isDemo: true
     }
   ];
@@ -160,7 +160,7 @@
       try{localStorage.setItem(syncKey,JSON.stringify(snapshot));}catch{}
       for(const e of snapshot.events){const i=events.findIndex(x=>x.id===e.id);if(i<0)events.push(normalizeImported(e));else events[i]=normalizeImported(e);}
       status.textContent=sourceUpdateText(data);
-      renderDiscover();
+      renderDiscover();void loadMoodSummary();if(currentView==='event')renderEvent();
     }catch{status.textContent='Could not refresh. Saved listings retained.'+(snapshot?.lastSuccess?' Last update: '+new Date(snapshot.lastSuccess).toLocaleString():'');}
     finally{syncing=false;button.disabled=false;}
   }
@@ -297,7 +297,7 @@
   function planMatches(p,id){return p.id===id || (canonicalEvent(p.id)&&canonicalEvent(p.id)?.id===canonicalEvent(id)?.id);}
   function isSaved(id){return savedPlans().some(p=>planMatches(p,id));}
   function togglePlan(id){const e=canonicalEvent(id), plans=savedPlans();if(!e)return;const exists=isSaved(id);const next=exists?plans.filter(p=>!planMatches(p,id)):[{id:e.id,event:eventSnapshot(e),savedAt:new Date().toISOString()},...plans];if(write(STORAGE.saved,next)){toast(exists?'Event removed from your plans.':'Event saved to your plans.');if(currentView==='event')renderEvent();else if(currentView==='library')renderLibrary();}}
-  const visibleEvents = () => events.filter(e=>!e.duplicateOf || !events.some(other=>other.id===e.duplicateOf));
+  const visibleEvents = () => events.filter(e=>!e.isDemo&&(!e.duplicateOf || !events.some(other=>other.id===e.duplicateOf)));
   const readAt=(scope,key)=>{try{const a=JSON.parse(localStorage.getItem(scopedKey(scope,key))||'[]');return Array.isArray(a)?a:[];}catch{return [];}};
   const read = key=>readAt(cloudUid,key);
   const write = (key, value) => {
@@ -325,23 +325,67 @@
     $('#appMain').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
-  const openEvent = id => { selectedEventId = getEvent(id).id; renderEvent(); showView('event'); };
+  const openEvent = id => { const e=canonicalEvent(id);if(!e){toast('Event unavailable.');return;}selectedEventId=e.id;showView('event');renderEvent(); };
   const coverStyle = (url, extra = '') => `style="background-image:linear-gradient(0deg,rgba(20,20,18,.48),transparent 60%),url('${url}');${extra}"`;
-  const stars = value => value ? '★'.repeat(value) + '☆'.repeat(5 - value) : 'No rating';
+  const stars = value => Number.isInteger(Number(value))&&Number(value)>=1&&Number(value)<=5 ? '★'.repeat(Number(value)) + '☆'.repeat(5 - Number(value)) : 'No rating';
+
+  // V8.4: real feedback is shared via bounded, server-authorized RPCs. No client dates accepted for writes.
+  const feelingOptions=['Electric','Relaxing','Joyful','Inspiring','Emotional','Welcoming'];
+  let feelingFilter='',feelingSummary={},feelingSummarySeq=0,feelingDetail=null,feelingDetailSeq=0,reviewEditing=null,reviewCloud=null,reviewEventOverride=null,reviewBusy=false,reviewPhotoBusy=false,mineSeq=0;
+  const reviewEnded=e=>!!e&&!e.isDemo&&!e.cancelled&&!e.scheduleConflict&&/^\d{4}-\d{2}-\d{2}$/.test(e.endDate||isoDate(e))&&isPast(e);
+  function expectedFeelings(e){
+    const t=[e.title,e.description,e.category,...(e.tags||[])].join(' ').toLowerCase();
+    const rules={Electric:/\b(rock|metal|punk|dj|dance|electronic|hip hop|hip-hop|nightclub|energetic|festival)\b/,Relaxing:/\b(candlelight|classical|chamber|acoustic|quartet|symphony|jazz|yoga|meditation|folk)\b/,Joyful:/\b(comedy|festival|celebration|karaoke|dance|holiday|market|family)\b/,Inspiring:/\b(art|gallery|exhibition|workshop|conference|classical|theatre|museum|lecture)\b/,Emotional:/\b(tribute|drama|opera|theatre|film|symphony|memorial|storytelling)\b/,Welcoming:/\b(community|market|family|open mic|workshop|cultural|festival)\b/};
+    return feelingOptions.filter(m=>rules[m].test(t));
+  }
+  function moodMatch(e){if(!feelingFilter)return true;const actual=feelingSummary[e.id];return actual?.count>=5?Number(actual.feelings?.[feelingFilter]||0)>0:expectedFeelings(e).includes(feelingFilter);}
+  function moodLabel(e){if(!feelingFilter)return '';const actual=feelingSummary[e.id];return actual?.count>=5?`${Math.round(100*(actual.feelings?.[feelingFilter]||0)/actual.count)}% selected ${feelingFilter} · ${actual.count} responses`:`Suggested atmosphere · ${feelingFilter}`;}
+  async function feelingRPC(name,args={}){if(!cloudClient)throw Error('Shared feedback is unavailable.');const r=await cloudClient.rpc('evoke_feeling_'+name+'_v84',args);if(r.error)throw Error(r.error.message||'Feedback service unavailable.');return r.data;}
+  async function loadMoodSummary(){const seq=++feelingSummarySeq;feelingSummary={};if(!feelingFilter||!cloudClient)return;const ids=visibleEvents().filter(reviewEnded).map(e=>e.id);try{const result={};for(let i=0;i<ids.length;i+=200){Object.assign(result,await feelingRPC('summary',{p_events:ids.slice(i,i+200)}));if(seq!==feelingSummarySeq)return;}feelingSummary=result;if(currentView==='discover')renderDiscover();}catch{/* Suggestions stay labeled as suggestions, never fabricated stats. */}}
+  function resetFeelingAccount(){feelingDetailSeq++;mineSeq++;feelingSummarySeq++;feelingDetail=null;reviewEditing=null;reviewCloud=null;reviewEventOverride=null;reviewBusy=false;reviewPhotoBusy=false;}
+  function reviewButton(e){return reviewEnded(e)?`<button class="button button-outline" data-action="write-review" data-event-id="${escapeHtml(e.id)}">How did it feel?</button>`:'<span class="tiny-note">Attendee reviews open after the event ends (Manitoba time).</span>';}
+  function feelingPanel(e){return `<section class="content-section v84-feeling" id="v84Feeling" aria-live="polite"><p class="eyebrow">THE FEELING ENGINE</p><h2>How did it feel?</h2><p class="muted">${e.manual?'Personal event · feedback stays on this device.':'Loading shared feedback…'}</p></section><section class="content-section" id="v84EventStories"><p class="eyebrow">MORE THAN A REVIEW</p><h2>Attendee magazines</h2><p class="muted">Loading public editions…</p></section>`;}
+  function drawFeelingDetail(e,d,error){const root=$('#v84Feeling'),stories=$('#v84EventStories');if(!root||!stories)return;
+    if(error||!d){root.innerHTML=`<p class="eyebrow">THE FEELING ENGINE</p><h2>How did it feel?</h2><p class="muted">${escapeHtml(error||'Shared feedback unavailable.')}</p>${reviewButton(e)}`;stories.innerHTML='<p class="eyebrow">MORE THAN A REVIEW</p><h2>Attendee magazines</h2><p>Shared editions are unavailable.</p>';return;}
+    const n=Number(d.feeling_count)||0, count=Number(d.count)||0, mine=d.mine, moods=(d.feelings||[]).filter(f=>moodTags.includes(f.name)&&Number(f.count)>0&&Number(f.count)<=n);
+    root.innerHTML=`<p class="eyebrow">THE FEELING ENGINE</p><h2>How did the audience feel?</h2><p class="form-hint">${!d.registered?'Shared reviews are not enabled for this listing yet.':!d.eligible?'Feedback opens after the registered event ends.':`${count} public attendee response${count===1?'':'s'} · attendance self-reported, not verified.`}</p>${d.eligible&&n>=5&&moods.length?`<div class="v84-bars">${moods.map(f=>`<div class="v84-bar-row"><span>${escapeHtml(f.name)}</span><strong>${Math.round(100*f.count/n)}%</strong><div class="v84-track"><div style="width:${100*f.count/n}%"></div></div></div>`).join('')}</div><p class="tiny-note">${n} respondents selected feelings. Up to five per person; percentages may exceed 100% in total.</p>`:d.eligible?'<p class="tiny-note">Feeling percentages appear after five public responses with feeling tags. No estimates are counted as feedback.</p>':''}${d.eligible&&d.rated?`<p class="small muted">${escapeHtml(d.rating)} / 5 · ${escapeHtml(d.rated)} rated reviews</p>`:''}${d.eligible?`<div class="action-row">${reviewButton(e)}</div>`:''}${mine&&!mine.withdrawn?`<div class="action-row"><button class="button button-outline button-small" data-action="v84-edit-cloud">Edit my public review</button><button class="button button-outline button-small" data-action="v84-withdraw" data-review-id="${escapeHtml(mine.id)}" data-revision="${Number(mine.revision)}">Withdraw my review</button></div>`:''}${mine?.hidden?'<p class="tiny-note">Your review is hidden by moderation. Contact EVOKE support.</p>':''}<div class="review-list">${(d.reviews||[]).map(r=>reviewCard({...r,photos:[]})+(cloudUser&&r.id!==mine?.id?`<button class="text-button v84-report" data-action="v84-report" data-review-id="${escapeHtml(r.id)}">Report this review</button>`:'')).join('')}</div>${count>30?'<p class="tiny-note">Showing the latest 30 public reviews. Statistics include all visible reviews.</p>':''}`;
+    stories.innerHTML=`<p class="eyebrow">MORE THAN A REVIEW</p><h2>Attendee magazines</h2><p class="form-hint">Public editions linked by their authors to this event. Attendance is not verified.</p>${(d.stories||[]).length?`<div class="story-list-grid">${d.stories.filter(s=>organizerUUID.test(s.token)).map(s=>`<a class="story-list-card v84-story" href="${escapeHtml(linkFor(s.token))}"><div class="story-cover collection-${collectionId(s.collection)} ${collection(s.collection).base==='luxury'?'luxury-cover':'art-cover'}"><span>${escapeHtml(collection(s.collection).mast)}</span><strong>${escapeHtml(s.title)}</strong></div><h3>${escapeHtml(s.title)}</h3><p>By ${escapeHtml(s.author_name||'EVOKE creator')}</p></a>`).join('')}</div>`:'<p class="muted">No public magazines linked yet.</p>'}<button class="button button-outline button-small" data-action="remember-event" data-event-id="${escapeHtml(e.id)}">Create my magazine</button>`;
+  }
+  async function loadFeelingDetail(e){const seq=++feelingDetailSeq,scope=cloudUid;feelingDetail=null;if(e.manual||e.isDemo){drawFeelingDetail(e,null,'Local listing. Shared feedback is not available.');return;}try{const d=await feelingRPC('detail',{p_event:e.id});if(seq!==feelingDetailSeq||scope!==cloudUid||selectedEventId!==e.id||currentView!=='event')return;feelingDetail={eventId:e.id,...d};drawFeelingDetail(e,d);}catch{if(seq===feelingDetailSeq&&scope===cloudUid&&selectedEventId===e.id&&currentView==='event')drawFeelingDetail(e,null,'Shared feedback unavailable. You can still save a local review draft.');}}
+  function currentReview(visibility='private',status='draft'){return {id:reviewEditing||'review-'+(crypto.randomUUID?.()||Date.now()),eventId:selectedEventId,eventSnapshot:eventSnapshot(reviewEventOverride||getEvent(selectedEventId)),author:'You',title:$('#reviewTitle').value.trim(),text:$('#reviewText').value.trim(),rating:selectedRating,moods:[...selectedMoods],photos:[...reviewPhotos],visibility,status,createdAt:new Date().toISOString()};}
+  function saveLocalReview(r){const all=read(STORAGE.reviews),old=all.find(x=>x.id===r.id);if(old){r.createdAt=old.createdAt||r.createdAt;if(old.cloudReviewId&&!r.cloudReviewId)r.cloudReviewId=old.cloudReviewId;}return write(STORAGE.reviews,[r,...all.filter(x=>x.id!==r.id)]);}
+  function draftReview(){if(reviewBusy||reviewPhotoBusy)return;const r=currentReview();if(saveLocalReview(r)){reviewEditing=r.id;toast('Private review draft saved on this device.');renderLibrary();showView('library');}}
+  function startReview(id,existing=null,cloud=null){const e=canonicalEvent(id||selectedEventId);if((!e||!reviewEnded(e))&&!existing){toast('Reviews open after the event ends. You can still create a private magazine.');return;}
+    reviewEventOverride=!e||!reviewEnded(e)?{...(existing?.eventSnapshot||{id:existing.eventId,title:'Archived event',date:'Date unavailable',city:'',venue:'',category:'Memory'}),manual:true}:null;selectedEventId=e?.id||existing.eventId;
+    const known=cloud||(feelingDetail?.eventId===e?.id?feelingDetail.mine:null);reviewCloud=existing&&existing.cloudReviewId!==known?.id?null:known;
+    const local=reviewCloud?read(STORAGE.reviews).find(r=>r.cloudReviewId===reviewCloud.id):null;
+    reviewEditing=existing?.id||local?.id||null;renderReviewForm(existing||(reviewCloud?{...reviewCloud,photos:local?.photos||[]}:null));}
+  async function submitFeeling(form){if(reviewBusy||reviewPhotoBusy)return;if(!selectedMoods.length&&$('#reviewText').value.trim().length<10){toast('Choose a feeling or write at least 10 characters.');return;}const visibility=$('input[name="reviewVisibility"]:checked').value,r=currentReview('private','saved');if(visibility==='private'){if(saveLocalReview(r)){toast('Private review saved on this device.');renderLibrary();showView('library');}return;}
+    if(!cloudUser||reviewEventOverride||!reviewEnded(canonicalEvent(selectedEventId))||$('input[name="reviewVisibility"][value="public"]').disabled||!$('#v84Consent')?.checked){toast('Sign in and confirm attendance and public text sharing.');return;}
+    const scope=cloudUid,id=selectedEventId;reviewBusy=true;const button=form.querySelector('button[type=submit]');button.disabled=true;
+    try{const data=await feelingRPC('save',{p_event:id,p_expected:reviewCloud?.revision??null,p_data:{title:r.title,text:r.text,rating:r.rating,moods:r.moods,consent:true}});if(scope!==cloudUid)return;if(!data?.id)throw Error('No publication confirmation received.');r.cloudReviewId=data.id;const saved=saveLocalReview(r);toast(saved?'Public text and feelings shared. Photos remain private.':'Public review shared; local copy could not be saved.');if(currentView==='review'&&selectedEventId===id){showView('event');renderEvent();}}
+    catch(e){if(scope===cloudUid)toast(e.message||'Could not publish. Your draft is unchanged.');}finally{reviewBusy=false;if(button.isConnected)button.disabled=false;}}
+  async function loadOwnReviews(){const el=$('#v84OwnReviews'),seq=++mineSeq,uid=cloudUid;if(!el||!uid)return;try{const rows=await feelingRPC('mine');if(seq!==mineSeq||uid!==cloudUid||!el.isConnected)return;el.innerHTML=(rows||[]).map(r=>`<div class="v84-own-row"><strong>${escapeHtml(r.title||'Event feedback')}</strong><small>${escapeHtml(canonicalEvent(r.event_id)?.title||r.event_id)} · ${r.hidden?'Moderated':r.withdrawn?'Withdrawn':'Public'}</small><div class="action-row">${canonicalEvent(r.event_id)&&reviewEnded(canonicalEvent(r.event_id))&&!r.hidden?`<button class="button button-outline button-small" data-action="v84-open-own" data-review-id="${escapeHtml(r.id)}">Edit / reopen</button>`:''}${!r.withdrawn?`<button class="button button-outline button-small" data-action="v84-withdraw" data-review-id="${escapeHtml(r.id)}" data-revision="${Number(r.revision)}">Withdraw</button>`:''}</div></div>`).join('')||'<p class="muted">No shared reviews yet.</p>';el._rows=rows;}catch{if(seq===mineSeq&&el.isConnected)el.textContent='Shared reviews unavailable.';}}
+  async function withdrawFeeling(el){if(!cloudUser||!confirm('Withdraw this public review? Its text and feelings will disappear from the event page. Local copies remain.'))return;const uid=cloudUid;try{await feelingRPC('withdraw',{p_id:el.dataset.reviewId,p_expected:Number(el.dataset.revision)});if(uid!==cloudUid)return;toast('Review withdrawn.');if(currentView==='event')renderEvent();else if(currentView==='library')renderLibrary();}catch(e){toast(e.message);}}
+  async function reportFeeling(el){const reason=prompt('Why are you reporting this public review? (up to 300 characters)');if(!reason?.trim())return;try{await feelingRPC('report',{p_id:el.dataset.reviewId,p_reason:reason.trim().slice(0,300)});toast('Report sent to EVOKE moderation.');}catch(e){toast(e.message);}}
+  async function registerFeelingEvents(){if(!cloudUser||!confirm('Register the current imported schedules for shared reviews? First confirm the source dates and cancellations. This does not verify attendance.'))return;if(!cloudLock('Registering reviewed event schedules…'))return;const uid=cloudUid;try{const response=await fetch('./events.json',{cache:'no-store'});if(!response.ok)throw Error('Could not fetch current directory.');const data=await response.json();if(!Array.isArray(data.events)||!data.events.length)throw Error('Current directory is empty.');const rows=data.events.filter(validImported);const map=new Map(rows.map(e=>[e.id,e]));const registry=rows.map(e=>{const c=map.get(e.duplicateOf)||e,starts=isoDate(e),ends=e.endDate||starts;return {id:e.id,canonical:c.id,title:e.title.slice(0,150),starts,ends,eligible:!e.cancelled&&!e.scheduleConflict&&!c.cancelled&&!c.scheduleConflict&&!!starts&&!!ends};}).filter(e=>e.starts&&e.ends);let count=0;for(let i=0;i<registry.length;i+=500){if(uid!==cloudUid)throw Error('Account changed');count+=await feelingRPC('register',{p_rows:registry.slice(i,i+500)});}toast(`${count} directory records registered. Refresh affected event pages.`);}
+    catch(e){toast(e.message);}finally{cloudUnlock();}}
+  async function openFeelingQueue(){const uid=cloudUid;if(!uid)return;try{const rows=await feelingRPC('queue');if(uid!==cloudUid)return;$('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-label="Review reports"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">OPERATOR ONLY</p><h2>Event review reports</h2>${rows.map((r,i)=>`<article class="v83-review"><h3>${escapeHtml(r.title||'Event feedback')}</h3><p>${escapeHtml(r.event_id)}</p><p>${escapeHtml(r.body)}</p><p><strong>Report:</strong> ${escapeHtml(r.reason)}</p><label class="field">Decision note<input id="v84note-${i}" maxlength="500"></label><div class="action-row"><button class="button button-small" data-action="v84-moderate" data-review-id="${escapeHtml(r.id)}" data-index="${i}" data-hide="true">Hide review</button><button class="button button-outline button-small" data-action="v84-moderate" data-review-id="${escapeHtml(r.id)}" data-index="${i}" data-hide="false">Dismiss report</button></div></article>`).join('')||'<p>No pending review reports.</p>'}</div></div>`;}catch(e){toast(e.message);}}
+  async function moderateFeeling(el){const uid=cloudUid;const note=$('#v84note-'+el.dataset.index)?.value.trim();if(!note){toast('Enter a review note.');return;}try{await feelingRPC('moderate',{p_id:el.dataset.reviewId,p_hide:el.dataset.hide==='true',p_note:note});if(uid===cloudUid){toast('Decision recorded.');await openFeelingQueue();}}catch(e){if(uid===cloudUid)toast(e.message);}}
 
   function renderDiscover() {
     const available=visibleEvents();
-    const featured=available.filter(e=>e.imported && !e.cancelled && !isPast(e) && hasArtwork(e)).sort((a,b)=>a.date.localeCompare(b.date))[0] || getEvent('swmm-2026');
-    $('#featuredEvent').innerHTML = `
+    const featured=available.filter(e=>!e.manual && !e.cancelled && !isPast(e) && !!isoDate(e) && moodMatch(e)).sort((a,b)=>Number(hasArtwork(b))-Number(hasArtwork(a))||isoDate(a).localeCompare(isoDate(b)))[0];
+    $('#featuredEvent').innerHTML = featured ? `
       <article class="featured-card" data-event="${escapeHtml(featured.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(featured.title)}">
         <div class="featured-art ${hasArtwork(featured)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(featured.image)}" data-fallback="${fallbackCover(featured)}" alt="${escapeHtml(featured.title)} artwork" loading="lazy"></div>
         <div class="featured-copy"><p class="eyebrow">${isPast(featured)?'FROM THE ARCHIVE':'FEATURED EVENT'} · ${escapeHtml(featured.city)}</p><h3>${escapeHtml(featured.title)}</h3><p class="featured-description">${escapeHtml(featured.description)}</p><div class="featured-meta"><span>◷ ${escapeHtml(eventDateText(featured))}</span><span>⌖ ${escapeHtml(featured.venue)}</span></div><button class="button button-light button-small" data-event="${escapeHtml(featured.id)}">Explore event</button></div>
-      </article>`;
+      </article>` : '<p class="muted">No upcoming featured event matches this selection.</p>';
     const filtered = available.filter(event => {
       const matchesCategory = activeCategory === 'All' || event.category === activeCategory;
       const matchesDate = dateFilter === 'all' || (dateFilter === 'past' ? isPast(event) : !isPast(event) && !event.isDemo && !event.cancelled);
       const text = `${event.title} ${event.category} ${event.venue} ${event.city} ${event.tags.join(' ')}`.toLowerCase();
-      return matchesCategory && matchesDate && text.includes(searchQuery.toLowerCase());
+      return matchesCategory && matchesDate && moodMatch(event) && text.includes(searchQuery.toLowerCase());
     });
     filtered.sort((a,b)=>{
       const art=Number(hasArtwork(b))-Number(hasArtwork(a));
@@ -349,14 +393,14 @@
       const day=dateFilter==='past'?db.localeCompare(da):da.localeCompare(db);
       return (artworkFirst?art:0)||day||art||String(a.startTime||'99:99').localeCompare(String(b.startTime||'99:99'))||a.title.localeCompare(b.title);
     });
-    const filterKey=JSON.stringify([activeCategory,dateFilter,artworkFirst,searchQuery]);
+    const filterKey=JSON.stringify([activeCategory,dateFilter,artworkFirst,searchQuery,feelingFilter]);
     if(filterKey!==discoverFilterKey){discoverFilterKey=filterKey;discoverLimit=EVENT_PAGE;}
     const shown=filtered.slice(0,discoverLimit);
     $('#eventCount').textContent = `${shown.length} of ${filtered.length} events`;
     $('#eventGrid').innerHTML = shown.map(event => `
       <article class="event-card" data-event="${escapeHtml(event.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
         <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"></div>
-        <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p><div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.organizerId?'Reviewed organizer listing':event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
+        <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p>${feelingFilter?`<p class="v84-mood-label">${escapeHtml(moodLabel(event))}</p>`:''}<div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.organizerId?'Reviewed organizer listing':event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
       </article>`).join('');
     $('#v83EventMore').hidden=shown.length>=filtered.length;
     $('#v83EventMore').textContent=`Show more events (${Math.max(0,filtered.length-shown.length)} remaining)`;
@@ -366,42 +410,26 @@
   }
 
   function renderStoryHighlights() {
-    const stories = read(STORAGE.stories).filter(story => story.visibility === 'public' && story.status === 'published');
-    const examples = [
-      { id: 'demo-art-diary', title: 'My JUNO Art Diary', subtitle: 'A scrapbook of music, people and moments.', template: 'art', author: 'EVOKE sample', cover: image('photo-1516280440614-37939bbacd81', 500), demo: true },
-      { id: 'demo-gallery-night', title: 'The Night at the Gallery', subtitle: 'An evening told through a cinematic lens.', template: 'luxury', author: 'EVOKE sample', cover: image('photo-1518998053901-5348d3961a04', 500), demo: true }
-    ];
-    return [...stories.slice(0, 2), ...examples].slice(0, 3).map(story => `
-      <article class="story-highlight" data-story="${story.id}" tabindex="0" role="button">
-        <div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.18),transparent),url('${story.cover || (story.coverPhoto!==-1 && story.photos && story.photos[story.coverPhoto||0]) || ''}')"><span>${escapeHtml(collection(story.template).mast)}</span></div>
-        <div><h3>${escapeHtml(story.title)}</h3><p>${escapeHtml(story.subtitle || 'A story worth remembering.')}</p><div class="story-byline">${escapeHtml(story.author || 'EVOKE member')}</div></div>
-      </article>`).join('');
+    const stories=read(STORAGE.stories).slice(0,3);
+    return stories.length?stories.map(s=>storyCard(s)).join(''):'<p class="muted">Explore real public magazines in Community, or create your own story.</p>';
   }
 
   function renderEvent() {
     const event = getEvent(selectedEventId);
-    const reviews = read(STORAGE.reviews).filter(review => sameEvent(review.eventId,event) && review.visibility === 'public' && review.status !== 'draft');
-    const stories = read(STORAGE.stories).filter(story => sameEvent(story.eventId,event) && story.visibility === 'public' && story.status === 'published');
-    const avg = reviews.filter(r => r.rating).length ? (reviews.filter(r => r.rating).reduce((sum, r) => sum + r.rating, 0) / reviews.filter(r => r.rating).length).toFixed(1) : null;
     $('#view-event').innerHTML = `
       <div class="screen-header"><button class="back-button" data-nav="discover" aria-label="Back">←</button><div><h1>Event details</h1><p>Explore the event and its experiences</p></div></div>
       <div class="event-cover ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)}"><div class="event-cover-copy"><p class="eyebrow">${escapeHtml(event.category)} · ${escapeHtml(event.city)}</p><h1>${escapeHtml(event.title)}</h1></div></div>
       <div class="event-detail-meta"><span>◷ ${escapeHtml(eventDateText(event))}</span><span>⌖ ${escapeHtml(event.venue)}</span></div>
       <p class="event-description">${escapeHtml(event.description)}</p>
-      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'SAMPLE EVENT CONTENT · PROTOTYPE ONLY'))} · <span data-artwork-credit>${escapeHtml(artworkCredit(event))}</span></p>
+      <p class="tiny-note">${escapeHtml(event.source || (event.manual ? 'USER-ADDED · LOCAL ONLY' : 'ARCHIVED REFERENCE LISTING'))} · <span data-artwork-credit>${escapeHtml(artworkCredit(event))}</span></p>
       ${event.address?`<p class="tiny-note">${escapeHtml(event.address)} · ${escapeHtml(event.city)}</p>`:''}
       ${event.cancelled?'<p class="evoke-event-notice">Cancelled according to the source. Check the original listing.</p>':event.scheduleConflict?'<p class="evoke-event-notice">Source schedule differs from the saved listing. Confirm the date with the ticket provider.</p>':event.soldOut?'<p class="evoke-event-notice">Sold out according to the source. Check for changes.</p>':''}
       <div class="evoke-source-links">${httpsUrl(event.sourceUrl)?`<a href="${escapeHtml(event.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original event source ↗</a>`:''}${event.ticketUrl&&!event.cancelled?`<a class="button button-outline button-small" href="${escapeHtml(event.ticketUrl)}" target="_blank" rel="noopener noreferrer">Tickets / availability ↗</a>`:''}${event.manitobaMusicUrl?`<a href="${escapeHtml(event.manitobaMusicUrl)}" target="_blank" rel="noopener noreferrer">Manitoba Music listing ↗</a>`:''}${httpsUrl(event.officialListing?.url)&&event.officialListing.url!==event.sourceUrl?`<a href="${escapeHtml(event.officialListing.url)}" target="_blank" rel="noopener noreferrer">Official organizer listing ↗</a>`:''}</div>
       ${event.organizerId?`<section class="org-event-source"><p class="eyebrow">DIRECT FROM THE ORGANIZER</p><p>Reviewed listing${event.brief?' · creator opportunity available':''}. Confirm details and tickets with the organizer.</p><a class="button button-outline button-small" href="${escapeHtml(organizerHref({event:event.organizerEventId}))}">Organizer event & collaboration ↗</a></section>`:''}
       ${hasArtwork(event)&&!event.organizerId?`<section class="evoke-artwork-gallery"><div class="section-heading"><div><p class="eyebrow">FROM THE EVENT SOURCE</p><h2>Event artwork</h2></div></div><div class="evoke-artwork-grid">${event.artwork.map(a=>`<figure><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer"><img src="${escapeHtml(a.url)}" data-artwork-gallery-image referrerpolicy="no-referrer" alt="${escapeHtml(a.kind+' for '+event.title)}" loading="lazy"></a><figcaption><a href="${escapeHtml(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a> · <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">View full size ↗</a></figcaption></figure>`).join('')}</div></section>`:''}
-      <section class="journey-event"><p class="eyebrow">MAKE IT YOUR MEMORY</p><h2>Experience it. Tell your story.</h2><p>Save an event for later, or turn the moments you experienced into a living magazine.</p><div class="action-row"><button class="button" data-action="remember-event" data-event-id="${escapeHtml(event.id)}">Create my magazine →</button><button class="button button-outline" data-action="toggle-plan" data-event-id="${escapeHtml(event.id)}" aria-pressed="${isSaved(event.id)}">${isSaved(event.id)?'✓ Saved to my plans':'＋ Save event'}</button><button class="button button-outline" data-action="write-review" data-event-id="${escapeHtml(event.id)}">Write a review</button></div></section>
-      <section class="content-section"><div class="section-heading"><div><p class="eyebrow">THE COMMUNITY</p><h2>Attendee reviews</h2></div><span class="muted small">${reviews.length} ${reviews.length === 1 ? 'review' : 'reviews'}</span></div>
-        ${avg ? `<p class="muted small">${avg} average rating · Based on ${reviews.filter(r=>r.rating).length} rated reviews</p>` : ''}
-        <div class="review-list">${reviews.length ? reviews.map(review => reviewCard(review)).join('') : `<div class="review-empty"><h3>Be the first to share how it felt.</h3><p>Reviews help others know what to expect from an event.</p><button class="button button-outline button-small" data-action="write-review" data-event-id="${event.id}">Write the first review</button></div>`}</div>
-      </section>
-      <section class="content-section"><div class="section-heading"><div><p class="eyebrow">MORE THAN A REVIEW</p><h2>Attendee stories</h2></div><span class="muted small">${stories.length} ${stories.length === 1 ? 'story' : 'stories'}</span></div>
-        ${stories.length ? `<div class="story-list-grid">${stories.map(story => storyCard(story)).join('')}</div>` : `<div class="review-empty"><h3>This event is waiting for its first story.</h3><p>Create a personal diary or editorial-style magazine about your experience.</p><button class="button button-outline button-small" data-action="create-story" data-event-id="${event.id}">Create a story</button></div>`}
-      </section>`;
+      <section class="journey-event"><p class="eyebrow">MAKE IT YOUR MEMORY</p><h2>Experience it. Tell your story.</h2><p>Save an event for later, or turn the moments you experienced into a living magazine.</p><div class="action-row"><button class="button" data-action="remember-event" data-event-id="${escapeHtml(event.id)}">Create my magazine →</button><button class="button button-outline" data-action="toggle-plan" data-event-id="${escapeHtml(event.id)}" aria-pressed="${isSaved(event.id)}">${isSaved(event.id)?'✓ Saved to my plans':'＋ Save event'}</button>${reviewButton(event)}</div></section>
+      ${feelingPanel(event)}`;
+    void loadFeelingDetail(event);
   }
 
   function reviewCard(review) {
@@ -409,28 +437,30 @@
   }
 
   function storyCard(story) {
-    const cover = story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0]||'';
-    return `<article class="story-list-card" data-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${cover}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title)}</strong></div><h3>${escapeHtml(story.title)}</h3><p>By ${escapeHtml(story.author || 'EVOKE member')} · ${escapeHtml(collection(story.template).name)}</p></article>`;
+    const candidate=story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0]||'';const cover=portableImage(candidate)?candidate:'';
+    return `<article class="story-list-card" data-story="${escapeHtml(story.id)}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${cover}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title)}</strong></div><h3>${escapeHtml(story.title)}</h3><p>By ${escapeHtml(story.author || 'EVOKE member')} · ${escapeHtml(collection(story.template).name)}</p></article>`;
   }
 
-  function renderReviewForm() {
-    const event = getEvent(selectedEventId);
-    selectedRating = 0; selectedMoods = []; reviewPhotos = [];
+  function renderReviewForm(existing=null) {
+    const event = reviewEventOverride||getEvent(selectedEventId);
+    selectedRating = Math.max(0,Math.min(5,Number(existing?.rating)||0)); selectedMoods = [...(existing?.moods||[])].filter(x=>moodTags.includes(x)).slice(0,5); reviewPhotos = (existing?.photos||[]).filter(portableImage).slice(0,5);
     $('#view-review').innerHTML = `
-      <div class="screen-header"><button class="back-button" data-nav="event">←</button><div><h1>Write a review</h1><p>Share how the event felt</p></div></div>
+      <div class="screen-header"><button class="back-button" data-nav="${reviewEventOverride?'library':'event'}">←</button><div><h1>Write a review</h1><p>Share how the event felt</p></div></div>
       <form id="reviewForm" class="form-shell">
         <div class="form-card"><p class="eyebrow">YOUR EXPERIENCE</p><h2>${escapeHtml(event.title)}</h2><p class="form-hint">${escapeHtml(event.date)} · ${escapeHtml(event.city)}</p>
-          <div class="field"><span class="field-label">Overall rating <span class="muted">(optional)</span></span><div class="rating-row" id="ratingPicker" role="group" aria-label="Select a star rating">${[1,2,3,4,5].map(n=>`<button class="rating-star" type="button" data-rating="${n}" aria-label="${n} stars">★</button>`).join('')}</div><small class="muted" id="ratingLabel">No rating selected</small></div>
-          <div class="field"><span class="field-label">What did it feel like? <span class="muted">(choose up to 5)</span></span><div class="tag-picker" id="moodPicker">${moodTags.map(tag=>`<button type="button" class="tag-chip" data-mood="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('')}</div></div>
-          <div class="field"><label for="reviewTitle">Review title <span class="muted">(optional)</span></label><input id="reviewTitle" maxlength="70" placeholder="A night to remember"></div>
-          <div class="field"><label for="reviewText">Your review</label><textarea id="reviewText" required minlength="10" maxlength="2000" placeholder="What stood out? How was the atmosphere? What would you tell a friend?"></textarea><small class="counter"><span id="reviewCharCount">0</span>/2000</small></div>
+          <div class="field"><span class="field-label">Overall rating <span class="muted">(optional)</span></span><div class="rating-row" id="ratingPicker" role="group" aria-label="Select a star rating">${[1,2,3,4,5].map(n=>`<button class="rating-star ${n<=selectedRating?'active':''}" type="button" data-rating="${n}" aria-pressed="${n===selectedRating}" aria-label="${n} stars">★</button>`).join('')}</div><small class="muted" id="ratingLabel">${selectedRating?`${selectedRating} out of 5`:'No rating selected'}</small></div>
+          <div class="field"><span class="field-label">What did it feel like? <span class="muted">(choose up to 5)</span></span><div class="tag-picker" id="moodPicker">${moodTags.map(tag=>`<button type="button" class="tag-chip ${selectedMoods.includes(tag)?'selected':''}" aria-pressed="${selectedMoods.includes(tag)}" data-mood="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('')}</div></div>
+          <div class="field"><label for="reviewTitle">Review title <span class="muted">(optional)</span></label><input id="reviewTitle" maxlength="70" value="${escapeHtml(existing?.title||'')}" placeholder="A night to remember"></div>
+          <div class="field"><label for="reviewText">Your review (optional if you choose feelings)</label><textarea id="reviewText" maxlength="2000" placeholder="What stood out? How was the atmosphere? What would you tell a friend?">${escapeHtml(existing?.text||'')}</textarea><small class="counter"><span id="reviewCharCount">${(existing?.text||'').length}</span>/2000</small></div>
         </div>
-        <div class="form-card"><h2>Add photos</h2><p class="form-hint">Show the moments that made the event special. Up to 5 photos in this prototype.</p><label class="upload-zone"><span>＋</span><span><strong>Choose photos</strong><small>JPG, PNG or WEBP · Stored on this device</small></span><input id="reviewPhotoInput" type="file" accept="image/*" multiple></label><div id="reviewPhotoPreview" class="photo-preview-grid"></div></div>
-        <div class="form-card"><h2>Visibility</h2><p class="form-hint">Choose who can see this review.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="reviewVisibility" value="public" checked><span><strong>Public</strong><br>Visible on the event page</span></label><label class="radio-card"><input type="radio" name="reviewVisibility" value="private"><span><strong>Private</strong><br>Only saved on this device</span></label></div></div>
-        <div class="form-actions"><button class="button button-outline" type="button" data-action="save-review-draft">Save draft</button><button class="button" type="submit">Publish review</button></div>
+        <div class="form-card"><h2>Add photos</h2><p class="form-hint">Add up to five private reference photos. Review photos are never uploaded or shared in V8.4. Use a living magazine to share media.</p><label class="upload-zone"><span>＋</span><span><strong>Choose photos</strong><small>JPG, PNG or WEBP · Stored on this device</small></span><input id="reviewPhotoInput" type="file" accept="image/*" multiple></label><div id="reviewPhotoPreview" class="photo-preview-grid"></div></div>
+        <div class="form-card"><h2>Visibility</h2><p class="form-hint">Private is the default. Public reviews share only text, rating and selected feelings. The public byline is EVOKE attendee; your account email and photos are not exposed.</p><div class="radio-row"><label class="radio-card"><input type="radio" name="reviewVisibility" value="private" checked><span><strong>Private</strong><br>Saved on this device</span></label><label class="radio-card"><input type="radio" name="reviewVisibility" value="public" ${!cloudUser||event.manual?'disabled':''}><span><strong>Public</strong><br>Shared on the event page</span></label></div><p class="form-hint" id="v84ReviewStatus">${!cloudUser?'Sign in to share feedback.':event.manual?'Local events cannot receive shared reviews.':'Checking shared review availability…'}</p><label class="radio-card"><input type="checkbox" id="v84Consent"><span>I attended this event and agree to share my selected feelings, rating and text publicly. Attendance is self-reported.</span></label></div>
+        <div class="form-actions"><button class="button button-outline" type="button" data-action="save-review-draft">Save draft</button><button class="button" type="submit">Save / share review</button></div>
       </form>`;
     $('#reviewText').addEventListener('input', e => $('#reviewCharCount').textContent = e.target.value.length);
-    showView('review');
+    renderPhotoPreviews($('#reviewPhotoPreview'),reviewPhotos,'review');showView('review');
+    const publicInput=$('input[name="reviewVisibility"][value="public"]');publicInput.disabled=true;
+    const form=$('#reviewForm'),scope=cloudUid;if(cloudUser&&!event.manual&&!reviewEventOverride)feelingRPC('detail',{p_event:event.id}).then(d=>{if(!form.isConnected||scope!==cloudUid||currentView!=='review')return;const previous=reviewCloud;reviewCloud=d.mine||null;publicInput.disabled=!d.eligible||!!d.mine?.hidden;$('#v84ReviewStatus').textContent=!d.registered?'This listing is not registered for shared reviews. Save privately for now.':d.mine?.hidden?'Your review is moderated. Contact support.':d.eligible?(d.mine?(previous?.revision===d.mine.revision?'Your existing public review can be updated.':'An existing cloud review was found. Reopen it from My Stories before updating.'):'Ready to share a public review.'):'Shared reviews open after the registered event ends.';if(d.mine&&previous?.revision!==d.mine.revision){publicInput.disabled=true;reviewCloud=previous;}}).catch(()=>{if(form.isConnected)$('#v84ReviewStatus').textContent='Shared feedback unavailable. Private saving is still available.';});
   }
 
   function renderPhotoPreviews(target, photos, removeAction) {
@@ -607,7 +637,7 @@
     $('#view-story').innerHTML = `
       <div class="screen-header"><button class="back-button" data-nav="library">←</button><div><h1>Story Studio</h1><p>Make a living magazine from your experience.</p></div></div>
       <div class="form-shell">
-        <div class="step-caption"><span>YOUR STORY</span><span>Magazine editor · Saved on this device</span></div><div class="stepper"><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot active"></span><span class="step-dot"></span></div>
+        <div class="step-caption"><span>YOUR STORY</span><span>Save draft to keep your changes</span></div>
         ${composerCard()}
         <div class="form-card"><p class="eyebrow">01 · EVENT</p><h2>${escapeHtml(event.title)}</h2><p class="form-hint">${escapeHtml(event.date)} · ${escapeHtml(event.city)}</p><button class="button button-outline button-small" data-action="select-story-event">Choose another event</button></div>
         <div class="form-card"><p class="eyebrow">02 · THE STORY</p><h2>Give your story a title</h2>
@@ -617,7 +647,7 @@
           <div class="field"><label for="storyHighlight">A moment worth keeping</label><textarea id="storyHighlight" maxlength="700" placeholder="What moment do you keep thinking about?">${escapeHtml(storyDraft.highlight)}</textarea></div>
           <div class="field"><label for="storyClosing">Closing reflection</label><textarea id="storyClosing" maxlength="700" placeholder="What will you remember most?">${escapeHtml(storyDraft.closing)}</textarea></div>
         </div>
-        <div class="form-card"><p class="eyebrow">03 · PHOTOGRAPHS</p><h2>Bring your memories to life</h2><p class="form-hint">Choose up to 8 photos. Images are resized and saved locally in this prototype.</p><label class="upload-zone"><span>＋</span><span><strong>Add photographs</strong><small>Choose images from your device</small></span><input id="storyPhotoInput" type="file" accept="image/*" multiple></label><div id="storyPhotoPreview" class="photo-preview-grid"></div></div>
+        <div class="form-card"><p class="eyebrow">03 · PHOTOGRAPHS</p><h2>Bring your memories to life</h2><p class="form-hint">Choose up to 8 photos. Images are resized and saved on this device; cloud saving is optional.</p><label class="upload-zone"><span>＋</span><span><strong>Add photographs</strong><small>Choose images from your device</small></span><input id="storyPhotoInput" type="file" accept="image/*" multiple></label><div id="storyPhotoPreview" class="photo-preview-grid"></div></div>
         <div class="form-card"><p class="eyebrow">04 · MOTION</p><h2>Let the moment move</h2><p class="form-hint">Add up to 3 clips, each 30 seconds or less and up to 25 MB. MP4 (H.264) or WebM recommended. Videos play in your digital story and appear as stills in the PDF.</p><label class="upload-zone"><span>▶</span><span><strong>Add a short video</strong><small>From your phone or computer</small></span><input id="storyVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v,.mov,.mp4,.webm,.m4v"></label><div id="storyClipList" class="studio-clip-list"></div></div>
         <div class="form-card"><p class="eyebrow">05 · DESIGN</p><h2>Choose your visual style</h2><p class="form-hint">You can change the style later without rewriting your story.</p>
           <div class="template-choices v62-collections">${Object.entries(collections).map(([id,c])=>`<button type="button" class="template-choice ${storyDraft.template===id?'selected':''}" data-template="${id}" aria-pressed="${storyDraft.template===id}"><div class="template-swatch collection-${id}"><span class="swatch-kicker">EVOKE · ${escapeHtml(c.mast)}</span><strong class="v62-mini-title">${escapeHtml(c.cover)}</strong><i class="v62-mini-photo"></i><span class="swatch-kicker">VOL. 01 · YOUR STORY</span></div><strong>${escapeHtml(c.name)}</strong><small>${escapeHtml(c.subtitle)}</small></button>`).join('')}</div>
@@ -762,7 +792,8 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}${cloudLibraryPanel()}${publicationsPanel()}
       <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="create-menu">＋ New story</button></div>
       ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>Device draft · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="create-menu">Create your first story</button></div>`}
-      <section class="content-section"><div class="section-heading"><div><h2>Your reviews</h2><p class="muted small">${reviews.length} saved reviews</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard(review)).join('')}</div>` : `<div class="review-empty"><p>Your event reviews will appear here.</p></div>`}</section>`;
+      <section class="content-section"><div class="section-heading"><div><h2>Local reviews & drafts</h2><p class="muted small">${reviews.length} saved on this device</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard({...review,photos:(review.photos||[]).filter(portableImage)})+`<div class="action-row"><button class="button button-outline button-small" data-action="v84-edit-local" data-review-id="${escapeHtml(review.id)}">Edit local review</button><button class="text-button" data-action="v84-delete-local" data-review-id="${escapeHtml(review.id)}">Delete local copy</button></div>`).join('')}</div>` : `<div class="review-empty"><p>Your private review drafts and local copies will appear here.</p></div>`}</section>${cloudUser?`<section class="content-section"><h2>My shared reviews</h2><p class="form-hint">Public feedback is shared across devices. Local drafts and photos stay on this device.</p><div id="v84OwnReviews" aria-live="polite">Loading…</div></section>`:''}`;
+    void loadOwnReviews();
   }
 
   // V7.0 account library: explicit cloud snapshots, scoped local caches.
@@ -777,7 +808,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   function cloudUnlock(){cloudBusy=false;$('#cloudProgress')?.remove();$('.app-frame').inert=false;$('#modalRoot').inert=false;}
   function setCloudUser(user){
     const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
-    readinessSeq++;opsSeq++;opsRows=null;opsBusy=false;
+    readinessSeq++;opsSeq++;opsRows=null;opsBusy=false;resetFeelingAccount();
     clearCompose();clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
     for(const view of ['event','review','story','preview','library','profile'])$('#view-'+view).replaceChildren();
     cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;publicationRows=[];publicationLoaded=false;publicationError='';publishingStoryId='';
@@ -893,18 +924,21 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     catch(e){if(uid!==cloudUid)return;publicationError='Publishing is unavailable: '+(e?.message||'Check the V7.1 SQL migration.');}
     if(currentView==='library')renderLibrary();
   }
+  function hasPublishContent(s){return !!s&&(storyPhotos.length>0||(s.clips||[]).length>0||[s.intro,s.highlight,s.closing,...(s.chapters||[]).map(c=>c.text)].some(t=>typeof t==='string'&&t.trim().length>=10));}
   async function openPublishDialog(){
     if(!cloudUser||!cloudClient){toast('Sign in before publishing online.');return;}
     if(!storyDraft||!storyDraft.title.trim()){toast('Give your story a title first.');return;}
+    if(!hasPublishContent(storyDraft)){toast('Add personal writing, a photo or a video before publishing.');return;}
     if(!saveStory(false)||!cloudLock('Checking your published editions…'))return;
     const uid=cloudUid,id=storyDraft.id;
     try{await refreshPublications();if(uid!==cloudUid||storyDraft?.id!==id)return;if(publicationError){toast(publicationError);return;}
       publishingStoryId=id;const row=publicationRows.find(p=>p.story_id===id),active=Boolean(row?.active_version);
-      $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal pub-modal" role="dialog" aria-modal="true" aria-labelledby="pubTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">EVOKE · PUBLISH & SHARE</p><h2 id="pubTitle">${active?'Update online edition':'Publish your magazine'}</h2><p>${escapeHtml(storyDraft.title)}</p>${active?`<p class="pub-notice">Your ${escapeHtml(row.visibility)} edition is already online. Publishing again replaces its snapshot at the same link.</p>`:''}<form id="pubForm"><input type="hidden" name="expected" value="${escapeHtml(row?.active_version||'')}"><div class="field"><label>Public author name<input name="author" required maxlength="80" value="${escapeHtml(row?.author_name||((storyDraft.author&&storyDraft.author!=='You')?storyDraft.author:''))}" placeholder="Your name or pen name"></label></div><div class="field"><label>About the author (optional)<textarea name="bio" maxlength="300" placeholder="A few words about you">${escapeHtml(row?.author_bio||'')}</textarea></label></div><fieldset class="pub-visibility"><legend>Who can read this edition?</legend><label><input type="radio" name="visibility" value="unlisted" ${row?.visibility!=='public'?'checked':''}><span><strong>Unlisted</strong><small>Anyone with the link. Not shown in the gallery.</small></span></label><label><input type="radio" name="visibility" value="public" ${row?.visibility==='public'?'checked':''}><span><strong>Public</strong><small>Anyone can read it; listed in the community.</small></span></label></fieldset><p class="form-hint">Your draft stays private. The online edition contains your selected text, author details, event details, uploaded photos and videos. It uses additional cloud storage. Anyone who can read it can save or redistribute it.</p><label class="pub-consent"><input name="consent" type="checkbox" required><span>I have permission to publish the media and personal information in this edition, and I understand that shared copies cannot be recalled.</span></label><div class="modal-actions"><button class="button button-full" type="submit">${active?'Replace published edition':'Publish online'}</button><button type="button" class="button button-outline button-full" data-close-modal>Keep draft private</button></div></form></div></div>`;
+      $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal pub-modal" role="dialog" aria-modal="true" aria-labelledby="pubTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">EVOKE · PUBLISH & SHARE</p><h2 id="pubTitle">${active?'Update online edition':'Publish your magazine'}</h2><p>${escapeHtml(storyDraft.title)}</p>${active?`<p class="pub-notice">Your ${escapeHtml(row.visibility)} edition is already online. Publishing again replaces its snapshot at the same link.</p>`:''}<form id="pubForm"><input type="hidden" name="expected" value="${escapeHtml(row?.active_version||'')}"><div class="field"><label>Public author name<input name="author" required maxlength="80" value="${escapeHtml(row?.author_name||((storyDraft.author&&storyDraft.author!=='You')?storyDraft.author:''))}" placeholder="Your name or pen name"></label></div><div class="field"><label>About the author (optional)<textarea name="bio" maxlength="300" placeholder="A few words about you">${escapeHtml(row?.author_bio||'')}</textarea></label></div><fieldset class="pub-visibility"><legend>Who can read this edition?</legend><label><input type="radio" name="visibility" value="unlisted" ${row?.visibility!=='public'?'checked':''}><span><strong>Unlisted</strong><small>Anyone with the link. Not shown in the gallery.</small></span></label><label><input type="radio" name="visibility" value="public" ${row?.visibility==='public'?'checked':''}><span><strong>Public</strong><small>Anyone can read it; listed in the community and linked event when available.</small></span></label></fieldset><p class="form-hint">Your draft stays private. The online edition contains your selected text, author details, event details, uploaded photos and videos. Public event-based editions may be shown on their linked event page; unlisted editions are not. It uses additional cloud storage. Anyone who can read it can save or redistribute it.</p><label class="pub-consent"><input name="consent" type="checkbox" required><span>I have permission to publish the media and personal information in this edition, and I understand that shared copies cannot be recalled.</span></label><div class="modal-actions"><button class="button button-full" type="submit">${active?'Replace published edition':'Publish online'}</button><button type="button" class="button button-outline button-full" data-close-modal>Keep draft private</button></div></form></div></div>`;
     }finally{cloudUnlock();}
   }
   async function publishSubmit(form){
     if(!storyDraft||storyDraft.id!==publishingStoryId||!cloudUser||!cloudClient||!form.reportValidity())return;
+    if(!hasPublishContent(storyDraft)){toast('Add personal writing, a photo or a video before publishing.');return;}
     const fd=new FormData(form),opts={visibility:String(fd.get('visibility')),author:String(fd.get('author')||''),bio:String(fd.get('bio')||''),expectedVersion:String(fd.get('expected')||'')||null,consent:fd.get('consent')==='on'};
     const uid=cloudUid,story=JSON.parse(JSON.stringify(storyDraft));story.eventSnapshot ||= eventSnapshot(storyEvent(story));
     if(!cloudLock('Preparing your published edition…'))return;
@@ -947,12 +981,12 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Your event workspace</h2><p>Submit reviewed business profiles, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>${readinessPanel()}`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE guest'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved in this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Your event workspace</h2><p>Submit reviewed business profiles, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Private review drafts, review photos and plans remain local. Public review text, ratings and feelings are shared only after explicit consent. Magazines and media are uploaded to your private account only when explicitly saved. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>${readinessPanel()}`;
   }
 
   // V8.3: scoped storage diagnostics and operator-only workflow. No local role is authoritative.
   const mib=n=>(Math.max(0,Number(n)||0)/1048576).toFixed(2)+' MiB';
-  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V8.3 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
+  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V8.4 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
   function openReadinessGuide(){
     $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal v83-guide" role="dialog" aria-modal="true" aria-labelledby="v83GuideTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">START HERE</p><h2 id="v83GuideTitle">Your first living magazine.</h2><ol class="v83-guide-list"><li><strong>Discover</strong><p>Choose an event from the directory, or create a personal magazine independently.</p></li><li><strong>Create</strong><p>Add up to eight photos and three short clips. Compose automatically, then refine your design and writing.</p></li><li><strong>Save privately</strong><p>Save a device draft and, when signed in, choose Save to cloud to keep a private copy. Device drafts and reviews are not automatically synced.</p></li><li><strong>Publish deliberately</strong><p>Unlisted means anyone with the link can read; public editions appear in the community. Get consent to share other people's images and only use media you have permission to publish.</p></li><li><strong>Protect your memories</strong><p>Export an HTML magazine as an independent copy. Keep original media files. On shared devices, sign out and do not leave private copies in a browser other people can access.</p></li></ol><p class="form-hint">AI writing is optional: selected text goes to Groq only with consent. Reports are reviewed by the operator. Unpublishing cannot recall downloaded copies.</p><button class="button button-full" data-close-modal>Done</button></div></div>`;
   }
@@ -964,7 +998,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     if(!current())return;root.innerHTML=`<div class="v83-metric"><strong>Device storage</strong><span>${escapeHtml(device)}</span></div>`;
     if(!uid||!cloudClient){root.insertAdjacentHTML('beforeend','<p class="form-hint">Sign in for private cloud storage details.</p>');return;}
     try{const result=await cloudClient.rpc('evoke_readiness_v83');if(result.error||!result.data)throw Error('Cloud diagnostics are unavailable.');if(!current())return;const v=result.data;
-      root.insertAdjacentHTML('beforeend',`<div class="v83-storage-grid"><div class="v83-metric"><span>Private media</span><strong>${mib(v.private_bytes)}</strong><small>${Number(v.private_files)||0} stored objects</small></div><div class="v83-metric"><span>Published media</span><strong>${mib(v.published_bytes)}</strong><small>${Number(v.published_files)||0} stored objects</small></div></div><p class="form-hint">Includes staged and older objects belonging to your account where ownership can be determined. ${Number(v.unknown_sizes)||0} objects have unknown sizes. Published copies use additional storage.</p>${v.operator===true?'<button class="button" data-action="v83-ops">Open operator console</button>':''}`);
+      root.insertAdjacentHTML('beforeend',`<div class="v83-storage-grid"><div class="v83-metric"><span>Private media</span><strong>${mib(v.private_bytes)}</strong><small>${Number(v.private_files)||0} stored objects</small></div><div class="v83-metric"><span>Published media</span><strong>${mib(v.published_bytes)}</strong><small>${Number(v.published_files)||0} stored objects</small></div></div><p class="form-hint">Includes staged and older objects belonging to your account where ownership can be determined. ${Number(v.unknown_sizes)||0} objects have unknown sizes. Published copies use additional storage.</p>${v.operator===true?'<div class="cloud-actions"><button class="button" data-action="v83-ops">Open operator console</button><button class="button button-outline" data-action="v84-register">Register current event dates</button><button class="button button-outline" data-action="v84-queue">Review feedback reports</button></div><p class="form-hint">Register imported schedules after source review. Approved organizer events are eligible automatically.</p>':''}`);
     }catch{if(current())root.insertAdjacentHTML('beforeend','<p class="form-hint">Cloud diagnostics unavailable. Your magazines remain accessible through My Stories.</p>');}
   }
   const safeOpsImage=v=>typeof v==='string'&&v.length<=72000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';
@@ -990,11 +1024,11 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">What would you like to create?</h2><p>Choose a quick review, a magazine linked to an event, or your own personal experience.</p><div class="modal-actions"><button class="button button-full" data-action="choose-create-review">✎ &nbsp; Write a review</button><button class="button button-outline button-full" data-action="choose-create-story">▤ &nbsp; Create a story from an event</button><button class="button button-outline button-full" data-action="create-personal">✳ &nbsp; Create a personal magazine</button></div></div></div>`;
   }
 
-  function renderEventPicker(){const list=$('#v83PickerList'),q=($('#v83PickerSearch')?.value||'').trim().toLowerCase();if(!list)return;const results=visibleEvents().filter(e=>[e.title,e.venue,e.city,e.category,e.date].join(' ').toLowerCase().includes(q));
+  function renderEventPicker(){const list=$('#v83PickerList'),q=($('#v83PickerSearch')?.value||'').trim().toLowerCase();if(!list)return;const results=visibleEvents().filter(e=>($('#modalRoot').dataset.next!=='review'||reviewEnded(e))&&[e.title,e.venue,e.city,e.category,e.date].join(' ').toLowerCase().includes(q));
     list.innerHTML=results.slice(0,pickerLimit).map(e=>`<button class="button button-outline button-full v83-picker-item" data-pick-event="${escapeHtml(e.id)}"><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml([eventDateText(e),e.venue,e.city,e.isDemo?'Sample listing':''].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p>No events match this search.</p>';
     $('#v83PickerCount').textContent=`${Math.min(pickerLimit,results.length)} of ${results.length} events`;$('#v83PickerMore').hidden=pickerLimit>=results.length;
   }
-  function openEventPicker(){pickerLimit=EVENT_PAGE;$('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="v83PickerTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">SELECT AN EVENT</p><h2 id="v83PickerTitle">Where did it happen?</h2><label class="field">Search all event dates<input type="search" id="v83PickerSearch" placeholder="Name, city, venue or date" autocomplete="off"></label><p class="form-hint" id="v83PickerCount" role="status"></p><div class="modal-actions" id="v83PickerList"></div><button class="button button-outline button-full" id="v83PickerMore" data-action="v83-picker-more">Show more events</button></div></div>`;renderEventPicker();$('#v83PickerSearch').focus();}
+  function openEventPicker(){pickerLimit=EVENT_PAGE;$('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="v83PickerTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">SELECT AN EVENT</p><h2 id="v83PickerTitle">${$('#modalRoot').dataset.next==='review'?'Choose an event that has ended':'Where did it happen?'}</h2><label class="field">Search all event dates<input type="search" id="v83PickerSearch" placeholder="Name, city, venue or date" autocomplete="off"></label><p class="form-hint" id="v83PickerCount" role="status"></p><div class="modal-actions" id="v83PickerList"></div><button class="button button-outline button-full" id="v83PickerMore" data-action="v83-picker-more">Show more events</button></div></div>`;renderEventPicker();$('#v83PickerSearch').focus();}
 
   function openSuggestEvent() {
     $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="addEventTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><h2 id="addEventTitle">Add an event</h2><p>Save a missing event to this device and start reviewing or creating stories.</p><form id="manualEventForm"><div class="field"><label for="suggestName">Event name *</label><input id="suggestName" required maxlength="150"></div><div class="field"><label for="suggestCity">City *</label><input id="suggestCity" required maxlength="100" value="Winnipeg, Manitoba"></div><div class="field"><label for="eventDate">Start date *</label><input id="eventDate" type="date" required></div><div class="field"><label for="eventEnd">End date (optional)</label><input id="eventEnd" type="date"></div><div class="field"><label for="eventVenue">Venue</label><input id="eventVenue" maxlength="150"></div><div class="field"><label for="eventCategory">Category</label><select id="eventCategory">${['Music','Comedy','Art','Film','Festival','Community','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2000"></textarea></div><div class="field"><label for="eventUrl">Official website (optional)</label><input id="eventUrl" type="url" placeholder="https://"></div><div class="modal-actions"><button type="submit" class="button button-full">Add event</button></div></form></div></div>`;
@@ -1018,19 +1052,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   function closeModal() { if(exportBusy||opsBusy)return; opsSeq++;opsRows=null; clearVisual(); invalidateAI(); composeRun++;composePending=null;preparedMagazine=null; $('#modalRoot').innerHTML = ''; }
 
-  async function onReviewSubmit(form) {
-    const text = $('#reviewText').value.trim();
-    if (text.length < 10) { toast('Please add a little more about your experience.'); $('#reviewText').focus(); return; }
-    const review = {
-      id: `review-${Date.now()}`, eventId: selectedEventId, author: 'You', title: $('#reviewTitle').value.trim(),
-      rating: selectedRating, moods: [...selectedMoods], text,
-      visibility: $('input[name="reviewVisibility"]:checked').value, photos: [...reviewPhotos], status: 'published', createdAt: new Date().toISOString()
-    };
-    const reviews = read(STORAGE.reviews); reviews.unshift(review);
-    if (!write(STORAGE.reviews, reviews)) return;
-    toast(review.visibility === 'public' ? 'Your review is published on this device.' : 'Your private review was saved.');
-    renderEvent(); showView('event');
-  }
+  async function onReviewSubmit(form) { await submitFeeling(form); }
 
   async function handleFileInput(input, target, current, maxCount, removeTarget, renderNow=true) {
     const remaining = maxCount - current.length;
@@ -1049,11 +1071,10 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     return current;
   }
 
-  function startReview(id) { selectedEventId = id || selectedEventId; renderReviewForm(); }
 
   function navigate(name) {
     if(videoBusy||photoBusy){toast('Media is still being prepared.');return;}
-    if (name === 'event') { renderEvent(); showView('event'); }
+    if (name === 'event') { showView('event');renderEvent(); }
     else if (name === 'library') { renderLibrary(); showView('library'); if(cloudUser&&!cloudBusy){if(!cloudLoaded)refreshCloudRows();if(!publicationLoaded)refreshPublications();} }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
     else if (name === 'story') { renderStoryCreator(); showView('story'); }
@@ -1062,7 +1083,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   document.addEventListener('click', async event => {
     if(publicRoute){const share=event.target.closest('[data-public-share]');if(share)await shareLink(share.dataset.publicShare,true);return;}
-    if(cloudBusy||cloudStarting||opsBusy)return;
+    if(cloudBusy||cloudStarting||opsBusy||reviewBusy||reviewPhotoBusy)return;
     const nav = event.target.closest('[data-nav]');
     if (nav) { navigate(nav.dataset.nav); return; }
     const eventTarget = event.target.closest('[data-event]');
@@ -1071,6 +1092,16 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     if (action) {
       switch (action) {
         case 'create-menu': openCreateMenu(); break;
+        case 'v84-mood': {feelingFilter=event.target.closest('[data-feeling]').dataset.feeling;feelingSummary={};$$('[data-feeling]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.feeling===feelingFilter)));renderDiscover();void loadMoodSummary();break;}
+        case 'v84-edit-cloud': if(feelingDetail?.mine)startReview(selectedEventId,null,feelingDetail.mine);break;
+        case 'v84-edit-local': {const id=event.target.closest('[data-review-id]').dataset.reviewId,r=read(STORAGE.reviews).find(x=>x.id===id);if(r)startReview(r.eventId,r);break;}
+        case 'v84-delete-local': {const id=event.target.closest('[data-review-id]').dataset.reviewId;if(confirm('Delete this local copy only? Public feedback is unaffected.')){write(STORAGE.reviews,read(STORAGE.reviews).filter(r=>r.id!==id));renderLibrary();}break;}
+        case 'v84-open-own': {const id=event.target.closest('[data-review-id]').dataset.reviewId,r=$('#v84OwnReviews')?._rows?.find(x=>x.id===id);if(r)startReview(r.event_id,null,r);break;}
+        case 'v84-withdraw': await withdrawFeeling(event.target.closest('[data-review-id]'));break;
+        case 'v84-report': await reportFeeling(event.target.closest('[data-review-id]'));break;
+        case 'v84-register': await registerFeelingEvents();break;
+        case 'v84-queue': await openFeelingQueue();break;
+        case 'v84-moderate': await moderateFeeling(event.target.closest('[data-review-id]'));break;
         case 'v83-event-more': discoverLimit+=EVENT_PAGE;renderDiscover();break;
         case 'v83-picker-more': pickerLimit+=EVENT_PAGE;renderEventPicker();break;
         case 'v83-guide': openReadinessGuide();break;
@@ -1110,22 +1141,17 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
         case 'native-share-magazine': await nativeShareMagazine();break;
         case 'write-review': startReview(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
         case 'create-story': startStory(event.target.closest('[data-event-id]')?.dataset.eventId || selectedEventId); break;
-        case 'choose-create-review': closeModal(); openEventPicker(); $('#modalRoot').dataset.next = 'review'; break;
-        case 'choose-create-story': closeModal(); clearCompose();storyDraft=null;storyPhotos=[];openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
-        case 'select-story-event': openEventPicker(); $('#modalRoot').dataset.next = 'story'; break;
+        case 'choose-create-review': closeModal(); $('#modalRoot').dataset.next = 'review';openEventPicker();break;
+        case 'choose-create-story': closeModal(); clearCompose();storyDraft=null;storyPhotos=[];$('#modalRoot').dataset.next='story';openEventPicker();break;
+        case 'select-story-event': $('#modalRoot').dataset.next='story';openEventPicker();break;
         case 'suggest-event': openSuggestEvent(); break;
         case 'save-event-suggestion': {
           const name = $('#suggestName')?.value.trim(); const city = $('#suggestCity')?.value.trim();
           if (!name) { toast('Please enter an event name.'); break; }
           const suggestions = read('evoke.eventSuggestions.v1'); suggestions.unshift({ name, city, createdAt: new Date().toISOString() });
-          write('evoke.eventSuggestions.v1', suggestions); closeModal(); toast('Suggestion saved locally for this prototype.'); break;
+          write('evoke.eventSuggestions.v1', suggestions); closeModal(); toast('Suggestion saved on this device.'); break;
         }
-        case 'save-review-draft': {
-          const draft = { id: `review-${Date.now()}`, eventId: selectedEventId, author: 'You', title: $('#reviewTitle')?.value.trim() || '', rating: selectedRating, moods: [...selectedMoods], text: $('#reviewText')?.value.trim() || '', visibility: 'private', photos: [...reviewPhotos], status: 'draft', createdAt: new Date().toISOString() };
-          const reviews = read(STORAGE.reviews); reviews.unshift(draft);
-          if (write(STORAGE.reviews, reviews)) { toast('Review draft saved on this device.'); renderLibrary(); showView('library'); }
-          break;
-        }
+        case 'save-review-draft': draftReview();break;
         case 'reset-page-design': delete storyDraft.pageDesign[selectedDesignPage];renderPageDesigner();break;
         case 'add-chapter': if(storyDraft.chapters.length>=8){toast('You can add up to eight extra pages.');break;} storyDraft.chapters.push({uid:pageId(),title:'',text:'',layout:'split',photo:storyPhotos.length?0:-1});renderChapters();renderPageDesigner();break;
         case 'save-story': if(videoBusy||photoBusy){toast('Media is still being prepared.');break;} saveStory(); break;
@@ -1142,9 +1168,9 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
         }
         case 'export-pdf': window.print(); break;
         case 'publish-story': {
-          storyDraft.status = storyDraft.visibility === 'public' ? 'published' : 'draft';
+          storyDraft.status = 'draft';
           if (!saveStory(false)) break;
-          toast(storyDraft.visibility === 'public' ? 'Story published locally in this prototype.' : 'Story saved privately on this device.');
+          toast('Story saved on this device. Use Publish online to share it.');
           renderLibrary(); showView('library'); break;
         }
         case 'edit-profile': navigate('profile');break;
@@ -1188,7 +1214,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     const rating = event.target.closest('[data-rating]');
     if (rating) {
       selectedRating = Number(rating.dataset.rating);
-      $$('.rating-star').forEach(node => node.classList.toggle('active', Number(node.dataset.rating) <= selectedRating));
+      $$('.rating-star').forEach(node=>{node.classList.toggle('active',Number(node.dataset.rating)<=selectedRating);node.setAttribute('aria-pressed',String(Number(node.dataset.rating)===selectedRating));});
       $('#ratingLabel').textContent = `${selectedRating} out of 5`;
       return;
     }
@@ -1198,7 +1224,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
       if (selectedMoods.includes(value)) selectedMoods = selectedMoods.filter(item => item !== value);
       else if (selectedMoods.length < 5) selectedMoods.push(value);
       else { toast('Choose up to 5 feeling tags.'); return; }
-      $$('.tag-chip').forEach(node => node.classList.toggle('selected', selectedMoods.includes(node.dataset.mood)));
+      $$('.tag-chip').forEach(node=>{node.classList.toggle('selected',selectedMoods.includes(node.dataset.mood));node.setAttribute('aria-pressed',String(selectedMoods.includes(node.dataset.mood)));});
       return;
     }
     const remove = event.target.closest('[data-remove-photo]');
@@ -1265,7 +1291,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   document.addEventListener('change', async event => {
     if(event.target.dataset.v82!==undefined){visualInput(event.target);return;}
-    if (event.target.id === 'reviewPhotoInput') {const scope=cloudUid,photos=await handleFileInput(event.target, $('#reviewPhotoPreview'), [...reviewPhotos], 5, 'review');if(scope===cloudUid)reviewPhotos=photos;}
+    if (event.target.id === 'reviewPhotoInput') {if(reviewPhotoBusy)return;const scope=cloudUid,input=event.target,ref=reviewPhotos;reviewPhotoBusy=true;input.disabled=true;try{const photos=await handleFileInput(input,null,[...ref],5,'review',false);if(scope===cloudUid&&reviewPhotos===ref&&input.isConnected){reviewPhotos=photos;renderPhotoPreviews($('#reviewPhotoPreview'),photos,'review');}}finally{reviewPhotoBusy=false;input.disabled=false;}}
     if (event.target.id === 'storyPhotoInput') {if(photoBusy||!storyDraft)return;const scope=cloudUid,draft=storyDraft,input=event.target;photoBusy=true;input.disabled=true;try{const photos=await handleFileInput(input, null, [...storyPhotos], 8, 'story',false);if(scope!==cloudUid||draft!==storyDraft)return;storyPhotos=photos;if(storyDraft.coverPhoto===-1&&storyPhotos.length)storyDraft.coverPhoto=0;renderPhotoPreviews($('#storyPhotoPreview'),storyPhotos,'story');renderChapters();renderPageDesigner();renderComposeCounts();}finally{photoBusy=false;input.disabled=false;}}
     if (event.target.id === 'storyVideoInput') await addStoryVideo(event.target);
     const t=event.target;if(storyDraft&&t.dataset.chapterField!==undefined){const c=storyDraft.chapters[Number(t.dataset.chapter)];if(c)c[t.dataset.chapterField]=t.dataset.chapterField==='photo'?Number(t.value):t.value;if(['title','text'].includes(t.dataset.chapterField))updatePageDesignerPreview();else renderPageDesigner();}
@@ -1316,6 +1342,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   // Initial data, event list, and view. Add V5.1 controls without replacing index.html.
   const comedyChip=document.createElement('button');comedyChip.className='filter-chip';comedyChip.dataset.category='Comedy';comedyChip.textContent='Comedy';
   $('#categoryFilters').insertBefore(comedyChip,$('#categoryFilters [data-category="Film"]'));
+  $('#categoryFilters').insertAdjacentHTML('beforebegin',`<section class="v84-discovery"><p class="eyebrow">DISCOVER BY FEELING</p><h2>How do you want to <em>feel</em>?</h2><div class="chip-row" role="group" aria-label="Feeling filters">${['',...feelingOptions].map(m=>`<button class="filter-chip v84-feeling-chip" data-action="v84-mood" data-feeling="${escapeHtml(m)}" aria-pressed="${!m}">${escapeHtml(m||'Any feeling')}</button>`).join('')}</div><p class="form-hint">Suggestions use listing descriptions. Past events use real feedback when five or more people have selected feelings.</p></section>`);
   const browseTools=document.createElement('div');browseTools.className='browse-tools';
   browseTools.innerHTML=`<label>Dates<select id="dateFilter"><option value="upcoming">Upcoming</option><option value="all">All dates</option><option value="past">Past events</option></select></label><label>Sort<select id="artworkSort"><option value="date">By date</option><option value="artwork">Artwork first</option></select></label>`;
   $('#syncStatus').after(browseTools);
