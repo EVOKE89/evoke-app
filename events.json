@@ -1429,58 +1429,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-12",
-      "startDate": "2026-12-12",
-      "startTime": "09:15",
-      "startsAt": "2026-12-12T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "mbmusic-113603-2026-12-12",
       "title": "Winter Concert: The Regimental Band of The Royal Winnipeg Rifles, Elmwood High School, The Pipes & Drums of the Queen's Own Cameron Highlanders of Canada",
       "shortTitle": "Winter Concert: The Regimental Band of The Royal Winnipeg Rifles, Elmwood High School, The Pipes & Drums of the Queen's Own Cameron Highlanders of Canada",
@@ -1794,6 +1742,58 @@
           "kind": "event thumbnail",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/the-stray-horns-play-ellas-swingin-christmas-2/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-13",
+      "startDate": "2026-12-13",
+      "startTime": "09:15",
+      "startsAt": "2026-12-13T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
         }
       ],
       "imageSource": "Showpass"
@@ -11325,18 +11325,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-12T20:54:46Z",
+  "lastSuccess": "2026-12-12T22:08:19Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-12T20:54:46Z",
-      "lastAttempt": "2026-12-12T20:54:46Z",
+      "lastSuccess": "2026-12-12T22:08:19Z",
+      "lastAttempt": "2026-12-12T22:08:19Z",
       "status": "partial",
       "records": 252,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-12T20:54:46Z",
-      "lastAttempt": "2026-12-12T20:54:46Z",
+      "lastSuccess": "2026-12-12T22:08:19Z",
+      "lastAttempt": "2026-12-12T22:08:19Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 127,
@@ -11348,7 +11348,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-12T20:54:46Z",
+  "lastAttempt": "2026-12-12T22:08:19Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11363,5 +11363,5 @@
       "Showpass": 95
     }
   },
-  "artworkSearchCursor": "2027-04-05/mbmusic-113020-2027-04-05"
+  "artworkSearchCursor": "2027-04-16/mbmusic-113687-2027-04-16"
 }
