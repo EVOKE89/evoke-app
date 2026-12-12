@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v8.2-visual-studio';
+const CACHE_NAME = 'evoke-shell-v8.3-readiness';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -36,31 +36,28 @@ const APP_SHELL = [
   'assets/evoke-maskable-512.png'
 ].map(path => new URL(path, BASE_URL).toString());
 
-self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
-  self.skipWaiting();
+// Cache only the known static shell, not arbitrary URLs, query strings, media or API responses.
+const SHELL_SET = new Set(APP_SHELL);
+const INDEX = new URL('index.html',BASE_URL).href;
+const ROOT = BASE_URL.href;
+self.addEventListener('install',event=>{
+  // Fail atomically if the deployed shell is incomplete. Existing worker stays active.
+  event.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(APP_SHELL.map(url=>new Request(url,{cache:'reload'})))));
+  // A waiting update must not interrupt someone's unsaved edits.
 });
-
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys => Promise.all(
-      keys.filter(key => key.startsWith("evoke-shell-") && key !== CACHE_NAME).map(key => caches.delete(key))
-    ))
-  );
-  self.clients.claim();
+self.addEventListener('message',event=>{
+  if(event.data?.type==='EVOKE_ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting());
 });
-
-self.addEventListener('fetch', event => {
-  const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
-  if (new URL(request.url).pathname.endsWith('/events.json')) return;
-  event.respondWith(
-    fetch(request).then(response => {
-      if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-      }
-      return response;
-    }).catch(() => caches.match(request).then(cached => cached || Response.error()))
-  );
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith('evoke-shell-')&&k!==CACHE_NAME).map(k=>caches.delete(k)));await self.clients.claim();})());
+});
+self.addEventListener('fetch',event=>{
+  const r=event.request,u=new URL(r.url);
+  if(r.method!=='GET'||u.origin!==BASE_URL.origin||r.headers.has('authorization'))return;
+  if(r.mode==='navigate'&&(u.pathname===BASE_URL.pathname||u.pathname===new URL(INDEX).pathname)){
+    // Query parameters still reach the page via location; never use them as cache keys.
+    event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(INDEX)).then(x=>x||fetch(r)));return;
+  }
+  if(u.search||u.hash||!SHELL_SET.has(u.href))return;
+  event.respondWith(caches.open(CACHE_NAME).then(c=>c.match(u.href)).then(x=>x||fetch(r)));
 });

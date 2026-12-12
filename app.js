@@ -1,4 +1,4 @@
-/* EVOKE V8.2 - professional visual direction, local motion trimming and V8.1 Writing Desk. */
+/* EVOKE V8.3 - readiness, bounded browsing, account storage and operator tools. */
 (() => {
   'use strict';
 
@@ -171,6 +171,8 @@
   let dateFilter = 'upcoming';
   let artworkFirst = false;
   let searchQuery = '';
+  const EVENT_PAGE=24; let discoverLimit=EVENT_PAGE, discoverFilterKey='', pickerLimit=EVENT_PAGE;
+  let readinessSeq=0,opsSeq=0, opsRows=null, opsBusy=false;
   let selectedRating = 0;
   let selectedMoods = [];
   let reviewPhotos = [];
@@ -347,12 +349,17 @@
       const day=dateFilter==='past'?db.localeCompare(da):da.localeCompare(db);
       return (artworkFirst?art:0)||day||art||String(a.startTime||'99:99').localeCompare(String(b.startTime||'99:99'))||a.title.localeCompare(b.title);
     });
-    $('#eventCount').textContent = `${filtered.length} ${filtered.length === 1 ? 'event' : 'events'}`;
-    $('#eventGrid').innerHTML = filtered.map(event => `
+    const filterKey=JSON.stringify([activeCategory,dateFilter,artworkFirst,searchQuery]);
+    if(filterKey!==discoverFilterKey){discoverFilterKey=filterKey;discoverLimit=EVENT_PAGE;}
+    const shown=filtered.slice(0,discoverLimit);
+    $('#eventCount').textContent = `${shown.length} of ${filtered.length} events`;
+    $('#eventGrid').innerHTML = shown.map(event => `
       <article class="event-card" data-event="${escapeHtml(event.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(event.title)}">
         <div class="event-art ${hasArtwork(event)?'has-event-artwork':''}"><img referrerpolicy="no-referrer" src="${escapeHtml(event.image)}" data-alternates="${escapeHtml(JSON.stringify((event.artwork||[]).slice(1).map(a=>a.url)))}" data-fallback="${fallbackCover(event)}" alt="${escapeHtml(event.title)} event cover" loading="lazy"></div>
         <div class="event-info"><div class="event-card-kicker"><span>${escapeHtml(event.category)}</span>${event.cancelled?'<span class="event-state">Cancelled</span>':event.soldOut?'<span class="event-state">Sold out</span>':''}</div><h3 title="${escapeHtml(event.title)}">${escapeHtml(event.title)}</h3><p class="event-card-date">${escapeHtml(eventDateText(event))}</p><p class="event-card-venue" title="${escapeHtml(event.venue)}">${escapeHtml(event.venue)}</p><p class="event-card-city">${escapeHtml(event.city)}</p><div class="event-card-bottom"><span data-artwork-credit>${escapeHtml(hasArtwork(event)?artworkCredit(event):event.organizerId?'Reviewed organizer listing':event.manual?'Added locally':'Illustrative cover')}</span><span class="event-open-label">View event ↗</span></div></div>
       </article>`).join('');
+    $('#v83EventMore').hidden=shown.length>=filtered.length;
+    $('#v83EventMore').textContent=`Show more events (${Math.max(0,filtered.length-shown.length)} remaining)`;
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
     $('#discoverStories').innerHTML = renderStoryHighlights();
@@ -431,26 +438,19 @@
   }
 
   async function compressImage(file, maxEdge = 1200) {
-    if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('This image could not be read.'));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('This image format is not supported.'));
-        img.onload = () => {
-          const scale = Math.min(1, maxEdge / Math.max(img.width, img.height));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          resolve(canvas.toDataURL('image/jpeg', .72));
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
+    if (!file?.type?.startsWith('image/') || !file.size) throw new Error('Please choose a valid image file.');
+    if(file.size>25*1024*1024)throw new Error('Photograph exceeds 25 MiB. Resize the source image before adding it.');
+    const url=URL.createObjectURL(file);
+    try{
+      const img=new Image();
+      await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Image decoding timed out.')),15000);img.onload=()=>{clearTimeout(timeout);resolve();};img.onerror=()=>{clearTimeout(timeout);reject(Error('This image format is not supported.'));};img.src=url;});
+      if(!img.naturalWidth||!img.naturalHeight||img.naturalWidth*img.naturalHeight>50000000)throw Error('Image dimensions exceed the 50 megapixel pilot limit. Resize the source image.');
+      const scale=Math.min(1,maxEdge/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+      const result=canvas.toDataURL('image/jpeg',.72);canvas.width=canvas.height=1;
+      if(!result.startsWith('data:image/jpeg;base64,'))throw Error('Image compression failed.');return result;
+    }finally{URL.revokeObjectURL(url);}
   }
 
   // V8.0: an entirely local editorial proposal. No upload, save or publication is implicit.
@@ -760,8 +760,8 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     const stories = read(STORAGE.stories);
     const reviews = read(STORAGE.reviews);
     $('#view-library').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR PERSONAL COLLECTION</p><h1>My Stories</h1><p>Plan your experiences, then turn them into magazines.</p></div></div>${renderPlans()}${cloudLibraryPanel()}${publicationsPanel()}
-      <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="choose-create-story">＋ New story</button></div>
-      ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>Device draft · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="choose-create-story">Create your first story</button></div>`}
+      <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="create-menu">＋ New story</button></div>
+      ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>Device draft · ${escapeHtml(collection(story.template).name)}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="create-menu">Create your first story</button></div>`}
       <section class="content-section"><div class="section-heading"><div><h2>Your reviews</h2><p class="muted small">${reviews.length} saved reviews</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard(review)).join('')}</div>` : `<div class="review-empty"><p>Your event reviews will appear here.</p></div>`}</section>`;
   }
 
@@ -777,6 +777,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   function cloudUnlock(){cloudBusy=false;$('#cloudProgress')?.remove();$('.app-frame').inert=false;$('#modalRoot').inert=false;}
   function setCloudUser(user){
     const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
+    readinessSeq++;opsSeq++;opsRows=null;opsBusy=false;
     clearCompose();clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
     for(const view of ['event','review','story','preview','library','profile'])$('#view-'+view).replaceChildren();
     cloudUid=next;cloudUser=user||null;cloudRows=[];cloudLoaded=false;publicationRows=[];publicationLoaded=false;publicationError='';publishingStoryId='';
@@ -946,16 +947,54 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   function renderProfile() {
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
-    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Your event workspace</h2><p>Submit reviewed business profiles, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>`;
+    $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE Explorer'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved on this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Your event workspace</h2><p>Submit reviewed business profiles, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'workspace'}))}">Organizer workspace ↗</a></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Drafts, reviews and plans remain local. Only explicitly saved magazines and their media are uploaded to your private account. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>${readinessPanel()}`;
   }
 
+  // V8.3: scoped storage diagnostics and operator-only workflow. No local role is authoritative.
+  const mib=n=>(Math.max(0,Number(n)||0)/1048576).toFixed(2)+' MiB';
+  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V8.3 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
+  function openReadinessGuide(){
+    $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal v83-guide" role="dialog" aria-modal="true" aria-labelledby="v83GuideTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">START HERE</p><h2 id="v83GuideTitle">Your first living magazine.</h2><ol class="v83-guide-list"><li><strong>Discover</strong><p>Choose an event from the directory, or create a personal magazine independently.</p></li><li><strong>Create</strong><p>Add up to eight photos and three short clips. Compose automatically, then refine your design and writing.</p></li><li><strong>Save privately</strong><p>Save a device draft and, when signed in, choose Save to cloud to keep a private copy. Device drafts and reviews are not automatically synced.</p></li><li><strong>Publish deliberately</strong><p>Unlisted means anyone with the link can read; public editions appear in the community. Get consent to share other people's images and only use media you have permission to publish.</p></li><li><strong>Protect your memories</strong><p>Export an HTML magazine as an independent copy. Keep original media files. On shared devices, sign out and do not leave private copies in a browser other people can access.</p></li></ol><p class="form-hint">AI writing is optional: selected text goes to Groq only with consent. Reports are reviewed by the operator. Unpublishing cannot recall downloaded copies.</p><button class="button button-full" data-close-modal>Done</button></div></div>`;
+  }
+  async function readinessStorage(){const root=$('#v83Storage');if(!root)return;const uid=cloudUid,seq=++readinessSeq;
+    root.innerHTML='<p class="form-hint">Checking storage…</p>';
+    let device='Browser estimate unavailable.';
+    try{const x=await navigator.storage?.estimate?.();if(Number.isFinite(x?.usage)&&Number.isFinite(x?.quota))device=`${mib(x.usage)} used of ${mib(x.quota)} estimated origin quota (all accounts, not just EVOKE stories).`;}catch{}
+    const current=()=>seq===readinessSeq&&uid===cloudUid&&root.isConnected;
+    if(!current())return;root.innerHTML=`<div class="v83-metric"><strong>Device storage</strong><span>${escapeHtml(device)}</span></div>`;
+    if(!uid||!cloudClient){root.insertAdjacentHTML('beforeend','<p class="form-hint">Sign in for private cloud storage details.</p>');return;}
+    try{const result=await cloudClient.rpc('evoke_readiness_v83');if(result.error||!result.data)throw Error('Cloud diagnostics are unavailable.');if(!current())return;const v=result.data;
+      root.insertAdjacentHTML('beforeend',`<div class="v83-storage-grid"><div class="v83-metric"><span>Private media</span><strong>${mib(v.private_bytes)}</strong><small>${Number(v.private_files)||0} stored objects</small></div><div class="v83-metric"><span>Published media</span><strong>${mib(v.published_bytes)}</strong><small>${Number(v.published_files)||0} stored objects</small></div></div><p class="form-hint">Includes staged and older objects belonging to your account where ownership can be determined. ${Number(v.unknown_sizes)||0} objects have unknown sizes. Published copies use additional storage.</p>${v.operator===true?'<button class="button" data-action="v83-ops">Open operator console</button>':''}`);
+    }catch{if(current())root.insertAdjacentHTML('beforeend','<p class="form-hint">Cloud diagnostics unavailable. Your magazines remain accessible through My Stories.</p>');}
+  }
+  const safeOpsImage=v=>typeof v==='string'&&v.length<=72000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(v)?v:'';
+  function opsCards(kind,rows){return rows.map((r,i)=>{
+    const text=kind==='report'?[r.reason,r.details,r.comment_snapshot,r.visibility]:kind==='profile'?[r.kind,r.city,r.bio,r.website]:[r.organizer_name,r.organizer_status,r.city,r.venue,r.starts,r.ends,r.description,r.source_url,r.ticket_url,r.brief];
+    const image=safeOpsImage(kind==='profile'?r.logo:r.poster);
+    const actions=kind==='report'?[['dismiss','Dismiss report'],...(r.comment_id?[['remove_comment','Remove comment']]:[]),['suspend','Suspend edition']]:[['approve','Approve'],['reject','Reject']];
+    return `<article class="v83-review"><h3>${escapeHtml(r.title||r.name||'Reported edition')}</h3><p class="tiny-note">${escapeHtml(r.id)} · ${escapeHtml(r.updated_at||r.created_at||'')}</p>${image?`<img class="v83-review-art" src="${image}" alt="Submitted artwork" loading="lazy">`:''}<div class="v83-review-details">${text.filter(Boolean).map(t=>`<p>${escapeHtml(t)}</p>`).join('')}</div><label>Review note (required)<textarea maxlength="500" rows="2" id="v83note-${kind}-${i}" placeholder="Decision reason / evidence checked"></textarea></label><div class="cloud-actions">${actions.map(([a,l])=>`<button class="button button-outline button-small" data-action="v83-decide" data-kind="${kind}" data-index="${i}" data-decision="${a}">${l}</button>`).join('')}</div></article>`;
+  }).join('')||'<p class="form-hint">No pending items.</p>';}
+  async function openOps(){if(!cloudUid||!cloudClient||opsBusy)return;const seq=++opsSeq,uid=cloudUid;opsRows=null;
+    $('#modalRoot').innerHTML='<div class="modal-backdrop" data-close-modal><div class="modal v83-ops" role="dialog" aria-modal="true" aria-labelledby="v83OpsTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">PRIVATE OPERATOR WORKSPACE</p><h2 id="v83OpsTitle">Review & moderation</h2><p class="form-hint">Only authorized operators can review these records. Verify authority, source information and artwork rights before approval. Decisions are recorded.</p><div id="v83OpsContent" role="status">Checking operator permission…</div></div></div>';
+    const root=$('#v83OpsContent'),valid=()=>uid===cloudUid&&seq===opsSeq&&root?.isConnected;
+    try{const response=await cloudClient.rpc('evoke_ops_queue_v83');if(response.error||!response.data)throw Error('Operator access required or service unavailable.');if(!valid())return;const v=response.data;opsRows={report:Array.isArray(v.reports)?v.reports:[],profile:Array.isArray(v.profiles)?v.profiles:[],event:Array.isArray(v.events)?v.events:[]};root.removeAttribute('role');root.innerHTML=`<div class="v83-queue-summary"><span>Reports <strong>${Number(v.totals?.reports)||0}</strong></span><span>Profiles <strong>${Number(v.totals?.profiles)||0}</strong></span><span>Events <strong>${Number(v.totals?.events)||0}</strong></span></div><p class="form-hint">Oldest pending records shown first. Refresh after processing. Suspension removes the online edition, not the private draft; downloaded copies cannot be recalled.</p><button class="button button-outline button-small" data-action="v83-ops">Refresh queue</button><p id="v83OpsStatus" role="status" class="form-hint"></p>${[['report','Content reports'],['profile','Organizer profiles'],['event','Event submissions']].map(([k,l])=>`<details class="v83-queue" ${k==='report'?'open':''}><summary>${l} (${opsRows[k].length})</summary>${opsCards(k,opsRows[k])}</details>`).join('')}<details class="v83-queue"><summary>Recent decisions</summary>${(Array.isArray(v.recent)?v.recent:[]).map(a=>`<div class="v83-review"><strong>${escapeHtml(a.action)} · ${escapeHtml(a.kind)}</strong><p>${escapeHtml(a.note)}</p><small>${escapeHtml(a.created_at)}</small>${a.result?.media_prefix?`<p>Inactive media prefix (review in Storage): ${escapeHtml(a.result.media_prefix)}</p>`:''}</div>`).join('')||'<p>No decisions yet.</p>'}</details>`;
+    }catch{if(valid())root.textContent='Operator access required or service unavailable.';}
+  }
+  async function decideOps(button){const kind=button.dataset.kind,index=Number(button.dataset.index),action=button.dataset.decision,row=opsRows?.[kind]?.[index],note=$('#v83note-'+kind+'-'+index)?.value.trim(),status=$('#v83OpsStatus');if(!row||!status||opsBusy||!cloudUid)return;
+    if(!note){status.textContent='Enter a review note before deciding.';return;}if(!confirm(`Confirm ${action.replaceAll('_',' ')} for this ${kind}? This is recorded and can change public visibility.`))return;
+    const uid=cloudUid,seq=opsSeq;opsBusy=true;$$('[data-action=v83-decide],[data-action=v83-ops]').forEach(b=>b.disabled=true);status.textContent='Submitting decision…';
+    let success=false;try{const result=await cloudClient.rpc('evoke_ops_decide_v83',{p_kind:kind,p_id:row.id,p_revision:row.revision??null,p_action:action,p_note:note});if(result.error)throw Error(result.error.message||'Decision failed');success=true;}catch(e){if(uid===cloudUid&&seq===opsSeq&&status.isConnected)status.textContent=e.message||'Decision failed. Refresh before retrying.';}
+    finally{opsBusy=false;if(uid===cloudUid&&seq===opsSeq&&status.isConnected){$$('[data-action=v83-decide],[data-action=v83-ops]').forEach(b=>b.disabled=false);if(success){toast('Decision recorded.');await openOps();}}}
+  }
   function openCreateMenu() {
     $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">What would you like to create?</h2><p>Choose a quick review, a magazine linked to an event, or your own personal experience.</p><div class="modal-actions"><button class="button button-full" data-action="choose-create-review">✎ &nbsp; Write a review</button><button class="button button-outline button-full" data-action="choose-create-story">▤ &nbsp; Create a story from an event</button><button class="button button-outline button-full" data-action="create-personal">✳ &nbsp; Create a personal magazine</button></div></div></div>`;
   }
 
-  function openEventPicker() {
-    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true"><button class="modal-close" data-close-modal>×</button><p class="eyebrow">SELECT AN EVENT</p><h2>Where did it happen?</h2><div class="modal-actions">${visibleEvents().map(event=>`<button class="button button-outline button-full" data-pick-event="${event.id}">${escapeHtml(event.title)} <span class="muted">· ${escapeHtml(event.category)}</span></button>`).join('')}</div></div></div>`;
+  function renderEventPicker(){const list=$('#v83PickerList'),q=($('#v83PickerSearch')?.value||'').trim().toLowerCase();if(!list)return;const results=visibleEvents().filter(e=>[e.title,e.venue,e.city,e.category,e.date].join(' ').toLowerCase().includes(q));
+    list.innerHTML=results.slice(0,pickerLimit).map(e=>`<button class="button button-outline button-full v83-picker-item" data-pick-event="${escapeHtml(e.id)}"><strong>${escapeHtml(e.title)}</strong><small>${escapeHtml([eventDateText(e),e.venue,e.city,e.isDemo?'Sample listing':''].filter(Boolean).join(' · '))}</small></button>`).join('')||'<p>No events match this search.</p>';
+    $('#v83PickerCount').textContent=`${Math.min(pickerLimit,results.length)} of ${results.length} events`;$('#v83PickerMore').hidden=pickerLimit>=results.length;
   }
+  function openEventPicker(){pickerLimit=EVENT_PAGE;$('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="v83PickerTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">SELECT AN EVENT</p><h2 id="v83PickerTitle">Where did it happen?</h2><label class="field">Search all event dates<input type="search" id="v83PickerSearch" placeholder="Name, city, venue or date" autocomplete="off"></label><p class="form-hint" id="v83PickerCount" role="status"></p><div class="modal-actions" id="v83PickerList"></div><button class="button button-outline button-full" id="v83PickerMore" data-action="v83-picker-more">Show more events</button></div></div>`;renderEventPicker();$('#v83PickerSearch').focus();}
 
   function openSuggestEvent() {
     $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="addEventTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><h2 id="addEventTitle">Add an event</h2><p>Save a missing event to this device and start reviewing or creating stories.</p><form id="manualEventForm"><div class="field"><label for="suggestName">Event name *</label><input id="suggestName" required maxlength="150"></div><div class="field"><label for="suggestCity">City *</label><input id="suggestCity" required maxlength="100" value="Winnipeg, Manitoba"></div><div class="field"><label for="eventDate">Start date *</label><input id="eventDate" type="date" required></div><div class="field"><label for="eventEnd">End date (optional)</label><input id="eventEnd" type="date"></div><div class="field"><label for="eventVenue">Venue</label><input id="eventVenue" maxlength="150"></div><div class="field"><label for="eventCategory">Category</label><select id="eventCategory">${['Music','Comedy','Art','Film','Festival','Community','Other'].map(x=>`<option>${x}</option>`).join('')}</select></div><div class="field"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2000"></textarea></div><div class="field"><label for="eventUrl">Official website (optional)</label><input id="eventUrl" type="url" placeholder="https://"></div><div class="modal-actions"><button type="submit" class="button button-full">Add event</button></div></form></div></div>`;
@@ -977,7 +1016,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   }
   document.addEventListener('submit', e=>{if(e.target.id==='manualEventForm'){e.preventDefault();addManualEvent(e.target);}});
 
-  function closeModal() { if(exportBusy)return; clearVisual(); invalidateAI(); composeRun++;composePending=null;preparedMagazine=null; $('#modalRoot').innerHTML = ''; }
+  function closeModal() { if(exportBusy||opsBusy)return; opsSeq++;opsRows=null; clearVisual(); invalidateAI(); composeRun++;composePending=null;preparedMagazine=null; $('#modalRoot').innerHTML = ''; }
 
   async function onReviewSubmit(form) {
     const text = $('#reviewText').value.trim();
@@ -999,13 +1038,14 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     const files = [...input.files].slice(0, remaining);
     if (!files.length) return current;
     toast('Preparing your photos…');
+    const failures=[];
     for (const file of files) {
       try { current.push(await compressImage(file)); }
-      catch (error) { toast(error.message); }
+      catch (error) { failures.push(error.message); }
     }
     if(renderNow)renderPhotoPreviews(target, current, removeTarget);
     input.value = '';
-    toast(`${current.length} photo${current.length===1?'':'s'} ready.`);
+    toast(failures.length?`${failures.length} photo(s) skipped. ${failures[0]}`:`${current.length} photo${current.length===1?'':'s'} ready.`);
     return current;
   }
 
@@ -1022,7 +1062,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   document.addEventListener('click', async event => {
     if(publicRoute){const share=event.target.closest('[data-public-share]');if(share)await shareLink(share.dataset.publicShare,true);return;}
-    if(cloudBusy||cloudStarting)return;
+    if(cloudBusy||cloudStarting||opsBusy)return;
     const nav = event.target.closest('[data-nav]');
     if (nav) { navigate(nav.dataset.nav); return; }
     const eventTarget = event.target.closest('[data-event]');
@@ -1031,6 +1071,12 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     if (action) {
       switch (action) {
         case 'create-menu': openCreateMenu(); break;
+        case 'v83-event-more': discoverLimit+=EVENT_PAGE;renderDiscover();break;
+        case 'v83-picker-more': pickerLimit+=EVENT_PAGE;renderEventPicker();break;
+        case 'v83-guide': openReadinessGuide();break;
+        case 'v83-storage': await readinessStorage();break;
+        case 'v83-ops': await openOps();break;
+        case 'v83-decide': await decideOps(event.target.closest('[data-action]'));break;
         case 'create-personal': openPersonalStory();break;
         case 'compose-add-photos': scrollToComposerMedia('storyPhotoInput');break;
         case 'compose-add-video': scrollToComposerMedia('storyVideoInput');break;
@@ -1194,6 +1240,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   document.addEventListener('input', event => {
     const t=event.target;
+    if(t.id==='v83PickerSearch'){pickerLimit=EVENT_PAGE;renderEventPicker();return;}
     if(t.dataset.v82!==undefined){visualInput(t);return;}
     if(storyDraft&&t.id==='designHeadline'){storyDraft.pageDesign[selectedDesignPage]={...(storyDraft.pageDesign[selectedDesignPage]||{}),headline:t.value};const pages=buildPublicationPages(storyDraft,false,true),pos=pages.findIndex(p=>p.key===selectedDesignPage),preview=$('.v62-page-preview');if(preview&&pos>=0)preview.innerHTML=buildPublicationPages(storyDraft)[pos].replace('id="story-page-'+(pos+1)+'"','').replace(/<video[^>]*><\/video>/g,'');const opt=$('#designPageSelect')?.selectedOptions?.[0];if(opt&&pos>=0)opt.textContent=String(pos+1).padStart(2,'0')+' · '+pages[pos].name;}
     if(storyDraft && t.dataset.clipCaption!==undefined){const c=storyDraft.clips[Number(t.dataset.clipCaption)];if(c)c.caption=t.value;}
@@ -1202,7 +1249,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
       searchQuery = event.target.value;
       $('#clearSearch').hidden = !searchQuery;
       renderDiscover();
-      const input = $('#eventSearch'); input.focus(); input.setSelectionRange(searchQuery.length, searchQuery.length);
+      // Search input remains mounted; preserve the browser's native caret and focus.
     }
   });
 
@@ -1263,7 +1310,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   window.addEventListener('offline', () => { $('#offlineBanner').hidden = false; });
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('Service worker registration failed:', error)));
+    window.addEventListener('load', async()=>{try{const registration=await navigator.serviceWorker.register('./service-worker.js');const offer=()=>{if(!registration.waiting||!navigator.serviceWorker.controller||$('#v83Update'))return;const b=document.createElement('button');b.id='v83Update';b.className='v83-update print-hide';b.textContent='EVOKE update available · Save drafts, then update';b.onclick=()=>{if(cloudBusy||photoBusy||videoBusy||exportBusy||opsBusy)return;if(!confirm('Install the update and reload EVOKE? Save any unsaved magazine edits first.'))return;const worker=registration.waiting;if(!worker)return;navigator.serviceWorker.addEventListener('controllerchange',()=>location.reload(),{once:true});worker.postMessage({type:'EVOKE_ACTIVATE_UPDATE'});};document.body.prepend(b);};offer();registration.addEventListener('updatefound',()=>registration.installing?.addEventListener('statechange',offer));}catch(error){console.warn('Service worker registration failed:',error);}});
   }
 
   // Initial data, event list, and view. Add V5.1 controls without replacing index.html.
@@ -1272,6 +1319,8 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
   const browseTools=document.createElement('div');browseTools.className='browse-tools';
   browseTools.innerHTML=`<label>Dates<select id="dateFilter"><option value="upcoming">Upcoming</option><option value="all">All dates</option><option value="past">Past events</option></select></label><label>Sort<select id="artworkSort"><option value="date">By date</option><option value="artwork">Artwork first</option></select></label>`;
   $('#syncStatus').after(browseTools);
+  $('#eventGrid').insertAdjacentHTML('afterend','<button class="button button-outline button-full v83-more" id="v83EventMore" data-action="v83-event-more" hidden>Show more events</button>');
+  $('#offlineBanner').hidden=navigator.onLine!==false;
   browseTools.insertAdjacentHTML('afterend','<p id="organizerSyncStatus" class="org-hint" role="status">Checking reviewed organizer listings…</p>');
   $('#dateFilter').addEventListener('change',e=>{dateFilter=e.target.value;renderDiscover();});
   $('#artworkSort').addEventListener('change',e=>{artworkFirst=e.target.value==='artwork';renderDiscover();});
