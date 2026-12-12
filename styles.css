@@ -231,14 +231,19 @@ h3 { font-size: 19px; letter-spacing: -.025em; margin: 0 0 8px; }
 .toast { position: fixed; z-index: 70; bottom: calc(92px + env(safe-area-inset-bottom)); left: 50%; transform: translate(-50%,15px); opacity: 0; pointer-events: none; padding: 12px 17px; background: #252621; color: #fffaf1; border-radius: 99px; font-size: 12px; box-shadow: var(--shadow); transition: .2s ease; max-width: calc(100vw - 30px); text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%,0); }
 .offline-banner { position: sticky; top: 68px; z-index: 19; background: #554b3b; color: #fff8e8; padding: 8px 15px; text-align: center; font-size: 11px; }
-.bottom-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; min-height: calc(72px + env(safe-area-inset-bottom)); padding: 8px max(13px, calc((100vw - 520px)/2)) calc(8px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(4,1fr); background: rgba(255,253,249,.95); border-top: 1px solid var(--line); backdrop-filter: blur(18px); }
-.nav-item { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: #8e8a81; font-size: 10px; font-weight: 650; }
-.nav-item svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* V8.5.1: constrain the bar itself, not its padding, to the desktop width. */
+.bottom-nav { position: fixed; z-index: 30; bottom: 0; left: 0; right: 0; width: 100%; max-width: 600px; margin-inline: auto; min-height: calc(72px + env(safe-area-inset-bottom, 0px)); padding: 8px max(8px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch; background: rgba(255,253,249,.95); border-top: 1px solid var(--line); backdrop-filter: blur(18px); }
+.nav-item { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 48px; padding: 2px 1px; color: #756f65; font-size: 11px; font-weight: 650; line-height: 1.15; text-align: center; }
+.nav-item > span:last-child { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.nav-item > svg, .nav-item > .plus-circle { flex: 0 0 27px; }
+.nav-item svg { width: 23px; height: 27px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav-item.active { color: var(--terracotta-dark); }
-.plus-circle { width: 27px; height: 27px; background: var(--ink); color: white; display: grid; place-items: center; border-radius: 50%; font-size: 22px; line-height: 1; margin-top: -4px; }
+.plus-circle { width: 27px; height: 27px; background: var(--ink); color: white; display: grid; place-items: center; border-radius: 50%; font-size: 22px; line-height: 1; margin-top: 0; }
 
+@media (min-width: 620px) {
+  .bottom-nav { border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; }
+}
 @media (min-width: 900px) {
-  .bottom-nav { width: min(100%, 600px); left: 50%; transform: translateX(-50%); border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0; }
   .event-cover { height: 380px; }
   .story-list-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
@@ -664,8 +669,6 @@ body.studio-reading .bottom-nav{display:none}body.studio-reading .app-frame{padd
 #view-event button,#view-review button { scroll-margin-block: 88px; }
 html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 /* V8.5 experience calendar: mobile-first paper editorial. */
-.bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr));}
-.bottom-nav .nav-item{min-width:0;min-height:44px;white-space:nowrap;}
 .v85-calendar,.v85-experience{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;margin:18px 0;}
 .v85-calendar h2,.v85-experience h2{margin:8px 0 12px;}
 .v85-cal-tabs,.v85-cal-tools,.v85-plan-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
@@ -683,4 +686,6 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 .v85-agenda-time{font-size:12px;color:var(--terracotta-dark);font-weight:700;padding-top:4px;}.v85-agenda-content h3{margin:0 0 6px;overflow-wrap:anywhere;}.v85-agenda-content p{margin:0 0 6px;font-size:13px;color:var(--muted);}.v85-agenda-content small{font-size:11px;color:var(--muted);}
 .v85-plan-controls{margin:12px 0;}.v85-plan-label{font-size:12px;font-weight:650;color:var(--green);}.v85-phase-track{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0;}.v85-phase-track span{font-size:12px;text-align:center;padding:9px 3px;border-radius:6px;border:1px solid var(--line);color:var(--muted);}.v85-phase-track [aria-current=step]{background:var(--ink);color:white;}
 .v85-checkin{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;}.v85-checkin input,#v85IssuedCode{width:100%;min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font-family:monospace;font-size:14px;margin:6px 0 10px;}.v85-checkin label{display:block;font-size:13px;}.v85-confirmed{color:var(--green);font-weight:700;}.v85-issuer{background:#f3eee4;padding:12px;border-radius:10px;margin-top:12px;}.v85-alarm{display:flex;gap:8px;align-items:center;font-size:14px;margin:16px 0;}.v85-alarm input{width:auto;}.v85-calendar button:focus-visible,.v85-experience button:focus-visible{outline:2px solid var(--terracotta-dark);outline-offset:2px;}
-@media(max-width:480px){.v85-calendar,.v85-experience{padding:14px;}.v85-agenda-row{grid-template-columns:57px minmax(0,1fr);gap:8px;}.v85-days{gap:3px;}.v85-day{min-height:46px;}.v85-cal-tools{gap:6px;}.bottom-nav{padding-left:6px;padding-right:6px;}.bottom-nav .nav-item{font-size:9px;}}
+@media(max-width:480px){.v85-calendar,.v85-experience{padding:14px;}.v85-agenda-row{grid-template-columns:57px minmax(0,1fr);gap:8px;}.v85-days{gap:3px;}.v85-day{min-height:46px;}.v85-cal-tools{gap:6px;}}
+
+@media (max-width: 360px) { .bottom-nav .nav-item { font-size: 10px; } }
