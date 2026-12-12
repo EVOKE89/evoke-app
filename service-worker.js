@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v8.0';
+const CACHE_NAME = 'evoke-shell-v8.1-groq-final';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -11,6 +11,8 @@ const APP_SHELL = [
   'assets/community-v72.js',
   'assets/organizers-v73.js',
   'assets/compose-v80.js',
+  'assets/ai-v81.js',
+  'assets/ai-v81-config.js',
   'assets/swmm-2026.svg',
   'assets/covers/classical.svg',
   'assets/covers/jazz.svg',
