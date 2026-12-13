@@ -698,7 +698,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
   .bottom-nav { box-sizing: border-box; min-width: 0; column-gap: 0; }
   .bottom-nav > .nav-item { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
   .bottom-nav > .nav-item > span:last-child { display: block; width: 100%; min-width: 0; text-align: center; overflow-wrap: anywhere; }
-  #view-profile.active::after { content: "EVOKE V8.5.2 - Mobile layout update"; display: block; margin: 24px auto 0; text-align: center; font-size: 11px; color: var(--muted); }
+  #view-profile.active::after { content: "EVOKE V8.6 - Community Editions"; display: block; margin: 24px auto 0; text-align: center; font-size: 11px; color: var(--muted); }
 }
 @media screen and (max-width: 600px), screen and (hover: none) and (pointer: coarse) {
   .bottom-nav { left: 0; right: 0; width: auto; max-width: none; margin: 0; border-left: 0; border-right: 0; border-radius: 0; padding-inline: max(4px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
@@ -715,3 +715,28 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
   .topbar { padding-inline: 10px; }
   .topbar-actions { gap: 6px; }
 }
+
+/* V8.6 - Collective editorial issues. Preserve V8.5.2 mobile shell. */
+.v86-panel{box-sizing:border-box;min-width:0;max-width:100%;margin:24px 0;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere;}
+.v86-panel h1,.v86-panel h2{margin:8px 0 12px;line-height:1.13;}
+.v86-panel p{line-height:1.5;}.v86-panel .eyebrow{letter-spacing:.13em;}
+.v86-panel label{display:block;font-size:.86rem;line-height:1.45;margin:12px 0;}
+.v86-panel input[type=checkbox]{width:auto;margin-right:5px;vertical-align:middle;}
+.v86-panel select,.v86-panel input:not([type=checkbox]){width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px;color:var(--ink);font:inherit;}
+.v86-panel select{display:block;margin:5px 0;}.v86-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;}
+.v86-actions>*{min-width:0;max-width:100%;white-space:normal;}.v86-action[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink);}
+.v86-status{color:var(--terracotta-dark);font-size:.84rem;min-height:1em;}.v86-consent{border-top:1px solid var(--line);padding-top:12px;margin-top:16px;}
+.v86-issue-hero{background:#292c26;color:#f4ecdf;border-radius:12px;padding:clamp(20px,5vw,52px);margin-bottom:20px;}
+.v86-issue-hero .eyebrow,.v86-issue-hero em{color:#d1b17a;}.v86-issue-hero h1{font-size:clamp(28px,6vw,52px);}.v86-issue-hero h2{font-size:clamp(18px,3vw,26px);color:#e2d5be;}
+.v86-editions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0;}
+.v86-edition-card{min-width:0;display:block;color:inherit;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden;}
+.v86-edition-card .pub-cover{min-width:0;min-height:190px;height:auto;aspect-ratio:3/4;overflow-wrap:anywhere;}.v86-edition-card .pub-cover strong{font-size:clamp(19px,3.8vw,30px);overflow-wrap:anywhere;}.v86-edition-card p{font-size:.85rem;}
+.v86-issue-card{background:#f3eee4;}.v86-list-row{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:7px;}.v86-list-row small{color:var(--muted);}
+.v86-export-preview{display:grid;place-items:center;}.v86-export-preview img{width:auto;max-width:100%;max-height:620px;object-fit:contain;display:block;border:1px solid var(--line);}
+#v86Export{margin:22px auto;max-width:740px;}#v86Reader,#v86Issue,.v86-community-link{margin:20px auto;max-width:900px;}.v86-community-link{padding-inline:12px;}
+#v86Queue{padding:16px;}.v86-monthly{background:#f3eee4;}.v86-panel :focus-visible{outline:2px solid var(--terracotta-dark);outline-offset:3px;}
+@media(max-width:600px){.v86-panel{padding:16px;}.v86-editions-grid{grid-template-columns:minmax(0,1fr);gap:10px;}.v86-edition-card .pub-cover{max-width:300px;margin:auto;}.v86-issue-hero{padding:22px 16px;}.v86-issue-hero h1{font-size:32px;}}
+/* Do not inherit the original prototype's nowrap notes in the collective reader. */
+.v86-panel .tiny-note{white-space:normal;overflow-wrap:anywhere;letter-spacing:.025em;font-size:.75rem;line-height:1.55;font-weight:500;}
+.v86-issue-hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.02em;}
+.v86-edition-card .pub-cover strong{font-family:Georgia,'Times New Roman',serif;font-size:clamp(23px,4vw,36px);line-height:1.12;}
