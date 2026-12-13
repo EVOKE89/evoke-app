@@ -41,7 +41,7 @@
   const options=(values,current)=>values.map(v=>`<option value="${esc(v)}" ${v===current?'selected':''}>${esc(v)}</option>`).join('');
   const notice=(root,msg)=>{const a=root.querySelector('[data-org-status]');if(a)a.textContent=msg;};
   const hint='<p class="org-hint">Manitoba pilot · Event dates and times are local to Manitoba. Listings are supplied by organizers and reviewed by EVOKE, not independently certified.</p>';
-  const nav=ctx=>`<nav class="org-nav" aria-label="Organizer navigation"><a href="${esc(orgLink())}">Organizers</a><a href="${esc(orgLink({tab:'events'}))}">Events</a><a href="${esc(orgLink({tab:'opportunities'}))}">Creator opportunities</a><a href="${esc(orgLink({tab:'workspace'}))}">${ctx.user?'My workspace':'Organizer sign-in'}</a></nav>`;
+  const nav=ctx=>`<nav class="org-nav" aria-label="Organizer navigation"><a href="${esc(orgLink())}">Organizers</a><a href="${esc(orgLink({tab:'events'}))}">Events</a><a href="${esc(orgLink({tab:'opportunities'}))}">Creator opportunities</a><a href="${esc(orgLink({tab:'workspace'}))}">${ctx.user?'My workspace':'Organizer sign-in'}</a><a href="${esc(orgLink({tab:'impact'}))}">Organizer Pro</a></nav>`;
   const intro=(kicker,heading,em,body)=>`<section class="org-hero"><p class="eyebrow">${esc(kicker)}</p><h1>${esc(heading)}<br><em>${esc(em)}</em></h1><p class="lead">${esc(body)}</p></section>`;
   const statusHTML='<p class="org-message" data-org-status role="status" aria-live="polite"></p>';
   const empty=msg=>`<div class="org-empty">${esc(msg)}</div>`;
