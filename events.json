@@ -1747,15 +1747,35 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "mbmusic-113586-2026-12-14",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-14",
+      "startDate": "2026-12-14",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1495136",
       "showpassId": "1495136",
       "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "category": "Community",
-      "date": "2026-12-13",
-      "startDate": "2026-12-13",
+      "date": "2026-12-14",
+      "startDate": "2026-12-14",
       "startTime": "09:15",
-      "startsAt": "2026-12-13T09:15:00-05:00",
+      "startsAt": "2026-12-14T09:15:00-05:00",
       "venue": "Royal Canadian Mint - Winnipeg",
       "city": "Winnipeg",
       "address": "520 Lagimodiere Blvd",
@@ -1797,26 +1817,6 @@
         }
       ],
       "imageSource": "Showpass"
-    },
-    {
-      "id": "mbmusic-113586-2026-12-14",
-      "title": "Karaoke Mondays",
-      "shortTitle": "Karaoke Mondays",
-      "category": "Music",
-      "date": "2026-12-14",
-      "startDate": "2026-12-14",
-      "venue": "Royal George",
-      "city": "Winnipeg",
-      "address": "123 Regent Avenue West",
-      "description": "Live music at Royal George. See original listing for details.",
-      "tags": [
-        "Music",
-        "Live"
-      ],
-      "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
-      "imported": true,
-      "soldOut": false
     },
     {
       "id": "showpass-1573748",
@@ -4021,7 +4021,7 @@
       "venue": "GRETA YWG",
       "city": "Winnipeg",
       "address": "115 Garry St",
-      "description": "2027 is almost here. Dress to impress. Masks optional, mischief encouraged. 🎭🥂Ring in 2027 at GRETA’s Black Tie Masquerade. Elegant masks, live DJ, champagne at midnight and the Times Square ball drop live. A little mystery, a lot of glamour 🍾 Doors at 7pm.TICKETS* (all tickets include complimentary coat check, $20 game card and a midnight toast)Early Bird GA (entry before 8pm) $20Early Bird GA (entry before 9pm) $30Early Bird GA (entry before 10pm) $40Early Bird VIP (entry before 11:30pm) $55*Includes priority VIP entry, a celebratory toast, a $20 game card, and coat check.Early Bird GA (entry after midnight) $10*Limited quantities availableTable Packages — Arrival by 9 PMEvery table includes admission with VIP line access, a $35 game card per guest, complimentary coat check, and a midnight Prosecco toast per guest. To reserve please email ywg-events@gretabar.comTable for 4 – Includes 4 guests + 1 bottle | $365Table for 6 – Includes 6 guests + 2 bottles | $570Table for 8 – Includes 8 guests + 3 bottles | $775﻿Private Section (to reserve please email ywg-events@gretabar.com)$2,50020 VIP admissions with VIP line access, with seating for 164 bottles of Prosecco20 × $35 game cards$750",
+      "description": "2027 is almost here. Dress to impress. Masks optional, mischief encouraged. 🎭🥂Ring in 2027 at GRETA’s Black Tie Masquerade. Elegant masks, live DJ, champagne at midnight and the Times Square ball drop live. A little mystery, a lot of glamour 🍾 Doors at 7pm.TICKETS* (all tickets include complimentary coat check, $20 game card and a midnight toast)GA Individual Tickets (entry before 8 PM) $30GA Individual Tickets (entry before 9 PM) $40GA Individual Tickets (entry before 10 PM) $50VIP (entry before 11:30 PM) $65*Includes priority VIP entry, a celebratory toast, a $20 game card, and coat check.GA Individual Tickets (entry after midnight) $20*Limited quantities availableTable Packages — Arrival by 9 PMEvery table includes admission with VIP line access, a $35 game card per guest, complimentary coat check, and a midnight Prosecco toast per guest. To reserve please email ywg-events@gretabar.comTable for 4 – Includes 4 guests + 1 bottle | $365Table for 6 – Includes 6 guests + 2 bottles | $570Table for 8 – Includes 8 guests + 3 bottles | $775﻿Private Section (to reserve please email ywg-events@gretabar.com)$2,50020 VIP admissions with VIP line access, with seating for 164 bottles of Prosec",
       "tags": [
         "Music",
         "food_and_beverage",
@@ -11325,18 +11325,18 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-13T19:37:24Z",
+  "lastSuccess": "2026-12-14T02:09:11Z",
   "sourceStatus": {
     "Manitoba Music": {
-      "lastSuccess": "2026-12-13T19:37:24Z",
-      "lastAttempt": "2026-12-13T19:37:24Z",
+      "lastSuccess": "2026-12-14T02:09:11Z",
+      "lastAttempt": "2026-12-14T02:09:11Z",
       "status": "partial",
       "records": 232,
       "skipped": 1
     },
     "Showpass": {
-      "lastSuccess": "2026-12-13T19:37:24Z",
-      "lastAttempt": "2026-12-13T19:37:24Z",
+      "lastSuccess": "2026-12-14T02:09:11Z",
+      "lastAttempt": "2026-12-14T02:09:11Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 127,
@@ -11348,7 +11348,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-13T19:37:24Z",
+  "lastAttempt": "2026-12-14T02:09:11Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11363,5 +11363,5 @@
       "Showpass": 95
     }
   },
-  "artworkSearchCursor": "2026-12-19/mbmusic-113637-2026-12-19"
+  "artworkSearchCursor": "2026-12-20/mbmusic-113466-2026-12-20"
 }
