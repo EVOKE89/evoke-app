@@ -8348,7 +8348,7 @@
       "venue": "Centre Culturel Franco-Manitobain",
       "city": "Winnipeg",
       "address": "340 Provencher Blvd",
-      "description": "Hey there friend, you’re looking a little heartsick… Why not check yourself in to the Heartbreak Hotel? A burlesque and circus cabaret, February 12th and 13th at Centre Culturel Franco-Manitobain. Each guest of the hotel will pour their heart out on stage. Featuring trapeze, pole dance, aerial silks, hoop, and burlesque of all kinds. Let some of Winnipeg’s favourite burlesque and circus performers soothe that aching heart of yours! Doors at 7pm, curtain at 8pm. Be sure to check your ticket options when purchasing and select for Friday OR Saturday night! Must be 18+ to attend. Thank you to our sponsors, Manitoba Arts Council, Prairie Circus Arts, and Bayanihan Therapy. Salut mon ami/e, vous avez l'air d’avoir un chagrin de cœur… Enregistrez-vous à l'Hôtel de Coeurs Brisés, un spectacle de burlesque et de cirque les 12 et 13 février au Centre Culturel Franco-Manitobain. Chaque client de l'hôtel livrera le fond de son coeur. Le cabaret comprendra des spectacles de trapèze, tissu aérien, cerceau et burlesque de tous genres. Laissez certains des artistes de burlesque et de cirque les plus appréciés de Winnipeg soulager votre coeur endolori! Portes a 19h, spectacle a 20h. Spectacle réser",
+      "description": "Hey there friend, you’re looking a little heartsick out there… Why not check yourself in to the Heartbreak Hotel? A burlesque and circus cabaret, February 12th and 13th at Centre Culturel Franco-Manitobain. Come let our Concierge take care of you. Featuring trapeze, pole dance, aerial silks, hoop, and burlesque of all kinds. Each act explores different kinds of heartbreak and healing. It's not all betrayal and revenge! What if it's our bodies' letting us down, our world on fire, or the loss of a loved one that causes the heaviest of heart aches? And how do we heal from it all? Can a visit from a pole dancer cure every ill? A psychedelic trip? The power of friendship? Maybe feeling better can be found at the tips of our fingers - or favourite vibrators? Let some of Winnipeg’s favourite burlesque and circus performers find a way to soothe that aching heart of yours. Join us February 12th and 13th for a theatrical cabaret that hopes to leave you a little lighter. Doors at 7pm, curtain at 8pm. Be sure to check your ticket options when purchasing and select for Friday OR Saturday night!Must be 18+ to attend.Thank you to our sponsors, Manitoba Arts Council, Prairie Circus Arts, and Bayan",
       "tags": [
         "Art",
         "arts_and_theatres",
@@ -11325,18 +11325,17 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-14T14:19:25Z",
+  "lastSuccess": "2026-12-14T19:47:24Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
-      "lastAttempt": "2026-12-14T14:19:25Z",
-      "status": "partial",
-      "records": 220,
-      "skipped": 1
+      "lastAttempt": "2026-12-14T19:47:24Z",
+      "status": "blocked",
+      "detail": "HTTP 403: access denied; source paused"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-14T14:19:25Z",
-      "lastAttempt": "2026-12-14T14:19:25Z",
+      "lastSuccess": "2026-12-14T19:47:24Z",
+      "lastAttempt": "2026-12-14T19:47:24Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 127,
@@ -11348,7 +11347,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-14T14:19:25Z",
+  "lastAttempt": "2026-12-14T19:47:24Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11363,5 +11362,5 @@
       "Showpass": 95
     }
   },
-  "artworkSearchCursor": "2026-12-26/mbmusic-113553-2026-12-26"
+  "artworkSearchCursor": "2026-12-27/mbmusic-113035-2026-12-27"
 }
