@@ -1897,58 +1897,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-15",
-      "startDate": "2026-12-15",
-      "startTime": "09:15",
-      "startsAt": "2026-12-15T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "mbmusic-113621-2026-12-16",
       "title": "Candlelight: Tribute to Adele",
       "shortTitle": "Candlelight: Tribute to Adele",
@@ -2067,6 +2015,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113575/songwriter-showcase-6",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-16",
+      "startDate": "2026-12-16",
+      "startTime": "09:15",
+      "startsAt": "2026-12-16T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113663-2026-12-17",
@@ -5457,6 +5457,63 @@
           "kind": "event thumbnail",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/cola27/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
+      "id": "showpass-1587767",
+      "showpassId": "1587767",
+      "title": "WTRPTN27 ❄︎ Gimme The Loop Jam: Winterruption Edition",
+      "shortTitle": "WTRPTN27 ❄︎ Gimme The Loop Jam: Winterruption Edition",
+      "category": "Music",
+      "date": "2027-01-21",
+      "startDate": "2027-01-21",
+      "startTime": "19:00",
+      "startsAt": "2027-01-21T19:00:00-05:00",
+      "venue": "Public Domain",
+      "city": "Winnipeg",
+      "address": "633 Portage Ave",
+      "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧LOOTBAG AGENCY, Real Love Winnipeg & The West End Cultural Centre presentGimme The Loop is an evening of collaboration, bringing musicians and artists from across the Winnipeg scene together to play in the spirit of golden era hip hop and RnB. Inspired by jams like The Lesson (NYC), Orii Jam (London), Swag Jam (Berlin) and The Cypher (Montreal), Gimme the Loop features a top shelf house band made up of some of Winnipeg's most excitding players, setting the tone for an evening of experimentation and partnership, as the stage is set for the larger community to test their chops and showcase their skills. No vibin', only thrivin' is the motto, as players and performers of all levels are invited to the stage to solo/rhyme/sing over classic instrumentals and spontaneous compositions. This instalment marks a premiere collaboration between LOOTBAG AGENCY and local entertainment conglomerate Real Love, with additional support from WECC, bringing the region the first Gimme The Loop: Winterruption Edition. ─────────────── ✧ ✧ ✧ ───────────────Thursday, January 21, 2027Public DomainDoors 7:00 • Music 8:00─────────────── ✧ ✧ ✧ ───────────────Accessibility → reallovewpg",
+      "tags": [
+        "Music",
+        "music",
+        "party",
+        "dj",
+        "winterruption2027",
+        "rap",
+        "hip hop",
+        "karaokee",
+        "karaoke"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/gimme27/",
+      "ticketUrl": "https://www.showpass.com/gimme27/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-01-22T00:00:00-05:00",
+      "endTime": "00:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/bfbe7160-a23.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/bfbe7160-a23.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/gimme27/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/img-banner/a8ac4475-069.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/gimme27/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/bfbe7160-a23.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/gimme27/"
         }
       ],
       "imageSource": "Showpass"
@@ -10631,8 +10688,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -10714,8 +10771,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11327,7 +11384,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-15T19:50:32Z",
+  "lastSuccess": "2026-12-16T01:31:43Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11336,11 +11393,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-15T19:50:32Z",
-      "lastAttempt": "2026-12-15T19:50:32Z",
+      "lastSuccess": "2026-12-16T01:31:43Z",
+      "lastAttempt": "2026-12-16T01:31:43Z",
       "status": "ok",
       "records": 86,
-      "rawRecords": 127,
+      "rawRecords": 128,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -11349,20 +11406,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-15T19:50:32Z",
+  "lastAttempt": "2026-12-16T01:31:43Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 390,
-    "visibleTotal": 388,
-    "eventArtwork": 95,
+    "total": 391,
+    "visibleTotal": 389,
+    "eventArtwork": 96,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 95
+      "Showpass": 96
     }
   },
-  "artworkSearchCursor": "2027-01-07/mbmusic-113643-2027-01-07"
+  "artworkSearchCursor": "2027-01-09/mbmusic-113632-2027-01-09"
 }
