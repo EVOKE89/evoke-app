@@ -6055,6 +6055,63 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "showpass-1542961",
+      "showpassId": "1542961",
+      "title": "WTRPTN27 ❄︎ Reuben and the Dark w/ Federal Lights",
+      "shortTitle": "WTRPTN27 ❄︎ Reuben and the Dark w/ Federal Lights",
+      "category": "Music",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "startTime": "19:00",
+      "startsAt": "2027-01-22T19:00:00-05:00",
+      "venue": "The Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne St",
+      "description": "✧❄︎ WINTERRUPTION 2027 ❄︎✧ Real Love Winnipeg presents ✦ REUBEN AND THE DARK✦ Federal Lights ─────────────── ✧ ✧ ✧ ─────────────── The Park TheatreFriday, January 22, 2027Doors at 7:00All Ages ─────────────── ✧ ✧ ✧ ─────────────── Accessibility → reallovewpg.com/policiesInformation, schedule & more at www.winterruptionwpg.ca",
+      "tags": [
+        "Music",
+        "music",
+        "winterruption2027",
+        "federal lights",
+        "indie",
+        "rock",
+        "folk",
+        "reuben and the dark",
+        "canada"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/ratd26/",
+      "ticketUrl": "https://www.showpass.com/ratd26/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-01-23T00:00:00-05:00",
+      "endTime": "00:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/5bbe1c09-9f8.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/5bbe1c09-9f8.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/ratd26/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/img-banner/1ad75e8f-b57.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/ratd26/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/5bbe1c09-9f8.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/ratd26/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113303-2027-01-22",
       "title": "Winterruption | Sound Waves Music Meeting Showcase: TBA",
       "shortTitle": "Winterruption | Sound Waves Music Meeting Showcase: TBA",
@@ -7890,7 +7947,7 @@
       "venue": "Trinity United Church",
       "city": "Portage la Prairie",
       "address": "15 Tupper St S",
-      "description": "RIVERMUSE PRODUCTIONS presents Romantic Expressions Love Letters A Valentine’s recital for violin and piano Every piece on this programme was written for someone. Celebrate Valentine’s season with an evening of the most beloved romantic music ever written, from Liszt’s Liebestraum to Debussy’s Clair de lune and Massenet’s Meditation. Winnipeg-based violinist Amir Bissen and pianist Fan-En Chiang bring to life the true love stories behind the music: a princess who left an empire to be with Liszt, Elgar’s Salut d’Amour written as an engagement gift, and Tchaikovsky’s 13-year friendship by letter with a patron he agreed never to meet. The programme also features Kreisler, Saint-Saëns’ The Swan and Bach/Gounod’s Ave Maria, alongside other romantic favourites. An intimate church setting, stories behind each piece and an intermission make this the perfect Valentine’s evening out, for couples, friends and anyone who loves a beautiful melody. Amir is an internationally experienced violinist and educator known for his expressive playing and engaging stage presence. Fan-En is an award-winning pianist, composer and educator with extensive experience in collaborative performance. Together, the",
+      "description": "RIVERMUSE PRODUCTIONS presentsRomantic ExpressionsLove Letters A Valentine’s recital for violin and pianoEvery piece on this programme was written for someone. Celebrate Valentine’s season with an evening of the most beloved romantic music ever written, from Liszt’s Liebestraum to Debussy’s Clair de lune and Massenet’s Meditation.Winnipeg-based violinist Amir Bissen and pianist Fan-En Chiang bring to life the true love stories behind the music: a princess who left an empire to be with Liszt, Elgar’s Salut d’Amour written as an engagement gift, and Tchaikovsky’s 13-year friendship by letter with a patron he agreed never to meet. The programme also features Kreisler, Saint-Saëns’ The Swan and Bach/Gounod’s Ave Maria, alongside other romantic favourites.An intimate church setting, stories behind each piece and an intermission make this the perfect Valentine’s evening out, for couples, friends and anyone who loves a beautiful melody.Amir is an internationally experienced violinist and educator known for his expressive playing and engaging stage presence. Fan-En is an award-winning pianist, composer and educator with extensive experience in collaborative performance. Together, they brin",
       "tags": [
         "Music",
         "music",
@@ -9258,8 +9315,8 @@
         "piano"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -10688,8 +10745,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -10771,8 +10828,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11384,7 +11441,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-16T13:21:36Z",
+  "lastSuccess": "2026-12-16T19:03:21Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11393,8 +11450,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-16T13:21:36Z",
-      "lastAttempt": "2026-12-16T13:21:36Z",
+      "lastSuccess": "2026-12-16T19:03:21Z",
+      "lastAttempt": "2026-12-16T19:03:21Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 126,
@@ -11406,20 +11463,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-16T13:21:36Z",
+  "lastAttempt": "2026-12-16T19:03:21Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 391,
-    "visibleTotal": 389,
-    "eventArtwork": 96,
+    "total": 392,
+    "visibleTotal": 390,
+    "eventArtwork": 97,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 96
+      "Showpass": 97
     }
   },
-  "artworkSearchCursor": "2027-01-16/mbmusic-113647-2027-01-16"
+  "artworkSearchCursor": "2027-01-21/mbmusic-113297-2027-01-21"
 }
