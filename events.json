@@ -10047,22 +10047,22 @@
       "cancelled": false,
       "endsAt": "2027-02-28T21:30:00-05:00",
       "endTime": "21:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/fe4de892-6ba.png",
       "artwork": [
         {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/fe4de892-6ba.png",
           "kind": "event artwork",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
         },
         {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/4b9d3dbb-3d4.png",
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/2e0f7d9a-75f.png",
           "kind": "event banner",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
         },
         {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/fe4de892-6ba.png",
           "kind": "event thumbnail",
           "source": "Showpass",
           "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
@@ -10499,6 +10499,66 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113614/the-gallery-sessions",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1588362",
+      "showpassId": "1588362",
+      "title": "Hamoodi: Live in Winnipeg",
+      "shortTitle": "Hamoodi: Live in Winnipeg",
+      "category": "Comedy",
+      "date": "2027-03-20",
+      "startDate": "2027-03-20",
+      "startTime": "20:30",
+      "startsAt": "2027-03-20T20:30:00-05:00",
+      "venue": "The Basement Winnipeg",
+      "city": "Winnipeg",
+      "address": "3740 Portage Ave",
+      "description": "Hamoodi, also known as TheFob4, is bringing his fresh new hour of comedy to Winnipeg! Known for his hilarious takes on immigrant life, cultural clashes, and everyday experiences, Hamoodi has built a loyal following by turning relatable moments into laugh-out-loud comedy.His comedy blends family anecdotes, sharp cultural observations, and exciting crowd work that keeps audiences engaged. With skits that have resonated with diaspora communities across Canada, Hamoodi has grown his online presence on TikTok, Instagram, and YouTube into a successful stand-up career, selling out theatres in major cities.Now, he's bringing his unique perspective and infectious humour to The Basement for a night of comedy you won't want to miss!➕ What You’ll Get: Entry to Hamoodi: Live in WinnipegA live headline stand-up comedy performance by HamoodiAn intimate live comedy club experienceAccess to The Basement's food and drink service➕ Important Information:• Date: Saturday, March 20, 2027• Doors: 7:00 p.m.• Showtime: 8:30 p.m.Limited seats only!",
+      "tags": [
+        "Comedy",
+        "comedy",
+        "community_and_culture",
+        "family friendly",
+        "culture",
+        "food",
+        "stand-up comedy",
+        "live comedy",
+        "hamoodi",
+        "thefob4",
+        "cultural comedy",
+        "immigrant experiences"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomhamoodi-live-in-winnipegconn3/",
+      "ticketUrl": "https://www.showpass.com/httpswwwshowpasscomhamoodi-live-in-winnipegconn3/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-03-20T22:00:00-05:00",
+      "endTime": "22:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/acce9213-f7a.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/acce9213-f7a.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomhamoodi-live-in-winnipegconn3/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/adfa022f-1ed.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomhamoodi-live-in-winnipegconn3/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/acce9213-f7a.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomhamoodi-live-in-winnipegconn3/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113253-2027-03-20",
@@ -11555,7 +11615,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-17T07:24:11Z",
+  "lastSuccess": "2026-12-17T13:20:33Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11564,8 +11624,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-17T07:24:11Z",
-      "lastAttempt": "2026-12-17T07:24:11Z",
+      "lastSuccess": "2026-12-17T13:20:33Z",
+      "lastAttempt": "2026-12-17T13:20:33Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11577,20 +11637,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-17T07:24:11Z",
+  "lastAttempt": "2026-12-17T13:20:33Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 394,
-    "visibleTotal": 392,
-    "eventArtwork": 99,
+    "total": 395,
+    "visibleTotal": 393,
+    "eventArtwork": 100,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 99
+      "Showpass": 100
     }
   },
-  "artworkSearchCursor": "2027-01-22/mbmusic-113649-2027-01-22"
+  "artworkSearchCursor": "2027-01-23/mbmusic-113313-2027-01-23"
 }
