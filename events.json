@@ -2017,58 +2017,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-16",
-      "startDate": "2026-12-16",
-      "startTime": "09:15",
-      "startsAt": "2026-12-16T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "mbmusic-113663-2026-12-17",
       "title": "4Evermore, OZCONSCIOUS, The Lovers",
       "shortTitle": "4Evermore, OZCONSCIOUS, The Lovers",
@@ -2129,6 +2077,60 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1542889",
+      "showpassId": "1542889",
+      "title": "Jacob Brodovsky \"Tell The Kids We Tried\" Album Release Show",
+      "shortTitle": "Jacob Brodovsky \"Tell The Kids We Tried\" Album Release Show",
+      "category": "Music",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "startTime": "19:00",
+      "startsAt": "2026-12-17T19:00:00-05:00",
+      "venue": "The Park Theatre",
+      "city": "Winnipeg",
+      "address": "698 Osborne St",
+      "description": "Real Love Winnipeg presents... ••• Jacob Brodovsky \"Tell The Kids We Tried\" Album Release Show •• Featuring a songwriters circle with the amazing:Cassidy MannMatt FosterLucas RogerLaura June Rose ••••••••••••••••••••••••••••••• The Park TheatreThursday, December 17, 2026Doors at 7:00 • Music at 8:00All Ages Welcome ••••••••••••••••••••••••••••••• @reallovewpgAccessibility / PoliciesUpcoming events & tickets",
+      "tags": [
+        "Music",
+        "music",
+        "album release show",
+        "indie",
+        "folk",
+        "rock"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/jacob26/",
+      "ticketUrl": "https://www.showpass.com/jacob26/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-17T23:30:00-05:00",
+      "endTime": "23:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/39fdaec5-b56.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/39fdaec5-b56.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/jacob26/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/img-banner/e340e508-cd3.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/jacob26/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/reallovewinnipeg/images/39fdaec5-b56.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/jacob26/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-112961-2026-12-17",
       "title": "Jacob Brodovsky Album Release Show: Jacob Brodovsky",
       "shortTitle": "Jacob Brodovsky Album Release Show: Jacob Brodovsky",
@@ -2187,6 +2189,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113635",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-17",
+      "startDate": "2026-12-17",
+      "startTime": "09:15",
+      "startsAt": "2026-12-17T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113673-2026-12-17",
@@ -9162,8 +9216,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9315,8 +9369,8 @@
         "piano"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -9762,8 +9816,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Kerson Leong",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Kerson Leong"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -10828,8 +10882,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11143,8 +11197,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Cameron Shahbazi"
+        "Cameron Shahbazi",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -11441,7 +11495,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-16T19:03:21Z",
+  "lastSuccess": "2026-12-17T01:24:31Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11450,8 +11504,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-16T19:03:21Z",
-      "lastAttempt": "2026-12-16T19:03:21Z",
+      "lastSuccess": "2026-12-17T01:24:31Z",
+      "lastAttempt": "2026-12-17T01:24:31Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 126,
@@ -11463,20 +11517,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-16T19:03:21Z",
+  "lastAttempt": "2026-12-17T01:24:31Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 392,
-    "visibleTotal": 390,
-    "eventArtwork": 97,
+    "total": 393,
+    "visibleTotal": 391,
+    "eventArtwork": 98,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 97
+      "Showpass": 98
     }
   },
-  "artworkSearchCursor": "2027-01-21/mbmusic-113297-2027-01-21"
+  "artworkSearchCursor": "2027-01-22/mbmusic-113301-2027-01-22"
 }
