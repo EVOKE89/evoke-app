@@ -8970,6 +8970,58 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "showpass-1587723",
+      "showpassId": "1587723",
+      "title": "Soirée comédie avec Nile Séguin | CCFM",
+      "shortTitle": "Soirée comédie avec Nile Séguin | CCFM",
+      "category": "Comedy",
+      "date": "2027-02-13",
+      "startDate": "2027-02-13",
+      "startTime": "20:00",
+      "startsAt": "2027-02-13T20:00:00-05:00",
+      "venue": "Centre Culturel Franco-Manitobain",
+      "city": "Winnipeg",
+      "address": "340 Provencher Blvd",
+      "description": "Le Festival du Voyageur et le Winnipeg Comedy Festival célèbre la richesse culturelle, linguistique et humoristique de notre communauté en vous invitant à une Soirée comédie au CCFM!Pour cette soirée, l’énergique et talentueux Barney Morin saura réchauffer la salle plus vite qu’un verre de caribou. Avec son énergie contagieuse, il vous guidera à travers une soirée où le français, l’anglais et le franglais cohabitent sans besoin de Google Translate.En tête d’affiche, the one and only Nile Séguin (CBC, Just for Laughs)! Il sera accompagné d’une brochette d’humoristes sensationnels : Michel Roy (Rire Zone, Fou d’Rire), Zara Ramlal (LIM, Fringe Festival), Ben Niyomugabo (Impro, Fou d’Rire) et Pat Gagné (Rumours, @TeacherFromwpg). En plus, des invités surprises! Des perspectives uniques, des styles variés et une mission commune : vous faire rire jusqu’à ce que ça fasse mal. In a good way, évidemment. Pas besoin d’avoir passé ton test de français pour avoir du fun!DétailsDate : le samedi 13 févrierPortes ouvertes : 19h30Spectacle : 20hLieu : Relais du Voyageur, scène Sirius XM (CCFM, Salle Antoine-Gaborieau - 340, boul. Provencher)NB : La passe Voyageur et les passes de fin de semaine ne",
+      "tags": [
+        "Comedy",
+        "community_and_culture",
+        "fairs_and_festivals",
+        "comedy"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/fdv2027-feb13fev-ccfm/",
+      "ticketUrl": "https://www.showpass.com/fdv2027-feb13fev-ccfm/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-13T22:30:00-05:00",
+      "endTime": "22:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/e23e532b-835.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/e23e532b-835.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb13fev-ccfm/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/img-banner/fa86e5a5-2f4.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb13fev-ccfm/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/festival-du-voyageur/images/e23e532b-835.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/fdv2027-feb13fev-ccfm/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "showpass-1581334",
       "showpassId": "1581334",
       "title": "Love Songs with Jennifer Hanson & Friends",
@@ -11615,7 +11667,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-17T13:20:33Z",
+  "lastSuccess": "2026-12-17T19:06:18Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11624,8 +11676,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-17T13:20:33Z",
-      "lastAttempt": "2026-12-17T13:20:33Z",
+      "lastSuccess": "2026-12-17T19:06:18Z",
+      "lastAttempt": "2026-12-17T19:06:18Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11637,20 +11689,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-17T13:20:33Z",
+  "lastAttempt": "2026-12-17T19:06:18Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 395,
-    "visibleTotal": 393,
-    "eventArtwork": 100,
+    "total": 396,
+    "visibleTotal": 394,
+    "eventArtwork": 101,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 100
+      "Showpass": 101
     }
   },
-  "artworkSearchCursor": "2027-01-23/mbmusic-113313-2027-01-23"
+  "artworkSearchCursor": "2027-01-24/mbmusic-113314-2027-01-24"
 }
