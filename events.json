@@ -10011,6 +10011,66 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1588361",
+      "showpassId": "1588361",
+      "title": "Just For Laughs Showcase",
+      "shortTitle": "Just For Laughs Showcase",
+      "category": "Comedy",
+      "date": "2027-02-28",
+      "startDate": "2027-02-28",
+      "startTime": "20:00",
+      "startsAt": "2027-02-28T20:00:00-05:00",
+      "venue": "The Basement Winnipeg",
+      "city": "Winnipeg",
+      "address": "3740 Portage Ave",
+      "description": "Who's the next big comedy superstar coming out of Winnipeg? The talent scouts from the world-renowned Just For Laughs Comedy Festival are coming to town to find out!For one night only, some of Winnipeg's best comedians will take the stage to showcase their talent, deliver their best material, and compete for the opportunity to earn a coveted spot at the festival in Montreal.Expect an exciting night filled with fresh talent, big laughs, and plenty of memorable performances. Every comedian will be bringing their A-game, so you're guaranteed to see some of the city's funniest performers giving it their all.➕ What You’ll Get: Entry to Just For Laughs ShowcaseA live headline stand-up comedy performance by Winnipeg's rising comedy talentsAn intimate live comedy club experienceAccess to The Basement's food and drink service➕ Important Information:• Date: Sunday, February 28, 2027• Doors: 7:00 p.m.• Showtime: 8:30 p.m.Limited seats only!",
+      "tags": [
+        "Comedy",
+        "comedy",
+        "food",
+        "music",
+        "winnipeg",
+        "stand-up comedy",
+        "just for laughs",
+        "live entertainment",
+        "comedy showcase",
+        "local comedians",
+        "winnipeg events",
+        "comedy festival"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/",
+      "ticketUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-02-28T21:30:00-05:00",
+      "endTime": "21:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/4b9d3dbb-3d4.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/7049c3d9-518.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/httpswwwshowpasscomjust-for-laughs-showcase-conn3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "showpass-1581338",
       "showpassId": "1581338",
       "title": "The Maria Project",
@@ -10882,8 +10942,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11495,7 +11555,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-17T01:24:31Z",
+  "lastSuccess": "2026-12-17T07:24:11Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11504,11 +11564,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-17T01:24:31Z",
-      "lastAttempt": "2026-12-17T01:24:31Z",
+      "lastSuccess": "2026-12-17T07:24:11Z",
+      "lastAttempt": "2026-12-17T07:24:11Z",
       "status": "ok",
       "records": 86,
-      "rawRecords": 126,
+      "rawRecords": 125,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -11517,20 +11577,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-17T01:24:31Z",
+  "lastAttempt": "2026-12-17T07:24:11Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 393,
-    "visibleTotal": 391,
-    "eventArtwork": 98,
+    "total": 394,
+    "visibleTotal": 392,
+    "eventArtwork": 99,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 98
+      "Showpass": 99
     }
   },
-  "artworkSearchCursor": "2027-01-22/mbmusic-113301-2027-01-22"
+  "artworkSearchCursor": "2027-01-22/mbmusic-113649-2027-01-22"
 }
