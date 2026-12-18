@@ -9268,8 +9268,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -11484,6 +11484,65 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1584432",
+      "showpassId": "1584432",
+      "title": "Kenny Garrett and Sounds from the Ancestors",
+      "shortTitle": "Kenny Garrett and Sounds from the Ancestors",
+      "category": "Music",
+      "date": "2027-06-20",
+      "startDate": "2027-06-20",
+      "startTime": "19:30",
+      "startsAt": "2027-06-20T19:30:00-05:00",
+      "venue": "Desautels Concert Hall",
+      "city": "Winnipeg",
+      "address": "150 Dafoe Rd W",
+      "description": "NEA Jazz Master, Grammy Award-winner and living legend Kenny Garrett closes out the 2027 Winnipeg International Jazz Festival﻿\"...the most important alto saxophonist of his generation.\" - The Washington City Paper \"One of the most admired alto saxophonists in jazz after Charlie Parker...\" - The New York TimesKenny Garrett’s latest release, Sounds from the Ancestors, is a multifaceted album. Its music reaches beyond the confines of jazz, which is no surprise: the alto saxophonist and composer has cited Aretha Franklin and Marvin Gaye as important touchstones. Like Miles Davis’s seminal LP On the Corner, which transformed the influence of James Brown, Jimi Hendrix, and Sly Stone into a distinctive, polyrhythmic, groove-laden, improvisation-heavy sound, Sounds from the Ancestors creates its own space, marked by intellectual clarity, sonic ingenuity, and emotional heft.“The concept initially was about trying to get some of the musical sounds that I remembered as a kid growing up – sounds that lift your spirit, from people like John Coltrane, A Love Supreme; Aretha Franklin, Amazing Grace; Marvin Gaye, What’s Going On; and the spiritual side of the church,” Garrett explains. “When I sta",
+      "tags": [
+        "Music",
+        "music",
+        "community_and_culture",
+        "fairs_and_festivals",
+        "culture",
+        "jazz",
+        "jazz fest",
+        "family friendly",
+        "winnipeg",
+        "groove",
+        "r&b"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/kenny-garrett-and-sounds-from-the-ancestors/",
+      "ticketUrl": "https://www.showpass.com/kenny-garrett-and-sounds-from-the-ancestors/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-06-20T22:00:00-05:00",
+      "endTime": "22:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/27ede136-a97.jpg",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/27ede136-a97.jpg",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/kenny-garrett-and-sounds-from-the-ancestors/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/img-banner/36d1e4ca-30c.jpg",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/kenny-garrett-and-sounds-from-the-ancestors/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/jazz-winnipeg/images/27ede136-a97.jpg",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/kenny-garrett-and-sounds-from-the-ancestors/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113235-2027-06-24",
       "title": "Beatlemania: The Liverpool 4",
       "shortTitle": "Beatlemania: The Liverpool 4",
@@ -11667,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-17T19:06:18Z",
+  "lastSuccess": "2026-12-18T01:23:37Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11676,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-17T19:06:18Z",
-      "lastAttempt": "2026-12-17T19:06:18Z",
+      "lastSuccess": "2026-12-18T01:23:37Z",
+      "lastAttempt": "2026-12-18T01:23:37Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11689,20 +11748,20 @@
       }
     }
   },
-  "lastAttempt": "2026-12-17T19:06:18Z",
+  "lastAttempt": "2026-12-18T01:23:37Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 396,
-    "visibleTotal": 394,
-    "eventArtwork": 101,
+    "total": 397,
+    "visibleTotal": 395,
+    "eventArtwork": 102,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 101
+      "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-01-24/mbmusic-113314-2027-01-24"
+  "artworkSearchCursor": "2027-01-30/mbmusic-111777-2027-01-30"
 }
