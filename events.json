@@ -6540,7 +6540,7 @@
       "venue": "190 Rupert Avenue",
       "city": "Winnipeg",
       "address": "190 Rupert Ave",
-      "description": "WRC & HAUS OF PANDA PRESENT: WINTER GALACTIC A retro winter wonderland rave in the heart of Winnipeg. On January 23, Alloway Hall at the Manitoba Museum becomes a blue-and-white Y2K dreamscape, built around the biggest stage ever put inside the hall. Chrome, snow, stars and bass from doors to close. Winter Galactic is the first-ever team-up between Winnipeg Rave Community, the city's largest rave community since 2014, and Winnipeg's own HAUS OF PANDA ✦ LINEUP ✦ HAUS OF PANDA - RIVEX - ACX MONEY - GROOVE BELLE - KASH - SOUL SISTAS - GO-SAN ✦ DETAILS ✦ Saturday, January 23, 2027 Alloway Hall, Manitoba Museum 190 Rupert Avenue, Winnipeg, MB Doors: 8pm - 2am Ages: 18+ with valid photo ID ✦ DRESS THE THEME ✦ Blue, white, silver and chrome. Think Y2K snow bunny: puffers, metallics, glitter, goggles and anything that looks straight out of a 2000s video game.",
+      "description": "WRC & HAUS OF PANDA PRESENT: WINTER GALACTICA retro winter wonderland rave in the heart of Winnipeg. On January 23, Alloway Hall at the Manitoba Museum becomes a blue-and-white Y2K dreamscape, built around the biggest stage ever put inside the hall. Chrome, snow, stars and bass from doors to close.Winter Galactic is the first-ever team-up between Winnipeg Rave Community, the city's largest rave community since 2014, and Winnipeg's own HAUS OF PANDA✦ LINEUP ✦HAUS OF PANDA - RIVEX - ACX MONEY - GROOVE BELLE - KASH - SOUL SISTAS - GO-SAN✦ DETAILS ✦Saturday, January 23, 2027Alloway Hall, Manitoba Museum190 Rupert Avenue, Winnipeg, MBDoors: 8pm - 2amAges: 18+ with valid photo ID✦ DRESS THE THEME ✦Blue, white, silver and chrome. Think Y2K snow bunny: snow & ski outfits, puffers, metallics, glitter, goggles and anything that looks straight out of a 2000s video game.",
       "tags": [
         "Music",
         "music",
@@ -11726,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-18T01:23:37Z",
+  "lastSuccess": "2026-12-18T07:27:38Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-18T01:23:37Z",
-      "lastAttempt": "2026-12-18T01:23:37Z",
+      "lastSuccess": "2026-12-18T07:27:38Z",
+      "lastAttempt": "2026-12-18T07:27:38Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,11 +11748,11 @@
       }
     }
   },
-  "lastAttempt": "2026-12-18T01:23:37Z",
+  "lastAttempt": "2026-12-18T07:27:38Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 1,
+    "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
     "total": 397,
@@ -11763,5 +11763,5 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-01-30/mbmusic-111777-2027-01-30"
+  "artworkSearchCursor": "2027-02-02/mbmusic-113221-2027-02-02"
 }
