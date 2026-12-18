@@ -9776,7 +9776,7 @@
       "venue": "Fort Garry Hotel",
       "city": "Winnipeg",
       "address": "222 Broadway",
-      "description": "Tracy K: Blue Hues of Jazz - Early Jazz, Bluesy Swing, and Ragtime Manitoba’s Tracy K is an exceptionally expressive singer who delivers every line with conviction, whether in a soft whisper or a rafter-raising shout. With pointed sincerity, she plumbs the emotional depths of each song. A lively entertainer with chutzpah and a fondness for dancing, she croons, scats, and growls with rare versatility - and is also an accomplished harmonica player. Over her decades-long career, Tracy K has earned eight awards for vocals, harmonica, songwriting, and performance. Each of her four album releases reached No. 1 on roots radio charts, and she received a Western Canadian Music Award nomination for Blues Artist of the Year. She tours blues, jazz, and folk festivals, house concerts, and clubs, and has travelled to Memphis twice to take part in the International Blues Challenge. Tracy K is an alumna of the Toronto Blues Society’s Talent Search and Harmonica Workshop, as well as its prestigious Women’s Blues Revue and revered Blues Summit. Tracy K’s jazz performances range from duo sets to lavish concerts with the Thunder Bay Symphony Orchestra, with which she has performed twice. Drawing on th",
+      "description": "Tracy K: Blue Hues of Jazz - Early Jazz, Bluesy Swing, and RagtimeManitoba’s Tracy K is an exceptionally expressive singer who delivers every line with conviction, whether in a soft whisper or a rafter-raising shout. With pointed sincerity, she plumbs the emotional depths of each song. A lively entertainer with chutzpah and a fondness for dancing, she croons, scats, and growls with rare versatility - and is also an accomplished harmonica player.Over her decades-long career, Tracy K has earned eight awards for vocals, harmonica, songwriting, and performance. Each of her four album releases reached No. 1 on roots radio charts, and she received a Western Canadian Music Award nomination for Blues Artist of the Year. She tours blues, jazz, and folk festivals, house concerts, and clubs, and has travelled to Memphis twice to take part in the International Blues Challenge. Tracy K is an alumna of the Toronto Blues Society’s Talent Search and Harmonica Workshop, as well as its prestigious Women’s Blues Revue and revered Blues Summit.Tracy K’s jazz performances range from duo sets to lavish concerts with the Thunder Bay Symphony Orchestra, with which she has performed twice. Drawing on the r",
       "tags": [
         "Music",
         "music",
@@ -11726,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-18T13:17:02Z",
+  "lastSuccess": "2026-12-18T19:09:48Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-18T13:17:02Z",
-      "lastAttempt": "2026-12-18T13:17:02Z",
+      "lastSuccess": "2026-12-18T19:09:48Z",
+      "lastAttempt": "2026-12-18T19:09:48Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,7 +11748,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-18T13:17:02Z",
+  "lastAttempt": "2026-12-18T19:09:48Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11763,5 +11763,5 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-02-12/mbmusic-113249-2027-02-12"
+  "artworkSearchCursor": "2027-02-16/mbmusic-113250-2027-02-16"
 }
