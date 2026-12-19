@@ -864,3 +864,8 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 /* Keep long UUIDs and owner emails inside narrow operator dialogs. */
 .v891-ops-body,.v892-selected,.v892-management{grid-template-columns:minmax(0,1fr);}
 .v892-selected>*,.v892-management>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;}
+
+/* V8.9.3 - visible delete confirmation and guidance */
+.v893-delete-confirmation{border:1px solid #94372e;border-radius:8px;padding:12px;display:grid;gap:8px;overflow-wrap:anywhere;min-width:0;background:#fff5f2;}
+.v893-delete-confirmation[hidden]{display:none!important;}
+.v893-delete-hint{overflow-wrap:anywhere;}
