@@ -11726,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-19T20:05:42Z",
+  "lastSuccess": "2026-12-19T20:48:20Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-19T20:05:42Z",
-      "lastAttempt": "2026-12-19T20:05:42Z",
+      "lastSuccess": "2026-12-19T20:48:20Z",
+      "lastAttempt": "2026-12-19T20:48:20Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,7 +11748,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-19T20:05:42Z",
+  "lastAttempt": "2026-12-19T20:48:20Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11763,5 +11763,5 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2026-12-19/mbmusic-111992-2026-12-19"
+  "artworkSearchCursor": "2026-12-19/mbmusic-113622-2026-12-19"
 }
