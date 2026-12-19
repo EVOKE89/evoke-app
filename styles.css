@@ -698,7 +698,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
   .bottom-nav { box-sizing: border-box; min-width: 0; column-gap: 0; }
   .bottom-nav > .nav-item { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
   .bottom-nav > .nav-item > span:last-child { display: block; width: 100%; min-width: 0; text-align: center; overflow-wrap: anywhere; }
-  #view-profile.active::after { content: "EVOKE V8.8 - Winnipeg pilot"; display: block; margin: 24px auto 0; text-align: center; font-size: 11px; color: var(--muted); }
+  #view-profile.active::after { content: "EVOKE V8.9 - Pilot operator update"; display: block; margin: 24px auto 0; text-align: center; font-size: 11px; color: var(--muted); }
 }
 @media screen and (max-width: 600px), screen and (hover: none) and (pointer: coarse) {
   .bottom-nav { left: 0; right: 0; width: auto; max-width: none; margin: 0; border-left: 0; border-right: 0; border-radius: 0; padding-inline: max(4px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
@@ -815,3 +815,45 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 .v88-welcome-link{margin:8px 0 12px}.v88-wrap{max-width:100%;min-width:0;display:grid;gap:22px;padding-top:12px;overflow-wrap:anywhere}.v88-wrap h2,.v88-queue h2{margin:0 0 12px}.v88-wrap p,.v88-queue p{line-height:1.55}.v88-hero{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:25px;padding:clamp(20px,4vw,48px);background:#252821;color:#f5eee1;border-radius:20px;overflow:hidden}.v88-hero-copy{min-width:0}.v88-hero .eyebrow{color:#e2b87e}.v88-hero h1{font-size:clamp(39px,6.6vw,76px);line-height:1.02;letter-spacing:-.035em;margin:10px 0 16px;color:#fff8e9}.v88-hero h1 em{color:#dec08b}.v88-hero p{color:#e0d7c6}.v88-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.v88-hero .button{background:#e8c68b;color:#292b25;border-color:#e8c68b}.v88-hero .button-outline{background:transparent;color:#fff8e9;border-color:#cdbb9c}.v88-tag{font-size:12px;margin:12px 0 0}.v88-art{min-width:0;position:relative;min-height:290px;aspect-ratio:1/1;max-height:390px}.v88-paper{position:absolute;width:72%;height:85%;padding:7%;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #aa936b;box-shadow:0 12px 22px #1117;overflow:hidden}.v88-paper small,.v88-paper span{font-size:9px;letter-spacing:1.1px}.v88-paper strong{font:clamp(22px,3.8vw,48px)/.95 Georgia,serif;letter-spacing:-.025em}.v88-paper-back{background:#bd7050;color:#201c18;top:5%;left:0;transform:rotate(-8deg)}.v88-paper-front{background:#eee3cd;color:#252821;top:10%;left:20%;transform:rotate(6deg)}.v88-paper-front i{width:100%;height:28%;border:1px solid #a48f6d;background:repeating-linear-gradient(130deg,#d9bc8b 0 12px,#e6d5b6 12px 25px,#b36a4f 25px 29px);opacity:.85}.v88-journey,.v88-notice{border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);background:var(--paper,#fffdf9);min-width:0}.v88-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.v88-steps>div{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.v88-steps small{color:#8f4b35;font-weight:700}.v88-steps h3{margin:6px 0}.v88-steps p{margin:0;font-size:13px}.v88-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}.v88-two .cloud-panel{margin:0;min-width:0}.v88-notice details{border-top:1px solid var(--line);padding:12px 0}.v88-notice summary{font-weight:650;cursor:pointer;min-height:32px}.v88-form{display:grid;gap:12px;max-width:680px}.v88-form label{display:grid;gap:6px;font-weight:600}.v88-form select,.v88-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;background:#fffdf9;color:#292c26}.v88-form .v88-check{display:flex;align-items:flex-start;gap:10px;font-weight:400;font-size:14px}.v88-check input{flex:0 0 auto;min-width:18px;min-height:18px}.v88-form button{justify-self:start}.v88-list{display:grid;gap:10px}.v88-list article{border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere;min-width:0}.v88-list p{white-space:pre-wrap;overflow-wrap:anywhere}.v88-status{min-height:20px;color:var(--muted);font-size:13px}.v88-queue{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);min-width:0}.v88-wrap :focus-visible,.v88-queue :focus-visible{outline:2px solid #986047;outline-offset:3px}.v88-wrap .button,.v88-queue .button{min-height:44px;white-space:normal;max-width:100%;text-align:center}.v88-wrap .form-hint{margin:4px 0}.v88-wrap .cloud-panel{min-width:0}
 @media(max-width:680px){.v88-hero{grid-template-columns:minmax(0,1fr);gap:10px}.v88-art{min-height:200px;max-width:300px;width:100%;margin:auto}.v88-hero h1{font-size:clamp(32px,10vw,56px)}.v88-two{grid-template-columns:minmax(0,1fr)}.v88-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.v88-steps>div{padding:10px}.v88-actions>*{max-width:100%}.v88-art .v88-paper strong{font-size:clamp(22px,9vw,38px)}}
 @media(max-width:340px){.v88-steps{grid-template-columns:minmax(0,1fr)}}
+
+/* V8.9: moderation messages only. Keep V8.7.1 desktop and V8.5.2 phone navigation unchanged. */
+.v89-decision-status{font-size:13px;line-height:1.45;overflow-wrap:anywhere;margin:8px 0 0;}
+.v89-decision-status:empty{display:none;}
+.v89-decision-status[data-state="success"]{color:#285239;background:#e9f0e7;border:1px solid #b8cbb4;border-radius:8px;padding:9px 11px;}
+.v89-decision-status[data-state="error"],.v89-decision-status[data-state="warning"]{color:#8b362c;background:#f7e9e4;border:1px solid #d9b0a5;border-radius:8px;padding:9px 11px;}
+#v86Queue .v86-note{width:100%;min-width:0;}
+/* Long moderation record identifiers must wrap inside narrow operator dialogs. */
+.v83-ops .v83-review .tiny-note{white-space:normal;overflow-wrap:anywhere;word-break:break-word;letter-spacing:.035em;}
+
+/* V8.9.1 organizer onboarding. Navigation rules intentionally unchanged. */
+.v891-portal,.v891-work,.v891-operator,.v891-ops-body{min-width:0;overflow-wrap:anywhere;}
+.v891-portal{max-width:1040px;margin:0 auto;display:grid;gap:18px;}
+.v891-hero{padding:clamp(22px,5vw,48px);border-radius:20px;background:#292c26;color:#f4ecdf;box-shadow:0 12px 36px rgba(38,35,28,.12);}
+.v891-hero .eyebrow,.v891-hero em{color:#d9b883;}
+.v891-hero h1{font-size:clamp(32px,6vw,62px);line-height:1.05;margin:14px 0;letter-spacing:-.025em;}
+.v891-hero p{max-width:620px;color:#f4ecdf;line-height:1.65;}
+.v891-tag{font-size:.8rem;letter-spacing:.08em;}
+.v891-portal .cloud-panel{margin:0;}
+.v891-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0;}
+.v891-actions>*{max-width:100%;white-space:normal;text-align:center;}
+.v891-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0;}
+.v891-grid>div{border:1px solid #ddd2bd;background:#fbf6ea;border-radius:12px;padding:16px;display:grid;gap:5px;}
+.v891-grid strong{font-size:1.6rem;color:#292c26;}.v891-grid span,.v891-row small{font-size:.85rem;color:#625b50;}
+.v891-state{color:#34543e;font-weight:700;}
+.v891-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:13px 0;border-bottom:1px solid #ddd2bd;min-width:0;}
+.v891-row>div:first-child{display:grid;gap:5px;min-width:0;flex:1 1 210px;}
+.v891-help,.v891-operator{border:1px solid #ded4c1;border-radius:12px;padding:16px;background:#fffdf8;}
+.v891-help summary,.v891-operator summary{cursor:pointer;font-weight:700;color:#292c26;overflow-wrap:anywhere;}
+.v891-help li{margin:8px 0;line-height:1.5;}.v891-demo{padding:12px 0 0;}
+.v891-ops-body{display:grid;gap:12px;margin-top:15px;}
+.v891-ops-body form{display:grid;gap:10px;min-width:0;padding:8px 0;}
+.v891-ops-body label{display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:600;}
+.v891-ops-body input:not([type=checkbox]),.v891-ops-body select,.v891-ops-body textarea{width:100%;max-width:100%;min-width:0;padding:11px;border:1px solid #cfc4af;background:#fff;border-radius:8px;font:inherit;color:#292c26;}
+.v891-ops-body .v891-check{display:flex;align-items:flex-start;gap:8px;font-weight:400;}.v891-check input{flex-shrink:0;}
+.v891-ops-body button{white-space:normal;max-width:100%;justify-self:start;}
+.v891-ops-status,.v891-code-status{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.9rem;line-height:1.5;}
+.v891-ops-status[data-state=error]{color:#94372e;}.v891-ops-status[data-state=success]{color:#34543e;}
+@media(max-width:480px){.v891-hero{padding:22px 17px;}.v891-grid>div{padding:12px;}.v891-actions .button{font-size:.84rem;}.v891-help,.v891-operator{padding:12px;}}
+/* Keep the login form above the fold on desktop, and show dashboard first for signed-in organizers. */
+@media(min-width:900px){.v891-portal{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;}.v891-portal>.v891-hero{display:flex;flex-direction:column;justify-content:center;}.v891-hero h1{font-size:clamp(36px,4.3vw,52px);}.v891-portal>.cloud-panel:not(.v891-work){display:flex;flex-direction:column;justify-content:center;}.v891-portal>.v891-work,.v891-portal>.v891-help,.v891-portal>.v891-actions{grid-column:1/-1;}}
+.v891-portal.v891-signed-in{grid-template-columns:minmax(0,1fr);}.v891-portal.v891-signed-in>.v891-hero{padding:22px 24px;}.v891-portal.v891-signed-in>.v891-hero h1{font-size:clamp(28px,4vw,42px);}.v891-portal.v891-signed-in>.v891-work{grid-row:2;}.v891-portal.v891-signed-in>.cloud-panel:not(.v891-work){grid-row:3;}
