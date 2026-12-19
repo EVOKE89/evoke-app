@@ -825,7 +825,7 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 /* Long moderation record identifiers must wrap inside narrow operator dialogs. */
 .v83-ops .v83-review .tiny-note{white-space:normal;overflow-wrap:anywhere;word-break:break-word;letter-spacing:.035em;}
 
-/* V8.9.1 organizer onboarding. Navigation rules intentionally unchanged. */
+/* V8.9.2 organizer onboarding. Navigation rules intentionally unchanged. */
 .v891-portal,.v891-work,.v891-operator,.v891-ops-body{min-width:0;overflow-wrap:anywhere;}
 .v891-portal{max-width:1040px;margin:0 auto;display:grid;gap:18px;}
 .v891-hero{padding:clamp(22px,5vw,48px);border-radius:20px;background:#292c26;color:#f4ecdf;box-shadow:0 12px 36px rgba(38,35,28,.12);}
@@ -857,3 +857,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 /* Keep the login form above the fold on desktop, and show dashboard first for signed-in organizers. */
 @media(min-width:900px){.v891-portal{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:stretch;}.v891-portal>.v891-hero{display:flex;flex-direction:column;justify-content:center;}.v891-hero h1{font-size:clamp(36px,4.3vw,52px);}.v891-portal>.cloud-panel:not(.v891-work){display:flex;flex-direction:column;justify-content:center;}.v891-portal>.v891-work,.v891-portal>.v891-help,.v891-portal>.v891-actions{grid-column:1/-1;}}
 .v891-portal.v891-signed-in{grid-template-columns:minmax(0,1fr);}.v891-portal.v891-signed-in>.v891-hero{padding:22px 24px;}.v891-portal.v891-signed-in>.v891-hero h1{font-size:clamp(28px,4vw,42px);}.v891-portal.v891-signed-in>.v891-work{grid-row:2;}.v891-portal.v891-signed-in>.cloud-panel:not(.v891-work){grid-row:3;}
+
+/* V8.9.2: private organizer management; navigation unchanged. */
+.v892-selected,.v892-management{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal;border:1px solid #ded4c1;border-radius:10px;background:#fffdf8;padding:12px;display:grid;gap:8px;}
+.v892-selected p,.v892-management p{margin:0;}.v892-management h3{margin:0;}.v892-management .v892-danger{color:#94372e;border-color:#94372e;}.v892-warning{color:#94372e;font-weight:600;}.v892-count{font-size:.8rem;overflow-wrap:anywhere;}.org-status-archived{background:#e4dfd3;color:#625b50;}
+/* Keep long UUIDs and owner emails inside narrow operator dialogs. */
+.v891-ops-body,.v892-selected,.v892-management{grid-template-columns:minmax(0,1fr);}
+.v892-selected>*,.v892-management>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;}
