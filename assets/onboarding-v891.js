@@ -1,4 +1,4 @@
-/* EVOKE V8.9.6: organizer management and pilot. All access decisions are server-side. */
+/* EVOKE V8.9.7: organizer management and pilot. All access decisions are server-side. */
 (function(root){'use strict';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const list=v=>Array.isArray(v)?v:[];
@@ -13,11 +13,42 @@
  async function rpc(c,n,args={}){return call(c,'evoke_onboarding_'+n+'_v891',args);}
  async function verify(c,uid){const r=await c.auth.getUser();if(r.error||!uid||r.data?.user?.id!==uid)throw Error('Account changed. Sign in again.');}
  const help=`<details class="v891-help"><summary>Organizer quick-start guide</summary><ol><li>Sign in with the account EVOKE prepared for your authorized representative. Use account setup to choose your own password.</li><li>In your dashboard, review your organization details and submit for approval. EVOKE checks your authority.</li><li>Ask EVOKE to connect your source for a read-only imported catalogue. Submit an event you manage, or request an individual verified association for management tools.</li><li>On the event day, issue a separate attendance code privately to each attendee. Codes expire in 15 minutes; they do not verify physical presence.</li><li>After the event, open an impact report, review public feedback and magazine references, and export a PDF or CSV. Private statistics and sponsor quotations are excluded from assigned imported-event reports.</li><li>Send private pilot feedback. Please do not include customer contact information or credentials.</li></ol></details>`;
+ // V8.9.7: account-aware entry points are presentation only, not authorization.
+ const statuses=new Set(['draft','pending','approved','rejected','withdrawn','suspended','archived']);
+ async function ownProfile(c,user){
+  if(!c||!user?.id)return null;
+  const r=await call(c,'evoke_onboarding_mine_v891');
+  await verify(c,user.id);
+  const p=r?.profile;
+  return p&&typeof p.id==='string'&&typeof p.name==='string'&&statuses.has(p.status)?{id:p.id,name:p.name,status:p.status}:null;
+ }
+ let navSeq=0,navProfile=null,navUser=null,navPortal=false;
+ function paintNavigation(){
+  const entry=document.getElementById('v897OrganizerEntry');
+  const text=navPortal?'Back to Discover':navProfile?.status==='approved'?'Organizer Dashboard':navProfile?'My Organization':'For Organizers';
+  if(entry){entry.href=href(navPortal?{}:{organizer:1});entry.querySelector('span').textContent=text;entry.setAttribute('aria-label',text);}
+  const banner=document.querySelector('[data-v897-discover]');
+  if(banner){
+   banner.querySelector('[data-v897-discover-kicker]').textContent=navProfile?'YOUR ORGANIZATION · '+label(navProfile.status):'EVOKE · ORGANIZERS & BUSINESS';
+   banner.querySelector('[data-v897-discover-heading]').textContent=navProfile?'Welcome, '+navProfile.name:'Meet the people behind the experience.';
+   banner.querySelector('[data-v897-discover-copy]').textContent=navProfile?.status==='approved'?'Open your connected event catalogue, audience feedback and available reports.':navProfile?'Review your organization profile and its approval status.':'Explore local organizers and creator opportunities.';
+   banner.querySelector('[data-v897-discover-link]').textContent=(navProfile?.status==='approved'?'Open Organizer Dashboard':navProfile?'My Organization':'For Organizers')+' →';
+  }
+  for(const host of document.querySelectorAll('[data-v897-account]')){
+   host.innerHTML=navProfile?`<p class="eyebrow">MY ORGANIZATION</p><h2>${esc(navProfile.name)}</h2><p class="v897-account-state">${esc(label(navProfile.status))}</p><p>Open your organization profile, connected event catalogue and available management tools.</p>`:`<p class="eyebrow">FOR ORGANIZERS</p><h2>Bring your organization to EVOKE.</h2><p>${navUser?'Create or manage your organization profile with this EVOKE account.':'Have an invited organization account? Sign in to manage your events and profile.'}</p>`;
+   host.insertAdjacentHTML('beforeend',`<a class="button" href="${esc(href({organizer:1}))}">${esc(navProfile?.status==='approved'?'Open Organizer Dashboard':navProfile?'My Organization':navUser?'Organizer Dashboard':'Organizer sign-in')} →</a>`);
+  }
+ }
+ async function updateNavigation(c,user,portal=false){
+  const seq=++navSeq;navProfile=null;navUser=user?.id||null;navPortal=!!portal;paintNavigation();
+  if(!user||!c)return;
+  try{const p=await ownProfile(c,user);if(seq!==navSeq)return;navProfile=p;paintNavigation();}catch{ /* keep the generic link if lookup fails */ }
+ }
  function renderPortal(host,c,user,authMarkup,recovering=false){
-  host.innerHTML=`<div class="v891-portal${user&&!recovering?' v891-signed-in':''}"><section class="v891-hero"><p class="eyebrow">EVOKE · ORGANIZER PARTNERS</p><h1>Beyond the event.<br><em>Discover your impact.</em></h1><p>Connect with audiences, understand their feelings and discover the stories your events inspire.</p><p class="v891-tag">Winnipeg · Invitation-only pilot · No payment required · V8.9.6</p></section>${authMarkup}${recovering?'':`<section class="cloud-panel v891-work"><p class="eyebrow">YOUR ORGANIZER DASHBOARD</p><div class="v891-dashboard" aria-live="polite">${user?'Checking your organizer access…':'Use your invited account. To choose a first password, enter your business email above and request the setup link. Open it in the same browser. No public registration.'}</div></section>${help}<details class="v891-help"><summary>Explore a demonstration impact report</summary><div class="v891-demo"><p class="eyebrow">FICTIONAL SAMPLE · NOT ACTUAL EVENT DATA</p><h2>Example: Winter Arts Evening</h2><div class="v891-grid"><div><strong>12</strong><span>Example public reviews</span></div><div><strong>80%</strong><span>Example inspired (8 of 10)</span></div><div><strong>4.5 / 5</strong><span>Example average rating</span></div><div><strong>3</strong><span>Example public magazines</span></div></div><p>These numbers only illustrate the dashboard. They do not describe Manitoba Music or any real event.</p></div></details>`}<div class="v891-actions">${link('Regular account',{account:1})}${link('Pilot welcome & feedback',{pilot:1})}${link('Explore EVOKE',{})}</div></div>`;
+  host.innerHTML=`<div class="v891-portal${user&&!recovering?' v891-signed-in':''}"><section class="v891-hero"><div class="v897-portal-return">${link('← Back to Discover',{})}</div><p class="eyebrow">EVOKE · ORGANIZER PARTNERS</p><h1>Beyond the event.<br><em>Discover your impact.</em></h1><p>Connect with audiences, understand their feelings and discover the stories your events inspire.</p><p class="v891-tag">Winnipeg · Invitation-only pilot · No payment required · V8.9.7</p></section>${authMarkup}${recovering?'':`<section class="cloud-panel v891-work"><p class="eyebrow">YOUR ORGANIZER DASHBOARD</p><div class="v891-dashboard" aria-live="polite">${user?'Checking your organizer access…':'Use your invited account. To choose a first password, enter your business email above and request the setup link. Open it in the same browser. No public registration.'}</div></section>${help}<details class="v891-help"><summary>Explore a demonstration impact report</summary><div class="v891-demo"><p class="eyebrow">FICTIONAL SAMPLE · NOT ACTUAL EVENT DATA</p><h2>Example: Winter Arts Evening</h2><div class="v891-grid"><div><strong>12</strong><span>Example public reviews</span></div><div><strong>80%</strong><span>Example inspired (8 of 10)</span></div><div><strong>4.5 / 5</strong><span>Example average rating</span></div><div><strong>3</strong><span>Example public magazines</span></div></div><p>These numbers only illustrate the dashboard. They do not describe Manitoba Music or any real event.</p></div></details>`}<div class="v891-actions">${link('Regular account',{account:1})}${link('Pilot welcome & feedback',{pilot:1})}${link('Back to Discover',{})}</div></div>`;
   if(!user||!c||recovering)return;
   const el=host.querySelector('.v891-dashboard');
-  if(!root.EvokeOrganizers?.mount){el.innerHTML=`<p role="alert">Workspace module unavailable. Activate the EVOKE V8.9.6 update.</p>${link('Open organizer workspace',{organizers:1,tab:'workspace'})}`;return;}
+  if(!root.EvokeOrganizers?.mount){el.innerHTML=`<p role="alert">Workspace module unavailable. Activate the EVOKE V8.9.7 update.</p>${link('Open organizer workspace',{organizers:1,tab:'workspace'})}`;return;}
   el.replaceChildren();root.EvokeOrganizers.mount(el,c,new URLSearchParams('tab=workspace'),{client:c,user}).catch(e=>{if(el.isConnected)el.textContent=message(e);});
  }
  function mountOperator(parent,c,user){if(!parent||!c||!user)return;const section=document.createElement('details');section.className='v891-operator';section.id='v891Operator';section.innerHTML='<summary>Manage organizers · profile transfer & imported events</summary><div class="v891-ops-body"><p>Open to load current profiles and registered events.</p></div>';parent.append(section);const el=section.querySelector('.v891-ops-body'),uid=user.id;let loaded=false,busy=false,profiles=[],events=[],offset=0,profileOffset=0,profileMore=false,pendingDelete=null;
@@ -75,5 +106,5 @@
    case 'unlink':if(!ev?.link_id||!note||!confirm('Revoke the selected event association?'))return;return run(async()=>{if(!await rpc(c,'unlink',{p_link:ev.link_id,p_note:note}))throw Error('Revocation was not confirmed.');form.reset();try{await getProfiles();await getEvents();}catch{profiles=[];events=[];renderProfiles();renderEvents();throw Error('Revocation recorded; refresh failed. Reopen the console.');}},'Association revoked.');
   }};
  }
- root.EvokeOnboarding=Object.freeze({renderPortal,mountOperator});
+ root.EvokeOnboarding=Object.freeze({renderPortal,mountOperator,ownProfile,paintNavigation,updateNavigation});
 })(typeof window==='undefined'?globalThis:window);
