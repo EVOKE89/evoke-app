@@ -3015,58 +3015,6 @@
       "soldOut": false
     },
     {
-      "id": "showpass-1495136",
-      "showpassId": "1495136",
-      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
-      "category": "Community",
-      "date": "2026-12-19",
-      "startDate": "2026-12-19",
-      "startTime": "09:15",
-      "startsAt": "2026-12-19T09:15:00-05:00",
-      "venue": "Royal Canadian Mint - Winnipeg",
-      "city": "Winnipeg",
-      "address": "520 Lagimodiere Blvd",
-      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
-      "tags": [
-        "Community",
-        "community_and_culture",
-        "hobbies_and_special_interests",
-        "science_and_technology"
-      ],
-      "artists": [],
-      "source": "Showpass",
-      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
-      "imported": true,
-      "soldOut": false,
-      "cancelled": false,
-      "endsAt": "2026-12-31T16:30:00-05:00",
-      "endTime": "16:30",
-      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-      "artwork": [
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event artwork",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
-          "kind": "event banner",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        },
-        {
-          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
-          "kind": "event thumbnail",
-          "source": "Showpass",
-          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
-        }
-      ],
-      "imageSource": "Showpass"
-    },
-    {
       "id": "mbmusic-113466-2026-12-20",
       "title": "Album Release Concert: Northshore & Rivers",
       "shortTitle": "Album Release Concert: Northshore & Rivers",
@@ -3185,6 +3133,58 @@
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113394/the-original-eagles-tribute",
       "imported": true,
       "soldOut": false
+    },
+    {
+      "id": "showpass-1495136",
+      "showpassId": "1495136",
+      "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
+      "category": "Community",
+      "date": "2026-12-20",
+      "startDate": "2026-12-20",
+      "startTime": "09:15",
+      "startsAt": "2026-12-20T09:15:00-05:00",
+      "venue": "Royal Canadian Mint - Winnipeg",
+      "city": "Winnipeg",
+      "address": "520 Lagimodiere Blvd",
+      "description": "Our 45-minute tours are fun, educational and perfect for all ages. Every tour is personally led by one of our knowledgeable guides who will walk you through the production process, offer insights on our major milestones and entertain you with unique stories about the Mint. Tours are available in both official languages. Tour Highlights Get a bird’s eye view at our production floor Learn about the state-of-the art technology used to mass produce circulation coins Learn about the skill and precision that goes into coin design Learn about our record-breaking “Million Dollar Coin” Get up close and personal with the 2010 Vancouver medals Ticket Information Please arrive 10-15 minutes prior to your tour to allow ample time to check in. Parking is plentiful and free in the Mint parking lot. Accessible facilities and on-site wheelchair available Due to our fluctuating production schedules, not all tours are guaranteed to view live coin production during your visit.",
+      "tags": [
+        "Community",
+        "community_and_culture",
+        "hobbies_and_special_interests",
+        "science_and_technology"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2026-12-31T16:30:00-05:00",
+      "endTime": "16:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/img-banner/4e0cd494-7e7.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/royal-canadian-mint-winnipeg/images/2f7d464b-896.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-royal-canadian-mint-guided-tours-english/"
+        }
+      ],
+      "imageSource": "Showpass"
     },
     {
       "id": "mbmusic-113678-2026-12-21",
@@ -11726,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-19T21:05:49Z",
+  "lastSuccess": "2026-12-19T21:36:13Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-19T21:05:49Z",
-      "lastAttempt": "2026-12-19T21:05:49Z",
+      "lastSuccess": "2026-12-19T21:36:13Z",
+      "lastAttempt": "2026-12-19T21:36:13Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,7 +11748,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-19T21:05:49Z",
+  "lastAttempt": "2026-12-19T21:36:13Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11763,5 +11763,5 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2026-12-26/mbmusic-113457-2026-12-26"
+  "artworkSearchCursor": "2026-12-26/mbmusic-113694-2026-12-26"
 }
