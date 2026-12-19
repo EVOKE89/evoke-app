@@ -9268,8 +9268,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9421,8 +9421,8 @@
         "piano"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -9868,8 +9868,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Kerson Leong"
+        "Kerson Leong",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -10971,8 +10971,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/7-tilting-at-windmills/",
@@ -11054,8 +11054,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11726,7 +11726,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-18T19:09:48Z",
+  "lastSuccess": "2026-12-19T01:23:18Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11735,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-18T19:09:48Z",
-      "lastAttempt": "2026-12-18T19:09:48Z",
+      "lastSuccess": "2026-12-19T01:23:18Z",
+      "lastAttempt": "2026-12-19T01:23:18Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,7 +11748,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-18T19:09:48Z",
+  "lastAttempt": "2026-12-19T01:23:18Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11763,5 +11763,5 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-02-16/mbmusic-113250-2027-02-16"
+  "artworkSearchCursor": "2027-02-19/mbmusic-113231-2027-02-19"
 }
