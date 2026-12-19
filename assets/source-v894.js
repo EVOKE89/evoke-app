@@ -1,4 +1,4 @@
-/* EVOKE V8.9.5 - read-only imported event catalogue; V8.9.4 RPC contract unchanged. */
+/* EVOKE V8.9.6 - read-only imported event catalogue; V8.9.4 RPC contract unchanged. */
 (function(root){'use strict';
  const SOURCES=Object.freeze({manitoba_music:'Manitoba Music · manitobamusic.com',showpass:'Showpass · showpass.com'});
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -63,10 +63,73 @@
   async function run(job){if(busy)return;busy=true;for(const n of el.querySelectorAll('button,input,select,textarea'))n.disabled=true;status('Working…');try{await verify(c,uid);if(alive())await job();}catch(e){status(err(e));}finally{busy=false;if(alive()){for(const n of el.querySelectorAll('button,input,select,textarea'))n.disabled=false;sync();}}}
   async function inspect(){state=null;selected=profiles.find(p=>p.id===get('[name=source_profile]').value)||null;const p=selected;get('[name=source_note]').value='';get('[name=source_confirm]').checked=false;get('[data-v894-target]').textContent=p?`${p.name} · ${p.status} · owner ${p.owner_email||p.owner_id} · profile ${p.id}`:'Select an exact profile.';if(!p){status('Select an organizer.');return;}const r=await rpc(c,'evoke_source_connection_v894',{p_profile:p.id});await verify(c,uid);if(!alive())return;state=r;if(r?.connected&&Object.hasOwn(SOURCES,r.source_key))get('[name=source_key]').value=r.source_key;status(r?.connected?`${r.active?'Connected':'Inactive — profile changed; reconnect explicitly'}: ${SOURCES[r.source_key]||r.source_key}`:'No source connected.');}
   async function search(){selected=null;state=null;get('[data-v894-target]').textContent='Select an exact profile.';get('[name=source_note]').value='';get('[name=source_confirm]').checked=false;get('[name=source_profile]').innerHTML='<option value="">Select an organizer</option>';const r=await rpc(c,'evoke_organizer_profiles_v892',{p_query:get('[name=source_query]').value,p_status:'all',p_offset:0});await verify(c,uid);if(!alive())return;profiles=Array.isArray(r)?r.slice(0,40):[];get('[name=source_profile]').innerHTML+=[...profiles].map(p=>`<option value="${esc(p.id)}">${esc(p.name)} · ${esc(p.status)} · ${esc(p.owner_email||p.owner_id)}</option>`).join('');status(`${profiles.length} profiles found${r?.length>40?' (first 40; refine your search)':''}. Choose the correct owner.`);}
-  section.ontoggle=()=>{if(!section.open||loaded)return;loaded=true;el.innerHTML=`<p class="form-hint">Connect an already imported source for a verified organization. This adds a read-only catalogue and public feedback overview, not event ownership or new report/attendance permissions. For management, retain the existing individual association workflow.</p><form data-v894-search-form><label>Find organizer<input name="source_query" maxlength="254" placeholder="Name or exact email"></label><button class="button button-outline button-small">Search organizers</button></form><label>Organizer<select name="source_profile"><option value="">Select an organizer</option></select></label><p data-v894-target class="v894-target">Select an exact profile.</p><label>Imported source<select name="source_key">${Object.entries(SOURCES).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select></label><label>Evidence / reason (10–500 characters)<textarea name="source_note" rows="3" maxlength="500" placeholder="Record verified authorization or reason for disconnecting"></textarea></label><label class="v891-check"><input type="checkbox" name="source_confirm"> I verified the exact organization/account and understand this connection only displays public source data.</label><div class="v891-actions"><button type="button" class="button button-small" data-v894-connect disabled>Connect / reconnect source</button><button type="button" class="button button-outline button-small" data-v894-disconnect disabled>Disconnect source</button></div><p data-v894-ops-status role="status" aria-live="polite"></p>`;run(search);};
+  section.ontoggle=()=>{if(!section.open||loaded)return;loaded=true;el.innerHTML=`<p class="form-hint">Connect an already imported source for a verified organization. This adds a read-only catalogue and public feedback overview, not event ownership or new report/attendance permissions. For management, retain the existing individual association workflow.</p><form data-v894-search-form><label>Find organizer<input name="source_query" maxlength="254" placeholder="Name or exact email"></label><button class="button button-outline button-small">Search organizers</button></form><label>Organizer<select name="source_profile"><option value="">Select an organizer</option></select></label><p data-v894-target class="v894-target">Select an exact profile.</p><label>Imported source<select name="source_key">${Object.entries(SOURCES).map(([k,n])=>`<option value="${esc(k)}">${esc(n)}</option>`).join('')}</select></label><label>Evidence / reason (10–500 characters)<textarea name="source_note" rows="3" maxlength="500" placeholder="Record verified authorization or reason for disconnecting"></textarea></label><label class="v891-check"><input type="checkbox" name="source_confirm"> I verified the exact organization/account and understand that the connected public catalogue is displayed in the workspace and public profile, without granting event ownership.</label><div class="v891-actions"><button type="button" class="button button-small" data-v894-connect disabled>Connect / reconnect source</button><button type="button" class="button button-outline button-small" data-v894-disconnect disabled>Disconnect source</button></div><p data-v894-ops-status role="status" aria-live="polite"></p>`;run(search);};
   el.onsubmit=e=>{if(e.target.matches('[data-v894-search-form]')){e.preventDefault();e.stopPropagation();run(search);}};
   el.onchange=e=>{if(e.target.matches('[name=source_profile]'))run(inspect);if(e.target.matches('[name=source_key]'))get('[name=source_confirm]').checked=false;};
   el.onclick=e=>{const b=e.target.closest('[data-v894-connect],[data-v894-disconnect]');if(!b||busy||b.disabled||!selected||state===null)return;const p=selected,action=b.matches('[data-v894-connect]')?'connect':'disconnect',source=get('[name=source_key]').value,note=get('[name=source_note]').value.trim();if(note.length<10||!get('[name=source_confirm]').checked){status('Provide a reason of at least 10 characters and confirm the exact account.');return;}run(async()=>{const r=await rpc(c,'evoke_source_manage_v894',{p_profile:p.id,p_owner:p.owner_id,p_revision:p.revision,p_action:action,p_source:action==='connect'?source:null,p_note:note,p_confirm:true,p_expected:state.connection_id||null});if(r?.profile_id!==p.id||r.connected!==(action==='connect'))throw Error('Decision not confirmed. Refresh before retrying.');try{await inspect();}catch(e){state=null;status('Decision recorded; refresh failed. Search again before retrying.');}});};
  }
- root.EvokeSource=Object.freeze({selectRows,totals,csv,mountCatalogue,mountOperator});
+ // Public profile discovery uses the same deduplicated directory as the private workspace.
+ // Verified associations come only from the public server projection, not from client source matching.
+ function publicRows(data,connection,today){
+  const key=connection?.source_key, verified=new Map(), matching=new Map(), catalogue=new Map();
+  for(const a of Array.isArray(connection?.events)?connection.events:[]){
+   if(!a||!idOK(a.event_id)||typeof a.title!=='string'||!a.title.trim()||!day(a.starts)||!day(a.ends)||a.ends<a.starts||a.ends<today)continue;
+   verified.set(a.event_id,a);
+  }
+  const known=new Set();
+  if(data){if(!Array.isArray(data.events))throw Error('Invalid event directory.');
+   for(const e of data.events)if(e&&typeof e.id==='string')known.add(e.id);
+   for(const k of Object.keys(SOURCES))for(const row of selectRows(data,k))if(!catalogue.has(row.id))catalogue.set(row.id,row);
+   if(Object.hasOwn(SOURCES,key))for(const row of selectRows(data,key))matching.set(row.id,row);
+  }
+  const out=new Map();
+  for(const row of matching.values())if(row.ends>=today&&!row.cancelled)out.set(row.id,{...row,connected:true,verified:false,inDirectory:true});
+  for(const [id,a] of verified){
+   const row=matching.get(id)||catalogue.get(id);
+   if(row){
+    if(row.cancelled||row.ends<today)continue;
+    // Do not claim verification if the published schedule or title differs from the registered association.
+    if(row.conflict||a.starts!==row.starts||a.ends!==row.ends||a.title!==row.title){if(out.has(id))out.set(id,{...out.get(id),conflict:true});continue;}
+    out.set(id,{...row,connected:matching.has(id),verified:true,inDirectory:true});
+   }else if(!known.has(id)){
+    out.set(id,{id,title:a.title,starts:a.starts,ends:a.ends,city:'',venue:'',sourceUrl:'',connected:false,verified:true,inDirectory:false,conflict:false});
+   }
+  }
+  return [...out.values()].sort((a,b)=>a.starts.localeCompare(b.starts)||a.title.localeCompare(b.title)||a.id.localeCompare(b.id));
+ }
+ function mountPublicCatalogue(host,c,profile){
+  if(!host||!c||!profile)return;
+  let seq=0,rows=[],page=0,query='';const size=15;
+  const alive=t=>host.isConnected&&seq===t;
+  const heading='<h2 class="org-subheading">Upcoming imported events</h2>';
+  const retry='<button type="button" class="button button-outline button-small" data-v896-refresh>Refresh events</button>';
+  function render(){const list=host.querySelector('[data-v896-list]');if(!list)return;
+   const found=rows.filter(e=>[e.title,e.venue,e.city,e.starts,e.ends].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
+   const max=Math.max(0,Math.ceil(found.length/size)-1);page=Math.min(page,max);
+   list.innerHTML=found.slice(page*size,page*size+size).map(e=>{
+    const tag=!e.inDirectory?'Verified association · registered schedule; confirm current details':e.conflict?'Schedule needs confirmation · public listing':e.verified?'Verified event association':'Published in connected source catalogue';
+    return `<article class="v896-public-event" data-public-event="${esc(e.id)}"><div class="v896-event-date"><strong>${esc(e.starts)}</strong>${e.ends!==e.starts?`<small>to ${esc(e.ends)}</small>`:''}</div><div class="v896-event-copy"><h3>${esc(e.title)}</h3>${e.venue||e.city?`<p class="org-meta">${esc([e.venue,e.city].filter(Boolean).join(' · '))}</p>`:''}<p class="v896-event-label">${esc(tag)}</p></div><div class="v896-event-links">${e.inDirectory?`<a class="button button-outline button-small" href="${esc(eventHref(e.id))}">View event →</a>`:''}${e.sourceUrl?`<a class="org-external" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" href="${esc(e.sourceUrl)}">Original listing ↗</a>`:''}</div></article>`;
+   }).join('')||'<div class="org-empty">No upcoming imported events match this search.</div>';
+   host.querySelector('[data-v896-page]').textContent=`${found.length} upcoming / current listings · Page ${page+1} of ${max+1}`;
+   host.querySelector('[data-v896-prev]').disabled=page===0;host.querySelector('[data-v896-next]').disabled=page===max;
+  }
+  async function load(){const t=++seq;page=0;query='';rows=[];host.innerHTML=heading+'<p role="status">Checking connected public events…</p>';
+   try{const connection=await rpc(c,'evoke_org_public_events_v896',{p_profile:profile.id});if(!alive(t))return;
+    if(connection?.available!==true){host.innerHTML=heading+'<div class="org-empty">This profile is no longer available. Refresh the profile page.</div>';return;}
+    if(connection.source_key!=null&&!Object.hasOwn(SOURCES,connection.source_key))throw Error('Unsupported event source.');
+    const links=Array.isArray(connection.events)?connection.events:[];let data=null,feedError='';
+    if(connection.source_key||links.length){try{const response=await fetch(new URL('events.json',new URL('./',document.baseURI)),{cache:'no-store'});if(!response.ok)throw Error('The current public event directory could not load.');data=await response.json();if(!Array.isArray(data?.events))throw Error('Invalid public event directory.');}catch(e){data=null;feedError=err(e);}}
+    if(!alive(t))return;rows=publicRows(data,connection,iso());
+    const desc=connection.source_key?`Source: ${esc(SOURCES[connection.source_key])}. Publicly listed events may be organized by other artists or venues.`:'Individually verified imported associations.';
+    const warning=feedError?`<p class="v896-public-warning" role="status">${esc(feedError)} Only registered associations, if any, are shown. Retry to load the public catalogue.</p>`:'';
+    if(!connection.source_key&&!links.length){host.innerHTML=heading+'<div class="org-empty">No connected upcoming imported listings or verified associations yet.</div>'+retry;return;}
+    host.innerHTML=heading+`<p class="org-hint">${desc} Current and future listings only. Dates may change; check the original listing. ${data?.lastSuccess?'Directory updated: '+esc(data.lastSuccess):''}</p>`+warning+`<div class="v896-public-controls"><label>Search upcoming events<input type="search" data-v896-query placeholder="Event, venue or date" maxlength="100"></label>${retry}</div><div data-v896-list></div><div class="org-actions v896-public-pages"><button type="button" class="button button-outline button-small" data-v896-prev>← Previous</button><span data-v896-page role="status" aria-live="polite"></span><button type="button" class="button button-outline button-small" data-v896-next>Next →</button></div>`;
+    render();
+   }catch(e){if(alive(t))host.innerHTML=heading+`<div class="org-empty" role="status">Imported events could not load: ${esc(err(e))}</div>`+retry;}
+  }
+  host.onclick=e=>{const b=e.target.closest('button');if(!b||!host.contains(b)||b.disabled)return;if(b.matches('[data-v896-refresh]'))load();else if(b.matches('[data-v896-prev]')){page--;render();}else if(b.matches('[data-v896-next]')){page++;render();}};
+  host.oninput=e=>{if(e.target.matches('[data-v896-query]')){query=e.target.value;page=0;render();}};
+  return load();
+ }
+ root.EvokeSource=Object.freeze({selectRows,totals,csv,mountCatalogue,mountOperator,publicRows,mountPublicCatalogue});
 })(typeof window==='undefined'?globalThis:window);
