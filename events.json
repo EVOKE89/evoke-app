@@ -11508,6 +11508,58 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1589578",
+      "showpassId": "1589578",
+      "title": "2027 Winnipeg Naturals",
+      "shortTitle": "2027 Winnipeg Naturals",
+      "category": "Art",
+      "date": "2027-06-19",
+      "startDate": "2027-06-19",
+      "startTime": "09:00",
+      "startsAt": "2027-06-19T09:00:00-05:00",
+      "venue": "Manitoba Theatre for Young People (MTYP)",
+      "city": "Winnipeg",
+      "address": "2 Forks Market Rd",
+      "description": "Start and end times are tentative and may change closer to the show.Schedule will be released the week leading up to the show.Online ticket sales end June 18 at 11:59 PM. Tickets will be available for purchase at the door for an additional fee.",
+      "tags": [
+        "Art",
+        "sports",
+        "family_friendly",
+        "health_and_wellness"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/2027-winnipeg-naturals/",
+      "ticketUrl": "https://www.showpass.com/2027-winnipeg-naturals/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-06-19T21:00:00-05:00",
+      "endTime": "21:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/wnbf-canada-vancouver/images/0771e62b-89c.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/wnbf-canada-vancouver/images/0771e62b-89c.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/2027-winnipeg-naturals/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/wnbf-canada-vancouver/img-banner/9daec09c-e7f.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/2027-winnipeg-naturals/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/wnbf-canada-vancouver/images/0771e62b-89c.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/2027-winnipeg-naturals/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "showpass-1584432",
       "showpassId": "1584432",
       "title": "Kenny Garrett and Sounds from the Ancestors",
@@ -11753,7 +11805,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-20T03:18:56Z",
+  "lastSuccess": "2026-12-20T07:18:39Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11762,11 +11814,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-20T03:18:56Z",
-      "lastAttempt": "2026-12-20T03:18:56Z",
+      "lastSuccess": "2026-12-20T07:18:39Z",
+      "lastAttempt": "2026-12-20T07:18:39Z",
       "status": "ok",
-      "records": 86,
-      "rawRecords": 125,
+      "records": 87,
+      "rawRecords": 126,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -11775,26 +11827,26 @@
       }
     }
   },
-  "lastAttempt": "2026-12-20T03:18:56Z",
+  "lastAttempt": "2026-12-20T07:18:39Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 397,
-    "visibleTotal": 395,
-    "eventArtwork": 102,
+    "total": 398,
+    "visibleTotal": 396,
+    "eventArtwork": 103,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 102
+      "Showpass": 103
     }
   },
-  "artworkSearchCursor": "2027-02-18/mbmusic-113500-2027-02-18",
+  "artworkSearchCursor": "2027-02-23/mbmusic-113503-2027-02-23",
   "qualityReviewV899": {
     "version": "8.9.9",
-    "asOf": "2026-12-19",
-    "total": 397,
+    "asOf": "2026-12-20",
+    "total": 398,
     "counts": {
       "far_future_date": 1,
       "possible_duplicate": 4
