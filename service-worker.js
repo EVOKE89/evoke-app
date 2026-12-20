@@ -1,10 +1,10 @@
-const CACHE_NAME = 'evoke-shell-v9.0.4-community-discovery';
+const CACHE_NAME = 'evoke-shell-v9.0.4-workspace-layout1';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
   'index.html',
   'styles.css',
-  'styles.css?v=9.0.4',
+  'styles.css?v=9.0.4-layout1',
   'app.js',
   'app.js?v=9.0.4',
   'assets/visual-v82.js',

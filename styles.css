@@ -1072,3 +1072,22 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 @media print{.v904-panel,.v904-hero,.v904-event-stories-link{display:none!important}}
 
 .v904-hero-search{max-width:620px;margin-top:20px;display:grid;gap:7px}.v904-hero-search label{font-size:.86rem;color:#f3e6d2;font-weight:600}.v904-hero-search>div{display:flex;gap:8px;align-items:stretch}.v904-hero-search input{min-width:0;flex:1 1 180px;padding:10px 13px;border:1px solid #ded7c9;border-radius:9px;background:#fffdf7;color:#292d26;font-size:16px}.v904-hero-search button{flex-shrink:0}.v904-hero-search input:focus-visible{outline:2px solid #e3c18a;outline-offset:2px}
+
+/* V9.0.4 organizer workspace layout hotfix.
+   Signed-in cards must not share a numbered row: the quick-start card added
+   in V9.0.3 otherwise makes an implicit second column beside the account. */
+.v891-portal.v891-signed-in {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  grid-auto-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  align-items: start;
+}
+.v891-portal.v891-signed-in > *,
+.v891-portal.v891-signed-in > .v891-work,
+.v891-portal.v891-signed-in > .cloud-panel:not(.v891-work) {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  min-width: 0;
+  max-width: 100%;
+}
