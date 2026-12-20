@@ -1,4 +1,4 @@
-/* EVOKE V9.0.3 - local promotional artwork for authorized events. No new permissions, registration, analytics or data writes. */
+/* EVOKE V9.0.4 - local promotional artwork for authorized events. No new permissions, registration, analytics or data writes. */
 (function(root){'use strict';
  const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  const nativeId=id=>typeof id==='string'&&id.startsWith('organizer-')&&UUID.test(id.slice(10));

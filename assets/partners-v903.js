@@ -1,4 +1,4 @@
-/* EVOKE V9.0.3. Partner handover, no account provisioning or privilege grants in the browser. */
+/* EVOKE V9.0.4. Partner handover, no account provisioning or privilege grants in the browser. */
 (function(root){'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const portal=(base,mode='')=>{const u=new URL('./',base);u.searchParams.set('organizer','1');if(mode)u.searchParams.set('partner',mode);return u.href;};
