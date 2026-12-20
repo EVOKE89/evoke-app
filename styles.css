@@ -1091,3 +1091,10 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
   min-width: 0;
   max-width: 100%;
 }
+
+/* V9.0.4 focus-outline hotfix. The main landmark is focused programmatically
+   on view changes; hide only its decorative browser outline. Retain focus
+   itself and all interactive control focus indicators. */
+#appMain[tabindex="-1"]:focus { outline: none; }
+/* The search input's existing outline reset needs a visible focus boundary. */
+.search-box:focus-within { outline: 2px solid var(--terracotta-dark); outline-offset: 2px; }
