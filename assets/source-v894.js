@@ -1,4 +1,4 @@
-/* EVOKE V9.0.1 - read-only imported event catalogue; V8.9.4 RPC contract unchanged. */
+/* EVOKE V9.0.2 - read-only imported event catalogue; V8.9.4 RPC contract unchanged. */
 (function(root){'use strict';
  const SOURCES=Object.freeze({manitoba_music:'Manitoba Music · manitobamusic.com',showpass:'Showpass · showpass.com'});
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
