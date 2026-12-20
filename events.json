@@ -1059,7 +1059,7 @@
       "date": "2026-12-12",
       "startDate": "2026-12-12",
       "venue": "Trinity United Church",
-      "city": "Portage La Prairie",
+      "city": "Portage la Prairie",
       "address": "15 Tupper St. S",
       "description": "On December 12th, get ready to experience the magic of the season at Whoop & Hollar's \"Christmas Spectacular\" show, set in the decorated sanctuary of a historic church with great acoustics. Manitoba's Red Moon Road will take the stage with their signature charm and musical mastery, presenting their iconic and highly popular \"Simple Kind of Christmas\" concert. This special holiday performance will feature an all-star ",
       "tags": [
@@ -1299,7 +1299,7 @@
       "date": "2026-12-12",
       "startDate": "2026-12-12",
       "venue": "Saint Boniface Cathedrale Parish (Ballroom)",
-      "city": "WINNIPEG",
+      "city": "Winnipeg",
       "address": "180, Rue De La Cathedrale Avenue",
       "description": "Celebrate the season the African way! Once Upon an African Christmas brings together captivating drama and soulful music. Celebrate the season the African way! Once Upon an African Christmas brings together captivating drama and soulful music in one unforgettable evening. Headlined by a celebrated drama artiste flying in from Nigeria and joined by talented supporting musicians, this is a festive experience full of la",
       "tags": [
@@ -1616,8 +1616,8 @@
       "date": "2026-12-13",
       "startDate": "2026-12-13",
       "venue": "Canadian Museum for Human Rights",
-      "city": "85 Israel Asper Wy",
-      "address": "",
+      "city": "Winnipeg",
+      "address": "85 Israel Asper Way",
       "description": "Winnipeg's 2SLGBTQIA+ choral community invites you to Pride and Joy, a winter concert celebrating queer resilience, connection, and joy. Featuring Rainbow Harmony Project and the RHP Youth Choir, this year's concert shines a spotlight on the voices, stories, and artistry of trans and gender-expansive composers as part of our Trans Voices Forward project this season. Through a vibrant collection of choral music, we ho",
       "tags": [
         "Music",
@@ -1834,7 +1834,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113665-2026-12-15",
@@ -1854,7 +1857,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113665/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113517-2026-12-15",
@@ -2762,7 +2768,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/111991/candlelight-christmas-classics",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113622-2026-12-19",
@@ -2782,7 +2791,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113622/candlelight-christmas-classics",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113571-2026-12-19",
@@ -3244,7 +3256,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113665-2026-12-22",
@@ -3264,7 +3279,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113665/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113517-2026-12-22",
@@ -3721,7 +3739,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113481/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113665-2026-12-29",
@@ -3741,7 +3762,10 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113665/open-mic-tuesdays",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "possible_duplicate"
+      ]
     },
     {
       "id": "mbmusic-113517-2026-12-29",
@@ -7638,7 +7662,7 @@
       "date": "2027-01-30",
       "startDate": "2027-01-30",
       "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
-      "city": "Portage La Prairie",
+      "city": "Portage la Prairie",
       "address": "11 2 St NE",
       "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
       "tags": [
@@ -10540,7 +10564,7 @@
       "date": "2027-03-19",
       "startDate": "2027-03-19",
       "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
-      "city": "Portage La Prairie",
+      "city": "Portage la Prairie",
       "address": "11 2 St NE",
       "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
       "tags": [
@@ -11268,7 +11292,7 @@
       "date": "2027-04-24",
       "startDate": "2027-04-24",
       "venue": "Prairie Fusion Arts & Entertainment - Main Gallery",
-      "city": "Portage La Prairie",
+      "city": "Portage la Prairie",
       "address": "11 2 St NE",
       "description": "Introducing Whoop & Hollar's new and refreshed concert series — THE GALLERY SESSIONS — happening this fall and winter! Proudly presented by Whoop & Hollar Folk Festival, Prairie Fusion Arts & Entertainment, and Home Routes/Chemin Chez Nous. It's a Home Routes tour featuring 5 shows that highlight a touring regional, national, or international artist. The audience gets an \"up close and personal\" experience with the mu",
       "tags": [
@@ -11720,13 +11744,16 @@
       "source": "Manitoba Music",
       "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/51229",
       "imported": true,
-      "soldOut": false
+      "soldOut": false,
+      "evokeQualityV899": [
+        "far_future_date"
+      ]
     }
   ],
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-20T01:19:24Z",
+  "lastSuccess": "2026-12-20T01:24:22Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11735,8 +11762,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-20T01:19:24Z",
-      "lastAttempt": "2026-12-20T01:19:24Z",
+      "lastSuccess": "2026-12-20T01:24:22Z",
+      "lastAttempt": "2026-12-20T01:24:22Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11748,7 +11775,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-20T01:19:24Z",
+  "lastAttempt": "2026-12-20T01:24:22Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11763,5 +11790,104 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-01-14/mbmusic-113630-2027-01-14"
+  "artworkSearchCursor": "2027-01-16/mbmusic-113606-2027-01-16",
+  "qualityReviewV899": {
+    "version": "8.9.9",
+    "asOf": "2026-12-19",
+    "total": 397,
+    "counts": {
+      "far_future_date": 1,
+      "possible_duplicate": 4
+    },
+    "findings": [
+      {
+        "kind": "far_future_date",
+        "ids": [
+          "mbmusic-51229-2031-09-22"
+        ]
+      },
+      {
+        "kind": "possible_duplicate",
+        "ids": [
+          "mbmusic-113481-2026-12-15",
+          "mbmusic-113665-2026-12-15"
+        ],
+        "detail": "Compare source IDs and actual showtimes. No automatic merge."
+      },
+      {
+        "kind": "possible_duplicate",
+        "ids": [
+          "mbmusic-111991-2026-12-19",
+          "mbmusic-113622-2026-12-19"
+        ],
+        "detail": "Compare source IDs and actual showtimes. No automatic merge."
+      },
+      {
+        "kind": "possible_duplicate",
+        "ids": [
+          "mbmusic-113481-2026-12-22",
+          "mbmusic-113665-2026-12-22"
+        ],
+        "detail": "Compare source IDs and actual showtimes. No automatic merge."
+      },
+      {
+        "kind": "possible_duplicate",
+        "ids": [
+          "mbmusic-113481-2026-12-29",
+          "mbmusic-113665-2026-12-29"
+        ],
+        "detail": "Compare source IDs and actual showtimes. No automatic merge."
+      }
+    ],
+    "truncated": false,
+    "locationChanges": [
+      {
+        "id": "mbmusic-113612-2026-12-12",
+        "field": "city",
+        "before": "Portage La Prairie",
+        "after": "Portage la Prairie"
+      },
+      {
+        "id": "mbmusic-113624-2026-12-12",
+        "field": "city",
+        "before": "WINNIPEG",
+        "after": "Winnipeg"
+      },
+      {
+        "id": "mbmusic-113670-2026-12-13",
+        "field": "city",
+        "before": "85 Israel Asper Wy",
+        "after": "Winnipeg"
+      },
+      {
+        "id": "mbmusic-113670-2026-12-13",
+        "field": "address",
+        "before": "",
+        "after": "85 Israel Asper Way"
+      },
+      {
+        "id": "mbmusic-113613-2027-01-30",
+        "field": "city",
+        "before": "Portage La Prairie",
+        "after": "Portage la Prairie"
+      },
+      {
+        "id": "mbmusic-113614-2027-03-19",
+        "field": "city",
+        "before": "Portage La Prairie",
+        "after": "Portage la Prairie"
+      },
+      {
+        "id": "mbmusic-113615-2027-04-24",
+        "field": "city",
+        "before": "Portage La Prairie",
+        "after": "Portage la Prairie"
+      }
+    ],
+    "locationChangeCount": 7,
+    "rejectedNewRows": [],
+    "rejectedNewRowCount": 0,
+    "restoredScheduleCount": 0,
+    "restoredSchedules": []
+  }
 }
