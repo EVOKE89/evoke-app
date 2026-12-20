@@ -1,10 +1,10 @@
-const CACHE_NAME = 'evoke-shell-v9.0.1-promo-toolkit';
+const CACHE_NAME = 'evoke-shell-v9.0.1-promo-toolkit-detail1';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
   'index.html',
   'styles.css',
-  'styles.css?v=9.0.1',
+  'styles.css?v=9.0.1-detail1',
   'app.js',
   'app.js?v=9.0.1',
   'assets/visual-v82.js',

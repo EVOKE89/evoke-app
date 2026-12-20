@@ -990,3 +990,54 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
 @media(max-width:650px){.v901-controls,.v901-output{grid-template-columns:1fr;gap:12px}.v901-panel select,.v901-panel input:not([type=checkbox]),.v901-panel textarea{font-size:16px!important}.v901-panel [data-v901-generate]{width:100%}.v901-preview canvas{max-height:none;max-width:100%}.v901-panel{scroll-margin-top:84px}}
 @page evokePromoPoster{size:A4 portrait;margin:10mm;}
 @media print{html:has(body.v901-print),body.v901-print{background:#fff!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;width:100%!important;max-width:none!important;overflow:visible!important}body.v901-print> :not(.v901-print-sheet){display:none!important}body.v901-print>.v901-print-sheet{display:block!important;page:evokePromoPoster;width:190mm!important;height:auto!important;max-width:none!important;margin:0!important;padding:0!important;break-inside:avoid;break-after:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}body.v901-print>.v901-print-sheet canvas{display:block!important;width:190mm!important;height:auto!important;max-width:none!important;max-height:none!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* V9.0.1 detail-layout hotfix: align event information with the cover.
+   Scope to the direct event detail elements; leave cards, magazines and forms alone. */
+#view-event > .event-description {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  font-size: clamp(15px, calc(14px + .22vw), 17px);
+  line-height: 1.7;
+  color: #514f48;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 0 0 17px;
+}
+#view-event > .event-detail-meta {
+  font-size: clamp(13px, calc(12px + .18vw), 15px);
+  line-height: 1.5;
+  gap: 8px 20px;
+}
+#view-event > .event-detail-meta span {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  display: inline-block;
+}
+#view-event > .tiny-note {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: .025em;
+  color: #6a675e;
+  margin: 6px 0;
+  overflow-wrap: anywhere;
+}
+#view-event > .evoke-source-links > a {
+  max-width: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#view-event > .evoke-source-links > a:not(.button) {
+  display: inline-block;
+  padding-block: 6px;
+  color: var(--terracotta-dark);
+  text-underline-offset: 3px;
+}
+@media (max-width: 680px) {
+  #view-event > .event-description { font-size: 16px; line-height: 1.65; }
+  #view-event > .event-detail-meta { gap: 6px 14px; }
+}
