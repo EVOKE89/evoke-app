@@ -1,10 +1,10 @@
-const CACHE_NAME = 'evoke-shell-v8.9.9-event-quality';
+const CACHE_NAME = 'evoke-shell-v8.9.9-event-quality-layout1';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
   'index.html',
   'styles.css',
-  'styles.css?v=8.9.9',
+  'styles.css?v=8.9.9-layout1',
   'app.js',
   'app.js?v=8.9.9',
   'assets/visual-v82.js',

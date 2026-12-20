@@ -914,3 +914,38 @@ html { scroll-padding-top: 72px; scroll-padding-bottom: 90px; }
   body.v87-impact-route .v87-method li { margin:4pt 0; font-size:9pt; orphans:2; widows:2; }
   body.v87-impact-route .v87-report-footer { padding:6pt 0 0; font-size:8pt; break-before:avoid; }
 }
+
+/* V8.9.9 layout hotfix: keep account authentication narrow, but let
+   organizer workspace editors fill their own panel on either route. */
+.v895-workspace form.org-form {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.v895-workspace .org-form-grid,
+.v895-workspace .org-image-input,
+.v895-workspace .org-brief {
+  min-width: 0;
+}
+.v895-workspace form.org-form :is(input,select,textarea) {
+  max-width: 100%;
+  scroll-margin-block: 85px 100px;
+}
+.v895-workspace form.org-form .org-actions {
+  scroll-margin-block-end: 100px;
+}
+@media (max-width: 480px) {
+  .v895-workspace .org-form-grid,
+  .v895-workspace .org-form-grid:has(input[type=time]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .v895-workspace .org-form input:not([type=checkbox]):not([type=file]),
+  .v895-workspace .org-form select,
+  .v895-workspace .org-form textarea {
+    font-size: 16px;
+  }
+  .v895-workspace .org-form .org-actions > .button {
+    width: 100%;
+  }
+}
