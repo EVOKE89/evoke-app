@@ -11078,8 +11078,8 @@
         "osborne village"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Vincent Lauzer"
+        "Vincent Lauzer",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11393,8 +11393,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Cameron Shahbazi",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Cameron Shahbazi"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/8-vox-sacra/",
@@ -11753,7 +11753,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-20T02:39:07Z",
+  "lastSuccess": "2026-12-20T02:59:32Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11762,8 +11762,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-20T02:39:07Z",
-      "lastAttempt": "2026-12-20T02:39:07Z",
+      "lastSuccess": "2026-12-20T02:59:32Z",
+      "lastAttempt": "2026-12-20T02:59:32Z",
       "status": "ok",
       "records": 86,
       "rawRecords": 125,
@@ -11775,7 +11775,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-20T02:39:07Z",
+  "lastAttempt": "2026-12-20T02:59:32Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11790,7 +11790,7 @@
       "Showpass": 102
     }
   },
-  "artworkSearchCursor": "2027-01-31/mbmusic-113490-2027-01-31",
+  "artworkSearchCursor": "2027-02-10/mbmusic-113492-2027-02-10",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-19",
