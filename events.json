@@ -3147,15 +3147,55 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113678-2026-12-21",
+      "title": "Carols & Songs for a Winter's Night: Cara Luft",
+      "shortTitle": "Carols & Songs for a Winter's Night: Cara Luft",
+      "category": "Music",
+      "date": "2026-12-21",
+      "startDate": "2026-12-21",
+      "venue": "Ship & Plough Tavern",
+      "city": "Gimli",
+      "address": "42 Centre Street",
+      "description": "In what has become a Winter Solstice tradition, Cara Luft returns to the S&P for an intimate evening of songs for the season. 6 pm start; phone the pub to reserve a table - first come, first served!",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113678/carols-songs-for-a-winter-s-night",
+      "imported": true,
+      "soldOut": false
+    },
+    {
+      "id": "mbmusic-113586-2026-12-21",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-21",
+      "startDate": "2026-12-21",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1495136",
       "showpassId": "1495136",
       "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "category": "Community",
-      "date": "2026-12-20",
-      "startDate": "2026-12-20",
+      "date": "2026-12-21",
+      "startDate": "2026-12-21",
       "startTime": "09:15",
-      "startsAt": "2026-12-20T09:15:00-05:00",
+      "startsAt": "2026-12-21T09:15:00-05:00",
       "venue": "Royal Canadian Mint - Winnipeg",
       "city": "Winnipeg",
       "address": "520 Lagimodiere Blvd",
@@ -3197,46 +3237,6 @@
         }
       ],
       "imageSource": "Showpass"
-    },
-    {
-      "id": "mbmusic-113678-2026-12-21",
-      "title": "Carols & Songs for a Winter's Night: Cara Luft",
-      "shortTitle": "Carols & Songs for a Winter's Night: Cara Luft",
-      "category": "Music",
-      "date": "2026-12-21",
-      "startDate": "2026-12-21",
-      "venue": "Ship & Plough Tavern",
-      "city": "Gimli",
-      "address": "42 Centre Street",
-      "description": "In what has become a Winter Solstice tradition, Cara Luft returns to the S&P for an intimate evening of songs for the season. 6 pm start; phone the pub to reserve a table - first come, first served!",
-      "tags": [
-        "Music",
-        "Live"
-      ],
-      "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113678/carols-songs-for-a-winter-s-night",
-      "imported": true,
-      "soldOut": false
-    },
-    {
-      "id": "mbmusic-113586-2026-12-21",
-      "title": "Karaoke Mondays",
-      "shortTitle": "Karaoke Mondays",
-      "category": "Music",
-      "date": "2026-12-21",
-      "startDate": "2026-12-21",
-      "venue": "Royal George",
-      "city": "Winnipeg",
-      "address": "123 Regent Avenue West",
-      "description": "Live music at Royal George. See original listing for details.",
-      "tags": [
-        "Music",
-        "Live"
-      ],
-      "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
-      "imported": true,
-      "soldOut": false
     },
     {
       "id": "mbmusic-113481-2026-12-22",
@@ -11805,7 +11805,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-20T19:05:38Z",
+  "lastSuccess": "2026-12-21T01:48:35Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11814,11 +11814,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-20T19:05:38Z",
-      "lastAttempt": "2026-12-20T19:05:38Z",
+      "lastSuccess": "2026-12-21T01:48:35Z",
+      "lastAttempt": "2026-12-21T01:48:35Z",
       "status": "ok",
       "records": 87,
-      "rawRecords": 126,
+      "rawRecords": 127,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -11827,7 +11827,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-20T19:05:38Z",
+  "lastAttempt": "2026-12-21T01:48:35Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11842,7 +11842,7 @@
       "Showpass": 103
     }
   },
-  "artworkSearchCursor": "2027-03-12/mbmusic-113684-2027-03-12",
+  "artworkSearchCursor": "2027-03-17/mbmusic-113233-2027-03-17",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-20",
