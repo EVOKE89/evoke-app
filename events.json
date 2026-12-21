@@ -9700,7 +9700,7 @@
       "venue": "Centre Culturel Franco-Manitobain",
       "city": "Winnipeg",
       "address": "340 Provencher Blvd",
-      "description": "Le Festival du Voyageur présente Hello Fiasco avec Federal Lights en première partie!DétailsDate : le samedi 20 févrierPortes ouvertes : 19h30Spectacle : 20hLieu : Relais du Voyageur - Scène SiriusXM (CCFM, Salle Pauline-Boutal - 340, boul. Provencher)NB : La passe Voyageur et les passes de fin de semaine ne sont pas admissible aux spectacles du CCFM.+++Festival du Voyageur presents Hello Fiasco with opener Federal Lights!DetailsDate: Saturday, February 20Doors open: 19h30Concert: 20hLocation: Relais du Voyageur - Scène SiriusXM (CCFM, Pauline-Boutal Room - 340 Provencher Blvd)Note: The Voyageur pass and the weekend passes are not admissible for the concerts at the CCFM. Hello Fiasco est un groupe de pop rock canado-américain dans la veine de Panic! At The Disco, The Killers et David Bowie. Leur premier album, « Find The Shoreline », se distingue avec plus de 7 millions d'écoutes et plus de 1,5 million de vues sur YouTube. Le nouvel album du groupe « Exiting the Universe » sortira en 2027.Hello Fiasco is a Canadian-American Pop Rock band in the vein of Panic! At The Disco, The Killers, and David Bowie. Their debut album “Find The Shoreline” is a standout with over 7M+ streams and 1",
+      "description": "Le Festival du Voyageur présente Hello Fiasco avec Federal Lights en première partie!DétailsDate : le samedi 20 févrierPortes ouvertes : 19h30Spectacle : 20hLieu : Relais du Voyageur - Scène SiriusXM (CCFM, Salle Pauline-Boutal - 340, boul. Provencher)NB : La passe Voyageur et les passes de fin de semaine ne sont pas admissibles aux spectacles du CCFM.+++Festival du Voyageur presents Hello Fiasco with opener Federal Lights!DetailsDate: Saturday, February 20Doors open: 19h30Concert: 20hLocation: Relais du Voyageur - Scène SiriusXM (CCFM, Pauline-Boutal Room - 340 Provencher Blvd)Note: The Voyageur pass and the weekend passes are not admissible for the concerts at the CCFM. Hello Fiasco est un groupe de pop rock canado-américain dans la veine de Panic! At The Disco, The Killers et David Bowie. Leur premier album, « Find The Shoreline », se distingue avec plus de 7 millions d'écoutes et plus de 1,5 million de vues sur YouTube. Le nouvel album du groupe « Exiting the Universe » sortira en 2027.Hello Fiasco is a Canadian-American Pop Rock band in the vein of Panic! At The Disco, The Killers, and David Bowie. Their debut album “Find The Shoreline” is a standout with over 7M+ streams and ",
       "tags": [
         "Music",
         "music"
@@ -11805,7 +11805,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-21T13:27:24Z",
+  "lastSuccess": "2026-12-21T19:10:53Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11814,8 +11814,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-21T13:27:24Z",
-      "lastAttempt": "2026-12-21T13:27:24Z",
+      "lastSuccess": "2026-12-21T19:10:53Z",
+      "lastAttempt": "2026-12-21T19:10:53Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 127,
@@ -11827,7 +11827,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-21T13:27:24Z",
+  "lastAttempt": "2026-12-21T19:10:53Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -11842,7 +11842,7 @@
       "Showpass": 103
     }
   },
-  "artworkSearchCursor": "2027-04-06/mbmusic-113400-2027-04-06",
+  "artworkSearchCursor": "2027-04-17/mbmusic-113160-2027-04-17",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-21",
