@@ -11271,6 +11271,65 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1590286",
+      "showpassId": "1590286",
+      "title": "Bad Indian - A Native American Comedy Show",
+      "shortTitle": "Bad Indian - A Native American Comedy Show",
+      "category": "Comedy",
+      "date": "2027-04-09",
+      "startDate": "2027-04-09",
+      "startTime": "20:30",
+      "startsAt": "2027-04-09T20:30:00-05:00",
+      "venue": "The Basement Winnipeg",
+      "city": "Winnipeg",
+      "address": "3740 Portage Ave",
+      "description": "Get ready for a night of Indigenous comedy as Bad Indian brings some of the funniest Native comedians on Turtle Island to The Basement Comedy Club!Created by Josh Emerson, Bad Indian aims to develop and showcase Indigenous comedic talent. The show has been featured by NPR, The Denver Post, and Westword Magazine, and has toured major festivals, including Netflix Is a Joke and SF Sketchfest.Don't miss your chance to experience this celebrated comedy showcase and support some of the best Indigenous talent around!➕ What You’ll Get:Entry to Bad Indian - A Native American Comedy ShowAccess to The Basement's food and drink service➕ Important Information:Date: Friday, April 9, 2027Doors: 7:00 p.m.Showtime: 8:30 p.m.Don't miss him on a Friday, get your tickets!",
+      "tags": [
+        "Comedy",
+        "hobbies_and_special_interests",
+        "comedy",
+        "winnipeg events",
+        "connectwinnipeg",
+        "stand-up show",
+        "local events winnipeg",
+        "things to do in winnipeg",
+        "live comedy night",
+        "date night idea",
+        "canadian comedians"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/bad-indian-a-native-american-comedy-show-conn3/",
+      "ticketUrl": "https://www.showpass.com/bad-indian-a-native-american-comedy-show-conn3/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-04-09T22:00:00-05:00",
+      "endTime": "22:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/ac75287c-b1e.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/ac75287c-b1e.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bad-indian-a-native-american-comedy-show-conn3/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/1c3523da-5d6.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bad-indian-a-native-american-comedy-show-conn3/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/ac75287c-b1e.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/bad-indian-a-native-american-comedy-show-conn3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113451-2027-04-10",
       "title": "Vlad Holiday",
       "shortTitle": "Vlad Holiday",
@@ -11923,7 +11982,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-22T13:24:45Z",
+  "lastSuccess": "2026-12-22T19:15:05Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11932,8 +11991,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-22T13:24:45Z",
-      "lastAttempt": "2026-12-22T13:24:45Z",
+      "lastSuccess": "2026-12-22T19:15:05Z",
+      "lastAttempt": "2026-12-22T19:15:05Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 127,
@@ -11945,26 +12004,26 @@
       }
     }
   },
-  "lastAttempt": "2026-12-22T13:24:45Z",
+  "lastAttempt": "2026-12-22T19:15:05Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 2,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 400,
-    "visibleTotal": 398,
-    "eventArtwork": 105,
+    "total": 401,
+    "visibleTotal": 399,
+    "eventArtwork": 106,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 105
+      "Showpass": 106
     }
   },
-  "artworkSearchCursor": "2026-12-22/mbmusic-113481-2026-12-22",
+  "artworkSearchCursor": "2026-12-26/mbmusic-113553-2026-12-26",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-22",
-    "total": 400,
+    "total": 401,
     "counts": {
       "far_future_date": 1,
       "possible_duplicate": 4
