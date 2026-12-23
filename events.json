@@ -10857,7 +10857,7 @@
       "venue": "Gas Station Arts Centre",
       "city": "Winnipeg",
       "address": "445 River Ave",
-      "description": "See the original event listing for details.",
+      "description": "The Musical Theatre Ensemble Scenes Concert is a wonderful showcase of the talents of students from the Desautels Faculty of Music as well as students from across the U of M Campus. This fabulous concert features intimate scenes and large-scale production numbers from A Chorus Line, Book of Mormon, Come From Away, Fiddler on the Roof, Guys & Dolls, I Love You You’re Perfect Now Change, Little Women, Mamma Mia, The Secret Garden, The Great American Trailer Park Musical, The Mad Ones, The Sound of Music, Thoroughly Modern Millie & Shrek, A rollicking show featuring dance, scene work and wonderful singing, there is something for everyone! Selected Choreography by VICTORIA EXCONDE, SAM HUTCHINGS & KATELYN MESTITO-DAO. Directed by DONNA FLETCHER with Music Direction by MEGAN DUFRAT, this is an exciting showcase not to be missed! Doors open at 6:15 p.m.",
       "tags": [
         "Music",
         "music"
@@ -10907,7 +10907,7 @@
       "venue": "Gas Station Arts Centre",
       "city": "Winnipeg",
       "address": "445 River Ave",
-      "description": "See the original event listing for details.",
+      "description": "The Musical Theatre Ensemble Scenes Concert is a wonderful showcase of the talents of students from the Desautels Faculty of Music as well as students from across the U of M Campus. This fabulous concert features intimate scenes and large-scale production numbers from A Chorus Line, Book of Mormon, Come From Away, Fiddler on the Roof, Guys & Dolls, I Love You You’re Perfect Now Change, Little Women, Mamma Mia, The Secret Garden, The Great American Trailer Park Musical, The Mad Ones, The Sound of Music, Thoroughly Modern Millie & Shrek, A rollicking show featuring dance, scene work and wonderful singing, there is something for everyone! Selected Choreography by VICTORIA EXCONDE, SAM HUTCHINGS & KATELYN MESTITO-DAO. Directed by DONNA FLETCHER with Music Direction by MEGAN DUFRAT, this is an exciting showcase not to be missed! Doors open at 1:15 p.m.",
       "tags": [
         "Music",
         "music"
@@ -11982,7 +11982,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-23T13:24:40Z",
+  "lastSuccess": "2026-12-23T19:15:07Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11991,8 +11991,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-23T13:24:40Z",
-      "lastAttempt": "2026-12-23T13:24:40Z",
+      "lastSuccess": "2026-12-23T19:15:07Z",
+      "lastAttempt": "2026-12-23T19:15:07Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 128,
@@ -12004,7 +12004,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-23T13:24:40Z",
+  "lastAttempt": "2026-12-23T19:15:07Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12019,7 +12019,7 @@
       "Showpass": 106
     }
   },
-  "artworkSearchCursor": "2026-12-31/mbmusic-113447-2026-12-31",
+  "artworkSearchCursor": "2027-01-02/mbmusic-113118-2027-01-02",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-23",
