@@ -5980,12 +5980,12 @@
       "tags": [
         "Music",
         "music",
-        "winterruption2027",
         "winterruption 2027",
         "shoegaze",
         "indie rock",
         "dream pop",
-        "winnipeg"
+        "winnipeg",
+        "winterruption2027"
       ],
       "artists": [],
       "source": "Showpass",
@@ -9292,8 +9292,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Simone Dinnerstein"
+        "Simone Dinnerstein",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9445,8 +9445,8 @@
         "piano"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-the-hours/",
@@ -9881,7 +9881,6 @@
         "Music",
         "arts_and_theatres",
         "music",
-        "string quartet",
         "orchestra",
         "classical music",
         "manitoba chamber orchestra",
@@ -9889,11 +9888,12 @@
         "candlelight concerts",
         "winnipeg concerts",
         "candlelight",
-        "winnipeg symphony orchestra"
+        "winnipeg symphony orchestra",
+        "manitoba concerts"
       ],
       "artists": [
-        "Manitoba Chamber Orchestra",
-        "Kerson Leong"
+        "Kerson Leong",
+        "Manitoba Chamber Orchestra"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -10550,15 +10550,15 @@
         "Music",
         "arts_and_theatres",
         "music",
-        "indigenous music",
-        "soundtrack",
-        "dance",
-        "contemporary dance",
         "orchestra",
         "classical music",
         "manitoba chamber orchestra",
         "events near me",
-        "candlelight concerts"
+        "candlelight concerts",
+        "winnipeg concerts",
+        "candlelight",
+        "winnipeg symphony orchestra",
+        "manitoba concerts"
       ],
       "artists": [
         "Manitoba Chamber Orchestra"
@@ -11102,7 +11102,6 @@
         "Music",
         "arts_and_theatres",
         "music",
-        "string ensemble",
         "orchestra",
         "classical music",
         "manitoba chamber orchestra",
@@ -11110,7 +11109,8 @@
         "candlelight concerts",
         "winnipeg concerts",
         "candlelight",
-        "winnipeg symphony orchestra"
+        "winnipeg symphony orchestra",
+        "manitoba concerts"
       ],
       "artists": [
         "Vincent Lauzer",
@@ -11196,8 +11196,8 @@
         "osborne village"
       ],
       "artists": [
-        "Vincent Lauzer",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Vincent Lauzer"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/mcopen-tilting-at-windmills/",
@@ -11982,7 +11982,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-23T01:28:48Z",
+  "lastSuccess": "2026-12-23T07:33:13Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11991,8 +11991,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-23T01:28:48Z",
-      "lastAttempt": "2026-12-23T01:28:48Z",
+      "lastSuccess": "2026-12-23T07:33:13Z",
+      "lastAttempt": "2026-12-23T07:33:13Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 128,
@@ -12004,7 +12004,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-23T01:28:48Z",
+  "lastAttempt": "2026-12-23T07:33:13Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12019,10 +12019,10 @@
       "Showpass": 106
     }
   },
-  "artworkSearchCursor": "2026-12-27/mbmusic-113035-2026-12-27",
+  "artworkSearchCursor": "2026-12-29/mbmusic-113665-2026-12-29",
   "qualityReviewV899": {
     "version": "8.9.9",
-    "asOf": "2026-12-22",
+    "asOf": "2026-12-23",
     "total": 401,
     "counts": {
       "far_future_date": 1,
