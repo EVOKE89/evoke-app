@@ -9292,8 +9292,8 @@
         "manitoba concerts"
       ],
       "artists": [
-        "Simone Dinnerstein",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Simone Dinnerstein"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/4-glass-reflections-the-hours/",
@@ -9892,8 +9892,8 @@
         "winnipeg symphony orchestra"
       ],
       "artists": [
-        "Kerson Leong",
-        "Manitoba Chamber Orchestra"
+        "Manitoba Chamber Orchestra",
+        "Kerson Leong"
       ],
       "source": "Showpass",
       "sourceUrl": "https://www.showpass.com/5-glass-reflections-the-seasons/",
@@ -11982,7 +11982,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-22T19:15:05Z",
+  "lastSuccess": "2026-12-23T01:28:48Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11991,11 +11991,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-22T19:15:05Z",
-      "lastAttempt": "2026-12-22T19:15:05Z",
+      "lastSuccess": "2026-12-23T01:28:48Z",
+      "lastAttempt": "2026-12-23T01:28:48Z",
       "status": "ok",
       "records": 87,
-      "rawRecords": 127,
+      "rawRecords": 128,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -12004,11 +12004,11 @@
       }
     }
   },
-  "lastAttempt": "2026-12-22T19:15:05Z",
+  "lastAttempt": "2026-12-23T01:28:48Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 1,
+    "addedShowpass": 0,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
     "total": 401,
@@ -12019,7 +12019,7 @@
       "Showpass": 106
     }
   },
-  "artworkSearchCursor": "2026-12-26/mbmusic-113553-2026-12-26",
+  "artworkSearchCursor": "2026-12-27/mbmusic-113035-2026-12-27",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-22",
