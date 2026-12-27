@@ -5924,6 +5924,65 @@
       "imageSource": "Showpass"
     },
     {
+      "id": "showpass-1590875",
+      "showpassId": "1590875",
+      "title": "Emily Woods - Friday",
+      "shortTitle": "Emily Woods - Friday",
+      "category": "Comedy",
+      "date": "2027-01-22",
+      "startDate": "2027-01-22",
+      "startTime": "20:30",
+      "startsAt": "2027-01-22T20:30:00-05:00",
+      "venue": "The Basement Winnipeg",
+      "city": "Winnipeg",
+      "address": "3740 Portage Ave",
+      "description": "Known for her silly confessional storytelling, dirty humour, and refreshingly honest takes, Emily Woods knows how to make audiences laugh while leaving them feeling empowered and ready to have a GOOD TIME.Featured at the 2026 Just For Laughs Vancouver Festival, CBC's Laugh Out Loud, and CBC's The Debaters, Emily is a comedian you won't want to miss. Her debut album and special, Deep in The Woods, is also regularly played on SiriusXM and available on YouTube.➕ What You’ll Get: Entry to Emily Woods - FridayAccess to The Basement's food and drink service➕ Important Information:Date: Friday, January 22, 2027Doors: 7:00 p.m.Showtime: 8:30 p.m.Limited seats only!",
+      "tags": [
+        "Comedy",
+        "hobbies_and_special_interests",
+        "seasonal_and_holiday",
+        "winnipeg events",
+        "wes barker",
+        "connectwinnipeg",
+        "local events winnipeg",
+        "things to do in winnipeg",
+        "live comedy night",
+        "canadian comedians",
+        "comedy fans"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/emily-woods-friday-conn3/",
+      "ticketUrl": "https://www.showpass.com/emily-woods-friday-conn3/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-01-22T21:30:00-05:00",
+      "endTime": "21:30",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/00aa40dd-7da.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/00aa40dd-7da.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/emily-woods-friday-conn3/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/img-banner/80b1c6fe-c04.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/emily-woods-friday-conn3/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/the-basement-comedy-club/images/00aa40dd-7da.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/emily-woods-friday-conn3/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113649-2027-01-22",
       "title": "Mark Reeves",
       "shortTitle": "Mark Reeves",
@@ -12036,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-27T07:22:30Z",
+  "lastSuccess": "2026-12-27T13:13:03Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12045,8 +12104,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-27T07:22:30Z",
-      "lastAttempt": "2026-12-27T07:22:30Z",
+      "lastSuccess": "2026-12-27T13:13:03Z",
+      "lastAttempt": "2026-12-27T13:13:03Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 129,
@@ -12058,26 +12117,26 @@
       }
     }
   },
-  "lastAttempt": "2026-12-27T07:22:30Z",
+  "lastAttempt": "2026-12-27T13:13:03Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
     "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 402,
-    "visibleTotal": 400,
-    "eventArtwork": 107,
+    "total": 403,
+    "visibleTotal": 401,
+    "eventArtwork": 108,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 107
+      "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-02-19/mbmusic-113231-2027-02-19",
+  "artworkSearchCursor": "2027-02-24/mbmusic-111835-2027-02-24",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-27",
-    "total": 402,
+    "total": 403,
     "counts": {
       "far_future_date": 1,
       "possible_duplicate": 4
