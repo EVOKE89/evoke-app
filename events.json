@@ -11522,6 +11522,60 @@
       "soldOut": false
     },
     {
+      "id": "showpass-1589696",
+      "showpassId": "1589696",
+      "title": "Winnipeg Taboo Show - Adult Lifestyle & Wellness Expo 2027",
+      "shortTitle": "Winnipeg Taboo Show - Adult Lifestyle & Wellness Expo 2027",
+      "category": "Festival",
+      "date": "2027-05-14",
+      "startDate": "2027-05-14",
+      "startTime": "18:00",
+      "startsAt": "2027-05-14T18:00:00-05:00",
+      "venue": "RBC Convention Centre Winnipeg",
+      "city": "Winnipeg",
+      "address": "375 York Ave",
+      "description": "The Taboo Show - Adult lifestyle and Wellness expo provides an upscale adult Expo dedicated to enhancing lifestyles, encouraging romance, personal betterment and all things Taboo. Enjoy entertainment, Educational seminars, unique shopping, fashion shows, Art, Body Art, Roaming performers, Tattoos and more! HOURS: · Friday …5pm – 11pm · Saturday …1pm – 11pm · Sunday …Noon – 5pm This is a licensed event. No one under the age of 18 will be permitted. General Admission Tickets are valid for the Friday, Saturday or Sunday (single day) with re-entry on that day.",
+      "tags": [
+        "Festival",
+        "fairs_and_festivals",
+        "festival",
+        "expo",
+        "lifestyle",
+        "taboo"
+      ],
+      "artists": [],
+      "source": "Showpass",
+      "sourceUrl": "https://www.showpass.com/winnipeg-taboo-show-adult-lifestyle-wellness-expo-2027/",
+      "ticketUrl": "https://www.showpass.com/winnipeg-taboo-show-adult-lifestyle-wellness-expo-2027/",
+      "imported": true,
+      "soldOut": false,
+      "cancelled": false,
+      "endsAt": "2027-05-16T18:00:00-05:00",
+      "endTime": "18:00",
+      "image": "https://doavub8d2uzrx.cloudfront.net/media/images/events/taboo-productions-inc/images/2ISP9V-f0fca39c-531.png",
+      "artwork": [
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/taboo-productions-inc/images/2ISP9V-f0fca39c-531.png",
+          "kind": "event artwork",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-taboo-show-adult-lifestyle-wellness-expo-2027/"
+        },
+        {
+          "url": "https://doavub8d2uzrx.cloudfront.net/media/images/events/taboo-productions-inc/img-banner/f0fca39c-531.png",
+          "kind": "event banner",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-taboo-show-adult-lifestyle-wellness-expo-2027/"
+        },
+        {
+          "url": "https://dcm1eeuyachdi.cloudfront.net/fit-in/300x300/filters:format(jpeg)/media/https://doavub8d2uzrx.cloudfront.net/media/images/events/taboo-productions-inc/images/2ISP9V-f0fca39c-531.png",
+          "kind": "event thumbnail",
+          "source": "Showpass",
+          "sourceUrl": "https://www.showpass.com/winnipeg-taboo-show-adult-lifestyle-wellness-expo-2027/"
+        }
+      ],
+      "imageSource": "Showpass"
+    },
+    {
       "id": "mbmusic-113689-2027-05-15",
       "title": "Brent Parkin",
       "shortTitle": "Brent Parkin",
@@ -11982,7 +12036,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-27T01:26:26Z",
+  "lastSuccess": "2026-12-27T07:22:30Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -11991,8 +12045,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-27T01:26:26Z",
-      "lastAttempt": "2026-12-27T01:26:26Z",
+      "lastSuccess": "2026-12-27T07:22:30Z",
+      "lastAttempt": "2026-12-27T07:22:30Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 129,
@@ -12004,26 +12058,26 @@
       }
     }
   },
-  "lastAttempt": "2026-12-27T01:26:26Z",
+  "lastAttempt": "2026-12-27T07:22:30Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
-    "addedShowpass": 0,
+    "addedShowpass": 1,
     "ambiguous": 0,
     "reconciledDuplicates": 2,
-    "total": 401,
-    "visibleTotal": 399,
-    "eventArtwork": 106,
+    "total": 402,
+    "visibleTotal": 400,
+    "eventArtwork": 107,
     "sourceCounts": {
       "Manitoba Music": 295,
-      "Showpass": 106
+      "Showpass": 107
     }
   },
-  "artworkSearchCursor": "2027-02-16/mbmusic-113250-2027-02-16",
+  "artworkSearchCursor": "2027-02-19/mbmusic-113231-2027-02-19",
   "qualityReviewV899": {
     "version": "8.9.9",
-    "asOf": "2026-12-26",
-    "total": 401,
+    "asOf": "2026-12-27",
+    "total": 402,
     "counts": {
       "far_future_date": 1,
       "possible_duplicate": 4
