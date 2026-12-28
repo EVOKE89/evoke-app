@@ -3650,15 +3650,35 @@
       "soldOut": false
     },
     {
+      "id": "mbmusic-113586-2026-12-28",
+      "title": "Karaoke Mondays",
+      "shortTitle": "Karaoke Mondays",
+      "category": "Music",
+      "date": "2026-12-28",
+      "startDate": "2026-12-28",
+      "venue": "Royal George",
+      "city": "Winnipeg",
+      "address": "123 Regent Avenue West",
+      "description": "Live music at Royal George. See original listing for details.",
+      "tags": [
+        "Music",
+        "Live"
+      ],
+      "source": "Manitoba Music",
+      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
+      "imported": true,
+      "soldOut": false
+    },
+    {
       "id": "showpass-1495136",
       "showpassId": "1495136",
       "title": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "shortTitle": "Winnipeg Royal Canadian Mint Guided Tours (English)",
       "category": "Community",
-      "date": "2026-12-27",
-      "startDate": "2026-12-27",
+      "date": "2026-12-28",
+      "startDate": "2026-12-28",
       "startTime": "09:15",
-      "startsAt": "2026-12-27T09:15:00-05:00",
+      "startsAt": "2026-12-28T09:15:00-05:00",
       "venue": "Royal Canadian Mint - Winnipeg",
       "city": "Winnipeg",
       "address": "520 Lagimodiere Blvd",
@@ -3700,26 +3720,6 @@
         }
       ],
       "imageSource": "Showpass"
-    },
-    {
-      "id": "mbmusic-113586-2026-12-28",
-      "title": "Karaoke Mondays",
-      "shortTitle": "Karaoke Mondays",
-      "category": "Music",
-      "date": "2026-12-28",
-      "startDate": "2026-12-28",
-      "venue": "Royal George",
-      "city": "Winnipeg",
-      "address": "123 Regent Avenue West",
-      "description": "Live music at Royal George. See original listing for details.",
-      "tags": [
-        "Music",
-        "Live"
-      ],
-      "source": "Manitoba Music",
-      "sourceUrl": "https://www.manitobamusic.com/livemusic/display,event/113586/karaoke-mondays",
-      "imported": true,
-      "soldOut": false
     },
     {
       "id": "mbmusic-113481-2026-12-29",
@@ -12095,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-27T19:03:21Z",
+  "lastSuccess": "2026-12-28T01:34:44Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12104,8 +12104,8 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-27T19:03:21Z",
-      "lastAttempt": "2026-12-27T19:03:21Z",
+      "lastSuccess": "2026-12-28T01:34:44Z",
+      "lastAttempt": "2026-12-28T01:34:44Z",
       "status": "ok",
       "records": 87,
       "rawRecords": 130,
@@ -12117,7 +12117,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-27T19:03:21Z",
+  "lastAttempt": "2026-12-28T01:34:44Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12132,7 +12132,7 @@
       "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-02-27/mbmusic-113252-2027-02-27",
+  "artworkSearchCursor": "2027-03-13/mbmusic-113087-2027-03-13",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-27",
