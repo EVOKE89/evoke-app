@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-label="Abstract sound-wave illustration, not official event artwork">
+  <defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#17233c"/><stop offset="1" stop-color="#15566a"/></linearGradient><linearGradient id="w"><stop stop-color="#8ee8f2" stop-opacity="0"/><stop offset=".45" stop-color="#8ee8f2"/><stop offset="1" stop-color="#8ee8f2" stop-opacity=".15"/></linearGradient></defs>
+  <rect width="1000" height="600" fill="url(#b)"/>
+  <g stroke="url(#w)" stroke-width="4" fill="none" opacity=".75">
+    <path d="M-30 285Q120 50 250 285T510 285T770 285T1030 285"/><path d="M-30 305Q120 100 250 305T510 305T770 305T1030 305"/><path d="M-30 325Q120 150 250 325T510 325T770 325T1030 325"/><path d="M-30 345Q120 200 250 345T510 345T770 345T1030 345"/><path d="M-30 365Q120 250 250 365T510 365T770 365T1030 365"/>
+  </g><g fill="#8ee8f2" opacity=".7"><circle cx="770" cy="155" r="7"/><circle cx="835" cy="110" r="4"/><circle cx="900" cy="82" r="3"/></g>
+</svg>
