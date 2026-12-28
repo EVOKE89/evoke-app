@@ -30,3 +30,9 @@ body[data-evoke-swmm] #view-story>.screen-header{color:var(--swmm-ink);}
 @media print{.swmm-teaser,.swmm-context,.swmm-topline{display:none!important;}}
 
 body[data-evoke-swmm] .topbar .v897-organizer-entry{background:var(--swmm-primary);color:var(--swmm-accent);border-color:var(--swmm-primary);}
+
+/* V9.1.1 verified venue / source status (same provisional palette). */
+.swmm-location{font-size:clamp(15px,2vw,18px);font-weight:650;max-width:55ch;}
+.swmm-venue .swmm-action-row{margin:15px 0 10px;}
+.swmm-program-status{border-left:3px solid var(--swmm-link,#15566a);background:color-mix(in srgb,var(--swmm-accent,#8ee8f2) 13%,var(--swmm-paper,#f6f8f7));padding:13px 16px;border-radius:8px;margin:16px 0;}
+.swmm-program-status p{font-size:14px;margin:4px 0;}

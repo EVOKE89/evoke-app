@@ -4,6 +4,14 @@ globalThis.EVOKE_SWMM_CONFIG = Object.freeze({
   organizer: 'Manitoba Music',
   title: 'Sound Waves Music Meeting',
   edition: '2027',
+  // Verified from the supplied saved Manitoba Music event page.
+  official: {
+    venue: 'The Forks Event Space',
+    address: '1 Forks Market Road, Winnipeg, MB',
+    artworkReference: "https://www.manitobamusic.com/uploads/event/event_primary_photo_113220.jpg?t=1791409123", // Reference only; not downloaded or approved for reuse.
+    programmeStatus: 'Detailed programme not published in the supplied official listing.',
+    source: 'Manitoba Music official workshop page (saved copy)'
+  },
   brand: {
     approved: false,
     // Preview only: these are NOT verified Manitoba Music / SWMM brand colours.
@@ -23,7 +31,10 @@ globalThis.EVOKE_SWMM_CONFIG = Object.freeze({
     announcement: 'https://www.factor.ca/news-and-events/manitoba-music-sound-waves-music-meeting/',
     dateConfirmation: 'https://www.mbfilmmusic.ca/news/136/mfm-newsletter-november-2026',
     registration: '', // Fill ONLY after verification with Manitoba Music.
-    accessibility: 'https://www.manitobamusic.com/accessibility'
+    accessibility: 'https://www.manitobamusic.com/accessibility',
+    accessibilityResources: 'https://www.manitobamusic.com/accessibility_resources',
+    consultations: 'https://www.manitobamusic.com/consultations',
+    directions: 'https://www.google.com/maps/search/?api=1&query=The%20Forks%20Event%20Space%2C%201%20Forks%20Market%20Road%2C%20Winnipeg%2C%20MB%2C%20Canada'
   },
   // Confirmed conference dates come from the existing canonical EVOKE event, not here.
   // Add only source-linked program items after Manitoba Music supplies its current agenda.
