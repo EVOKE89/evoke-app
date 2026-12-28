@@ -39,8 +39,11 @@ globalThis.EVOKE_SWMM_CONFIG = Object.freeze({
   },
   // Confirmed conference dates come from the existing canonical EVOKE event, not here.
   // Add only source-linked program items after Manitoba Music supplies its current agenda.
+  // Each must use a stable unique id, kind: conference or related, status: confirmed.
+  // Confirmed means the listing exists; time, lineup, and attendance may still be unconfirmed.
   // No separate EVOKE event IDs or Supabase registrations are created by this module.
   sessions: [{
+    id: 'swmm-related-113303', kind: 'related', status: 'confirmed',
     date: '2027-01-22', time: 'Doors 6:30 PM CT', category: 'Related showcase',
     title: 'Winterruption: Sound Waves Music Meeting Showcase',
     venue: 'The Handsome Daughter, 61 Sherbrook Street, Winnipeg',
