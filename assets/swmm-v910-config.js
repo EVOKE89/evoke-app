@@ -14,15 +14,16 @@ globalThis.EVOKE_SWMM_CONFIG = Object.freeze({
   },
   brand: {
     approved: false,
-    // Preview only: these are NOT verified Manitoba Music / SWMM brand colours.
-    primary: '#17233C',
-    accent: '#8EE8F2',
-    onAccent: '#17233C',
-    paper: '#F6F8F7',
-    ink: '#17233C',
-    muted: '#46576C',
-    link: '#15566A',
-    // Optional: organizer-approved file under assets/ (e.g. assets/swmm-approved.png).
+    // Sampled from supplied SWMM 2027 poster. Organizer approval is still pending.
+    primary: '#302B33',
+    accent: '#3DB8FE',
+    onAccent: '#302B33',
+    paper: '#FFFFFF',
+    ink: '#302B33',
+    muted: '#686161',
+    link: '#713A92',
+    violet: '#AE64CD',
+    // Use only organizer-approved artwork here; the built-in illustration is original EVOKE art.
     artwork: ''
   },
   links: {

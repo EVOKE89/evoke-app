@@ -36,3 +36,50 @@ body[data-evoke-swmm] .topbar .v897-organizer-entry{background:var(--swmm-primar
 .swmm-venue .swmm-action-row{margin:15px 0 10px;}
 .swmm-program-status{border-left:3px solid var(--swmm-link,#15566a);background:color-mix(in srgb,var(--swmm-accent,#8ee8f2) 13%,var(--swmm-paper,#f6f8f7));padding:13px 16px;border-radius:8px;margin:16px 0;}
 .swmm-program-status p{font-size:14px;margin:4px 0;}
+
+/* V9.1.2 | poster-inspired conference theme, isolated from the standard EVOKE UI. */
+.swmm-hub,.swmm-teaser,.swmm-context{--swmm-primary:#302b33;--swmm-accent:#3db8fe;--swmm-onAccent:#302b33;--swmm-paper:#fff;--swmm-ink:#302b33;--swmm-muted:#686161;--swmm-link:#713a92;--swmm-violet:#ae64cd}
+.swmm-hub{--swmm-primary:inherit;--swmm-accent:inherit;--swmm-onAccent:inherit;--swmm-paper:inherit;--swmm-ink:inherit;--swmm-muted:inherit;--swmm-link:inherit;--swmm-violet:inherit}
+.swmm-hero{background:var(--swmm-paper);color:var(--swmm-ink);border:1px solid #d8d5dc;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);align-items:center;gap:clamp(16px,4vw,40px);padding:clamp(22px,4vw,46px);box-shadow:0 14px 32px #302b3309}
+.swmm-wave{opacity:1;inset:0;background:radial-gradient(ellipse at 95% 2%,#eaf8ff 0 17%,transparent 17.4%),radial-gradient(ellipse at 100% 100%,#f5eafa 0 24%,transparent 24.5%);}
+.swmm-hero-copy,.swmm-hero-info{position:relative;z-index:1;min-width:0}.swmm-hero-copy .swmm-kicker{color:var(--swmm-link);margin-bottom:21px}
+.swmm-hero h1{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 22px;font-size:clamp(34px,5.8vw,67px);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;font-weight:900}
+.swmm-hero h1 span{display:flex;align-items:center;gap:.12em;font:inherit;letter-spacing:inherit;line-height:1.02;white-space:nowrap}
+.swmm-hero h1 b{display:inline-flex;flex:none;align-items:center;justify-content:center;width:1.17em;height:1.17em;border-radius:50%;background:var(--swmm-accent);color:var(--swmm-onAccent);font:inherit;letter-spacing:0}
+.swmm-hero h1 span:nth-child(even) b{background:var(--swmm-violet);color:#23132d}
+.swmm-hero-lead{font-size:clamp(14px,1.5vw,17px);color:var(--swmm-muted);max-width:44ch}
+.swmm-hero-info{align-self:stretch;display:flex;flex-direction:column;justify-content:center;background:#ffffffec;border:1px solid #dad7de;border-radius:16px;padding:clamp(16px,2.6vw,25px)}
+.swmm-date-lockup{display:flex;flex-direction:column;align-items:flex-start;border-bottom:1px solid #e5e0e7;padding:0 0 12px;margin-bottom:14px;color:var(--swmm-link);font-weight:800;letter-spacing:.1em;font-size:11px}
+.swmm-date-lockup strong{font-size:clamp(40px,6vw,62px);font-weight:900;letter-spacing:-.075em;line-height:1.08;color:var(--swmm-ink);white-space:nowrap}
+.swmm-date-lockup strong span{color:var(--swmm-link);font-size:.75em;margin:0 .12em}.swmm-date{font-size:16px}.swmm-location small{font-size:14px;font-weight:500;color:var(--swmm-muted)}
+.swmm-hero-actions{display:grid;gap:8px;margin-top:10px}.swmm-hero-actions>*{width:100%}.swmm-hero-outline{background:#f5eafa;color:var(--swmm-link);border-color:var(--swmm-link)}
+.swmm-primary{background:var(--swmm-accent);color:var(--swmm-onAccent);border-color:#2182ad}.swmm-secondary{background:#f5eafa;color:var(--swmm-link);border-color:var(--swmm-link)}
+.swmm-primary:hover{background:#8fd8ff}.swmm-secondary:hover,.swmm-hero-outline:hover{background:#ead8f2}
+.swmm-brand-note{grid-column:1/-1;color:var(--swmm-muted);padding-top:6px}.swmm-approved-art{grid-column:1/-1}
+.swmm-shortcuts{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border:1px solid #dedbe1;padding:10px;border-radius:14px}.swmm-shortcuts a{flex:1 1 135px;border:1px solid #d4c3df;background:#faf5fc;color:var(--swmm-link);text-align:center;padding:11px 8px;min-height:44px;border-radius:9px;font-size:14px;font-weight:750;text-decoration:none}
+.swmm-hub [id]{scroll-margin-top:90px}.swmm-surface{border-color:#dedbe1;background:#fff}.swmm-current{border-left-color:var(--swmm-accent)}.swmm-program-status{background:#eaf8ff;border-left-color:#267da6}
+.swmm-day{border-color:#dcd6e1}.swmm-day summary{background:#f8f5fa}.swmm-day[open] summary{background:#eaf8ff}.swmm-day-content{padding-top:12px}.swmm-mini{background:#fff;border-top:4px solid var(--swmm-accent)}.swmm-mini:nth-child(2){border-top-color:var(--swmm-violet)}.swmm-mini span{color:var(--swmm-link)}
+.swmm-teaser{background:#fff;color:var(--swmm-ink);border:1px solid #d8d5dc;border-left:5px solid var(--swmm-accent)}.swmm-teaser .swmm-kicker{color:var(--swmm-link)}.swmm-teaser-dots{display:inline-flex;gap:2px;vertical-align:middle}.swmm-teaser-dots i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--swmm-accent);color:var(--swmm-onAccent);width:1.42em;height:1.42em;font-size:.56em;letter-spacing:0}.swmm-teaser-dots i:nth-child(even){background:var(--swmm-violet);color:#23132d}
+body[data-evoke-swmm] .topbar,body[data-evoke-swmm] .bottom-nav{background:#fff;color:var(--swmm-ink)}
+body[data-evoke-swmm] :is(.brand-mark,.plus-circle,.avatar-button){background:var(--swmm-accent);color:var(--swmm-onAccent)}
+body[data-evoke-swmm] :is(#view-event,#view-experience,#view-review,#view-story) .button:not(.button-outline):not(.button-light){background:var(--swmm-accent);color:var(--swmm-onAccent);border-color:#2182ad}
+body[data-evoke-swmm] :is(#view-event,#view-experience,#view-review,#view-story) .button-outline{border-color:var(--swmm-link);color:var(--swmm-link)}
+body[data-evoke-swmm] #view-story{--terracotta:var(--swmm-link);--terracotta-dark:var(--swmm-link);--paper:#fff;--surface:#fff}
+body[data-evoke-swmm] #view-story [data-template="professional"] .template-swatch{--c-paper:#fff;--c-ink:#302b33;--c-accent:#713a92;background:#fff;color:#302b33}
+body[data-evoke-swmm] #view-story [data-template="professional"] .v62-mini-photo{background:linear-gradient(120deg,#eaf8ff 0 30%,#3db8fe 30% 51%,#fff 51% 58%,#ae64cd 58% 80%,#f5eafa 80%)}
+@media(max-width:700px){.swmm-hero{grid-template-columns:1fr;gap:15px}.swmm-hero h1{font-size:clamp(32px,8vw,56px)}.swmm-hero-info{padding:17px}.swmm-shortcuts a{flex-basis:calc(50% - 8px)}}
+@media(max-width:360px){.swmm-hero{padding:16px}.swmm-hero h1{font-size:clamp(28px,8vw,32px)}.swmm-teaser-dots{display:none}.swmm-shortcuts a{flex-basis:100%}}
+
+/* SWMM professional-edition variant | applies only to explicitly marked SWMM publication pages. */
+.publication-page.studio-page.swmm-magazine:not(.tone-ink):not(.tone-paper):not(.studio-hero):not(.v82-cover-poster){--studio-paper:#fff;--studio-text:#302b33;--studio-accent:#713a92;--studio-rule:#d9c2e5;color:var(--studio-text);background:radial-gradient(ellipse at 100% 0,#eaf8ff 0,transparent 32%),radial-gradient(ellipse at 100% 100%,#f5eafa 0,transparent 30%),#fff}
+.swmm-magazine:not(.tone-ink):not(.tone-paper):not(.studio-hero):not(.v82-cover-poster) .collection-cover-main{border-image:linear-gradient(90deg,#3db8fe 0 50%,#ae64cd 50%) 1}
+.swmm-magazine:not(.tone-ink):not(.tone-paper):not(.studio-hero):not(.v82-cover-poster) .collection-cover-end{background:#f5eafa;color:#302b33;border:1px solid #d9c2e5}
+.swmm-magazine:not(.tone-ink):not(.tone-paper):not(.studio-hero):not(.v82-cover-poster) .studio-quote{background:#f5eafa;color:var(--studio-accent)}
+.swmm-magazine:not(.tone-ink):not(.tone-paper):not(.studio-hero):not(.v82-cover-poster).v82-accent-default .studio-headline:after{background:linear-gradient(90deg,#3db8fe 0 50%,#ae64cd 50%);width:68px}
+.swmm-magazine .collection-masthead{overflow-wrap:anywhere}
+@media print{.swmm-magazine{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Poster-inspired details remain decorative and never obscure text. */
+.swmm-hero h1 b{font-size:.88em;width:1.33em;height:1.33em}
+.swmm-wave:after{content:"";position:absolute;right:0;top:0;width:36%;height:100%;opacity:.34;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 120 120%27%3E%3Cg fill=%27none%27 stroke-width=%272%27 stroke-linecap=%27round%27%3E%3Cpath stroke=%27%233db8fe%27 d=%27M15 15l8 5M69 9l-4 8M88 62l8 2M34 93l-4 8%27/%3E%3Cpath stroke=%27%23ae64cd%27 d=%27M39 43l-6 6M108 24l-5 8M10 72l8 2M77 103l5 5%27/%3E%3C/g%3E%3C/svg%3E");background-size:112px 112px;pointer-events:none}
+@media(max-width:700px){.swmm-wave:after{width:24%;opacity:.22}}
