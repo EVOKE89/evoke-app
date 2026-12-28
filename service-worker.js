@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v9.1.3-swmm-journal1';
+const CACHE_NAME = 'evoke-shell-v9.1.4-swmm-schedule1';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -6,12 +6,13 @@ const APP_SHELL = [
   'styles.css',
   'styles.css?v=9.0.4-layout1-focus1',
   'app.js',
-  'app.js?v=9.1.3',
-  'assets/swmm-v910.css?v=9.1.3',
-  'assets/swmm-v910-config.js?v=9.1.3',
-  'assets/swmm-v910.js?v=9.1.3',
+  'app.js?v=9.1.4',
+  'assets/swmm-v910.css?v=9.1.4',
+  'assets/swmm-v910-config.js?v=9.1.4',
+  'assets/swmm-v910.js?v=9.1.4',
   'assets/swmm-v910-cover.svg',
-  'assets/journal-v913.js?v=9.1.3',
+  'assets/journal-v913.js?v=9.1.4',
+  'assets/schedule-v914.js?v=9.1.4',
   'assets/visual-v82.js',
   'assets/calendar-v85.js',
   'assets/qr-v86.js',
