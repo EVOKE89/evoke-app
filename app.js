@@ -1,4 +1,4 @@
-/* EVOKE V9.1.2 - SWMM event experience. Preserves existing Feeling Engine and authorization contracts. */
+/* EVOKE V9.1.3 - SWMM event experience. Preserves existing Feeling Engine and authorization contracts. */
 (() => {
   'use strict';
 
@@ -355,6 +355,7 @@
   };
   const showView = name => {
     if (currentView === 'preview' && name !== 'preview') clearVideoPreviews();
+    if(name!=='swmm')window.EvokeJournal?.unmount();
     currentView = name;
     const swmmContextId = name==='story' ? storyDraft?.eventId : ['event','experience','review'].includes(name) ? selectedEventId : name==='public' && !publicParams.has('magazine') && !publicParams.has('organizers') ? publicParams.get('event') : '';
     window.EvokeSwmm?.setContext(name,swmmContextId);
@@ -520,7 +521,7 @@
     const event = reviewEventOverride||getEvent(selectedEventId);reviewSnapshot=eventSnapshot(event);
     selectedRating = Math.max(0,Math.min(5,Number(existing?.rating)||0)); selectedMoods = [...(existing?.moods||[])].filter(x=>moodTags.includes(x)).slice(0,5); reviewPhotos = (existing?.photos||[]).filter(portableImage).slice(0,5);
     $('#view-review').innerHTML = `
-      <div class="v90-shell"><div class="screen-header"><button class="back-button" data-nav="${reviewEventOverride?'library':'event'}" aria-label="Back to event">←</button><div><p class="eyebrow">EVOKE · V9.1.2</p><h1>Share your experience.</h1><p>A moment remembered is a story worth telling.</p></div></div>${audienceHeading(event)}
+      <div class="v90-shell"><div class="screen-header"><button class="back-button" data-nav="${reviewEventOverride?'library':'event'}" aria-label="Back to event">←</button><div><p class="eyebrow">EVOKE · V9.1.3</p><h1>Share your experience.</h1><p>A moment remembered is a story worth telling.</p></div></div>${audienceHeading(event)}
       <form id="reviewForm" class="form-shell v90-review">
         <div class="form-card"><p class="eyebrow">01 · REFLECT</p><h2>How did it make you feel?</h2><p class="form-hint">Choose what fits. No rating or feeling is selected for you.</p>
           <div class="field"><span class="field-label">What did it feel like? <span class="muted">(choose up to 5)</span></span><div class="tag-picker" id="moodPicker">${moodTags.map(tag=>`<button type="button" class="tag-chip ${selectedMoods.includes(tag)?'selected':''}" aria-pressed="${selectedMoods.includes(tag)}" data-mood="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('')}</div></div>
@@ -887,6 +888,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
   function cloudUnlock(){cloudBusy=false;$('#cloudProgress')?.remove();$('.app-frame').inert=false;$('#modalRoot').inert=false;}
   function setCloudUser(user){
     const next=user?.id||'';if(next===cloudUid&&cloudUser?.email===user?.email)return;
+    window.EvokeJournal?.unmount();
     readinessSeq++;opsSeq++;opsRows=null;opsBusy=false;resetFeelingAccount();resetExperience();
     clearCompose();clearVideoPreviews();storyDraft=null;storyPhotos=[];reviewPhotos=[];selectedMoods=[];selectedRating=0;preparedMagazine=null;closeModal();
     for(const view of ['event','review','experience','story','preview','library','profile','pilot'])$('#view-'+view).replaceChildren();
@@ -1087,7 +1089,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
 
   // V8.3: scoped storage diagnostics and operator-only workflow. No local role is authoritative.
   const mib=n=>(Math.max(0,Number(n)||0)/1048576).toFixed(2)+' MiB';
-  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.1.2 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
+  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.1.3 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
   function openReadinessGuide(){
     $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal v83-guide" role="dialog" aria-modal="true" aria-labelledby="v83GuideTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">START HERE</p><h2 id="v83GuideTitle">Your first living magazine.</h2><ol class="v83-guide-list"><li><strong>Discover</strong><p>Choose an event from the directory, or create a personal magazine independently.</p></li><li><strong>Create</strong><p>Add up to eight photos and three short clips. Compose automatically, then refine your design and writing.</p></li><li><strong>Save privately</strong><p>Save a device draft and, when signed in, choose Save to cloud to keep a private copy. Device drafts and reviews are not automatically synced.</p></li><li><strong>Publish deliberately</strong><p>Unlisted means anyone with the link can read; public editions appear in the community. Get consent to share other people's images and only use media you have permission to publish.</p></li><li><strong>Protect your memories</strong><p>Export an HTML magazine as an independent copy. Keep original media files. On shared devices, sign out and do not leave private copies in a browser other people can access.</p></li></ol><p class="form-hint">AI writing is optional: selected text goes to Groq only with consent. Reports are reviewed by the operator. Unpublishing cannot recall downloaded copies.</p><button class="button button-full" data-close-modal>Done</button></div></div>`;
   }
@@ -1196,7 +1198,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
     else if (name === 'calendar') { showView('calendar');renderCalendar();void loadPlans(); }
     else if (name === 'library') { renderLibrary();void loadPlans(); showView('library'); if(cloudUser&&!cloudBusy){if(!cloudLoaded)refreshCloudRows();if(!publicationLoaded)refreshPublications();} }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
-    else if (name === 'swmm' && window.EvokeSwmm) { window.EvokeSwmm.mountHub($('#view-swmm'),canonicalEvent('swmm-2027'));showView('swmm'); }
+    else if (name === 'swmm' && window.EvokeSwmm) { window.EvokeSwmm.mountHub($('#view-swmm'),canonicalEvent('swmm-2027'));showView('swmm');window.EvokeJournal?.mount($('#view-swmm .swmm-journal-slot'),()=>cloudUid); }
     else if (name === 'pilot') { showView('pilot');window.EvokePilot.render($('#view-pilot'),cloudClient,cloudUser); }
     else if (name === 'story') { renderStoryCreator(); showView('story'); }
     else if (name === 'discover') { if(organizerPortal()){location.assign(baseHref());return;}renderDiscover(); showView('discover'); }
