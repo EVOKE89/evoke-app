@@ -1,4 +1,4 @@
-/* EVOKE V9.0.4 - From experience to impact. Existing Feeling Engine and authorization contracts. */
+/* EVOKE V9.1.0 - SWMM event experience. Preserves existing Feeling Engine and authorization contracts. */
 (() => {
   'use strict';
 
@@ -12,7 +12,7 @@
 
   const image = (id, width = 1000) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=82`;
   const baseEvents = [
-    { id: "swmm-2027", title: "Sound Waves Music Meeting 2027", shortTitle: "SWMM 2027", category: "Music", date: "January 21–23, 2027", startDate:"2027-01-21",endDate:"2027-01-23", city: "Winnipeg, Manitoba", venue: "Venue to be confirmed", image: image("photo-1516280440614-37939bbacd81"), description: "Music industry conference focused on community connections and career development.", tags: ["Music", "Conference", "Upcoming"], source: "FACTOR / Manitoba Film and Music", sourceUrl: "https://www.factor.ca/news-and-events/manitoba-music-sound-waves-music-meeting/" },
+    { id: "swmm-2027", title: "Sound Waves Music Meeting 2027", shortTitle: "SWMM 2027", category: "Music", date: "January 21–23, 2027", startDate:"2027-01-21",endDate:"2027-01-23", city: "Winnipeg, Manitoba", venue: "Venue to be confirmed", image: window.EvokeSwmm?.cover() || image("photo-1516280440614-37939bbacd81"), description: "Music industry conference focused on community connections and career development.", tags: ["Music", "Conference", "Upcoming"], source: "FACTOR / Manitoba Film and Music", sourceUrl: "https://www.factor.ca/news-and-events/manitoba-music-sound-waves-music-meeting/" },
     { id: "swmm-2026", title: "Sound Waves Music Meeting 2026", shortTitle: "SWMM 2026", category: "Music", date: "January 22–24, 2026", startDate:"2026-01-22",endDate:"2026-01-24", city: "Winnipeg, Manitoba", venue: "The Forks", image: "assets/swmm-2026.svg", description: "Manitoba Music’s industry conference connects Manitoba artists with more than ten visiting music professionals from Canada, the US and beyond. Conference programming at The Forks and a showcase in partnership with Winterruption. Past event; exact showcase date was not confirmed in the notice.", tags: ["Music", "Conference", "Past event"], source: "Manitoba Music", sourceUrl: "https://www.manitobamusic.com/news/read,article/9265/showcase-opportunity-sound-waves-music-meeting-swmm" },
     {
       id: 'juno-2027', title: 'JUNO Week — Winnipeg', shortTitle: 'JUNO Week', category: 'Music',
@@ -355,9 +355,11 @@
   const showView = name => {
     if (currentView === 'preview' && name !== 'preview') clearVideoPreviews();
     currentView = name;
+    const swmmContextId = name==='story' ? storyDraft?.eventId : ['event','experience','review'].includes(name) ? selectedEventId : name==='public' && !publicParams.has('magazine') && !publicParams.has('organizers') ? publicParams.get('event') : '';
+    window.EvokeSwmm?.setContext(name,swmmContextId);
     document.body.classList.toggle('studio-reading',name==='preview');
     $$('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
-    $$('.nav-item').forEach(item => {const active=item.dataset.nav === name || (name === 'preview' && item.dataset.nav === 'library');item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
+    $$('.nav-item').forEach(item => {const active=item.dataset.nav === name || (name === 'swmm' && item.dataset.nav === 'discover') || (name === 'preview' && item.dataset.nav === 'library');item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
     $('#appMain').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -398,14 +400,16 @@
   function audienceLanding(e,message,loading=false){const root=$('#view-experience');root.innerHTML=`<div class="v90-shell"><div class="screen-header"><button class="back-button" data-nav="discover" aria-label="Back to Discover">←</button><div><p class="eyebrow">EVOKE · FROM EXPERIENCE TO IMPACT</p><h1>Your experience</h1></div></div>${e?audienceHeading(e):''}<section class="form-card"><h2>${loading?'Finding your event…':e?'Make time for the moment.':'Experience unavailable'}</h2><p role="status">${escapeHtml(message)}</p>${e&&!loading?`<div class="v90-actions"><button class="button" data-action="v90-story" data-event-id="${escapeHtml(e.id)}">Create my digital magazine</button><button class="button button-outline" data-event="${escapeHtml(e.id)}">View event details</button></div>`:loading?'':'<button class="button" data-nav="discover">Browse events</button>'}</section></div>`;showView('experience');}
   async function openAudienceExperience(id,{direct=false}={}){
     const run=++audienceRun,scope=cloudUid;let e=canonicalEvent(id);
-    if(direct&&!audienceIdValid(id)){audienceLanding(null,'This experience link is invalid or unavailable.');return;}
+    if(direct&&!audienceIdValid(id)){audienceLanding(null,'This experience link is invalid or unavailable.');window.EvokeSwmm?.setContext('experience','');return;}
     audienceLanding(null,'Loading the current listing and available feedback options.',true);
+    window.EvokeSwmm?.setContext('experience','');
     // Direct links use the current directory; native organizer events are individually read from the public RPC.
     if(direct&&id.startsWith('organizer-')){try{const fresh=normalizeOrganizer(await window.EvokeOrganizers.eventById(id.slice(10)));if(run!==audienceRun||scope!==cloudUid||currentView!=='experience')return;if(!fresh)throw Error('Unavailable');const pos=events.findIndex(x=>x.id===fresh.id);if(pos<0)events.push(fresh);else events[pos]=fresh;e=fresh;}catch{e=null;}}
     else if(direct){await refreshEvents();e=canonicalEvent(id);}
     if(run!==audienceRun||scope!==cloudUid||currentView!=='experience')return;
-    if(!e||e.isDemo||(direct&&(e.manual||(!audienceIdValid(e.id)&&!validImported(e))))){audienceLanding(null,'The event could not be found. It may have been withdrawn or the directory may be unavailable.');return;}
+    if(!e||e.isDemo||(direct&&(e.manual||(!audienceIdValid(e.id)&&!validImported(e))))){audienceLanding(null,'The event could not be found. It may have been withdrawn or the directory may be unavailable.');window.EvokeSwmm?.setContext('experience','');return;}
     selectedEventId=e.id;
+    window.EvokeSwmm?.setContext('experience',e.id);
     if(!reviewEnded(e)||audienceScheduleUnsafe(e)){audienceLanding(e,audienceScheduleUnsafe(e)?'The event schedule is cancelled or needs confirmation. Shared feedback is not available.': 'Public feedback opens after the event ends in Manitoba time. You can still create a private magazine or explore the listing.');return;}
     let mine=null;
     if(cloudUser&&!cloudRecovery&&!e.manual){try{const d=await feelingRPC('detail',{p_event:e.id});mine=d?.mine||null;}catch{/* The form will fail closed for public sharing. */}}
@@ -472,6 +476,7 @@
     $('#emptySearch').hidden = filtered.length > 0;
     $('#eventGrid').hidden = filtered.length === 0;
     $('#discoverStories').innerHTML = renderStoryHighlights();
+    window.EvokeSwmm?.mountDiscover($('#view-discover'),canonicalEvent('swmm-2027'));
   }
 
   function renderStoryHighlights() {
@@ -497,6 +502,7 @@
       ${audienceEntry(event)}
       ${experiencePanel(event)}
       ${feelingPanel(event)}`;
+    window.EvokeSwmm?.mountEvent($('#view-event'),event);
     drawExperience(event);void loadPlans();void loadCheck(event);void loadFeelingDetail(event);if(!event.manual&&!event.isDemo)void window.EvokeEditions?.mountEvent($('#view-event'),cloudClient,event.id);if(cloudUid&&!event.manual&&!event.isDemo){const uid=cloudUid;void window.EvokeImpact?.mountConsent($('#view-event'),cloudClient,event.id,uid,()=>cloudUid===uid&&currentView==='event'&&selectedEventId===event.id);}
   }
 
@@ -513,7 +519,7 @@
     const event = reviewEventOverride||getEvent(selectedEventId);reviewSnapshot=eventSnapshot(event);
     selectedRating = Math.max(0,Math.min(5,Number(existing?.rating)||0)); selectedMoods = [...(existing?.moods||[])].filter(x=>moodTags.includes(x)).slice(0,5); reviewPhotos = (existing?.photos||[]).filter(portableImage).slice(0,5);
     $('#view-review').innerHTML = `
-      <div class="v90-shell"><div class="screen-header"><button class="back-button" data-nav="${reviewEventOverride?'library':'event'}" aria-label="Back to event">←</button><div><p class="eyebrow">EVOKE · V9.0.4</p><h1>Share your experience.</h1><p>A moment remembered is a story worth telling.</p></div></div>${audienceHeading(event)}
+      <div class="v90-shell"><div class="screen-header"><button class="back-button" data-nav="${reviewEventOverride?'library':'event'}" aria-label="Back to event">←</button><div><p class="eyebrow">EVOKE · V9.1.0</p><h1>Share your experience.</h1><p>A moment remembered is a story worth telling.</p></div></div>${audienceHeading(event)}
       <form id="reviewForm" class="form-shell v90-review">
         <div class="form-card"><p class="eyebrow">01 · REFLECT</p><h2>How did it make you feel?</h2><p class="form-hint">Choose what fits. No rating or feeling is selected for you.</p>
           <div class="field"><span class="field-label">What did it feel like? <span class="muted">(choose up to 5)</span></span><div class="tag-picker" id="moodPicker">${moodTags.map(tag=>`<button type="button" class="tag-chip ${selectedMoods.includes(tag)?'selected':''}" aria-pressed="${selectedMoods.includes(tag)}" data-mood="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('')}</div></div>
@@ -526,6 +532,7 @@
         <div class="form-actions v90-submit"><button class="button button-outline" type="button" data-action="save-review-draft">Save draft</button><button class="button" type="submit">Save privately</button></div><p class="form-hint">Choose a feeling or write at least 10 characters. Private reflections do not count toward public analytics.</p>
       </form></div>`;
     $('#reviewText').addEventListener('input', e => $('#reviewCharCount').textContent = e.target.value.length);
+    window.EvokeSwmm?.mountReview($('#view-review'),event);
     renderPhotoPreviews($('#reviewPhotoPreview'),reviewPhotos,'review');showView('review');
     const publicInput=$('input[name="reviewVisibility"][value="public"]');publicInput.disabled=true;syncAudienceSubmit();$('#reviewForm').addEventListener('change',syncAudienceSubmit);
     const form=$('#reviewForm'),scope=cloudUid;if(cloudUser&&!cloudRecovery&&!event.manual&&!reviewEventOverride&&!audienceScheduleUnsafe(event))feelingRPC('detail',{p_event:event.id}).then(d=>{if(!form.isConnected||scope!==cloudUid||currentView!=='review')return;const previous=reviewCloud;reviewCloud=d.mine||null;publicInput.disabled=!d.registered||!d.eligible||!!d.mine?.hidden;$('#v84ReviewStatus').textContent=!d.registered?'This listing is not registered for shared reviews. Save privately for now.':d.mine?.hidden?'Your review is moderated. Contact support.':d.eligible?(d.mine?(previous?.revision===d.mine.revision?'Your existing public review can be updated.':'An existing cloud review was found. Reopen it from My Stories before updating.'):'Ready to share a public review.'):'Shared reviews open after the registered event ends.';if(d.mine&&previous?.revision!==d.mine.revision){publicInput.disabled=true;reviewCloud=previous;}syncAudienceSubmit();}).catch(()=>{if(form.isConnected)$('#v84ReviewStatus').textContent='Shared feedback unavailable. Private saving is still available.';});
@@ -729,6 +736,7 @@
     renderPhotoPreviews($('#storyPhotoPreview'), storyPhotos, 'story');
     renderStoryClips();renderChapters();renderPageDesigner();
     wireStoryInputs();
+    window.EvokeSwmm?.mountStory($('#view-story'),event);
   }
 
   function wireStoryInputs() {
@@ -1076,7 +1084,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
 
   // V8.3: scoped storage diagnostics and operator-only workflow. No local role is authoritative.
   const mib=n=>(Math.max(0,Number(n)||0)/1048576).toFixed(2)+' MiB';
-  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.0.4 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
+  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.1.0 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
   function openReadinessGuide(){
     $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal v83-guide" role="dialog" aria-modal="true" aria-labelledby="v83GuideTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">START HERE</p><h2 id="v83GuideTitle">Your first living magazine.</h2><ol class="v83-guide-list"><li><strong>Discover</strong><p>Choose an event from the directory, or create a personal magazine independently.</p></li><li><strong>Create</strong><p>Add up to eight photos and three short clips. Compose automatically, then refine your design and writing.</p></li><li><strong>Save privately</strong><p>Save a device draft and, when signed in, choose Save to cloud to keep a private copy. Device drafts and reviews are not automatically synced.</p></li><li><strong>Publish deliberately</strong><p>Unlisted means anyone with the link can read; public editions appear in the community. Get consent to share other people's images and only use media you have permission to publish.</p></li><li><strong>Protect your memories</strong><p>Export an HTML magazine as an independent copy. Keep original media files. On shared devices, sign out and do not leave private copies in a browser other people can access.</p></li></ol><p class="form-hint">AI writing is optional: selected text goes to Groq only with consent. Reports are reviewed by the operator. Unpublishing cannot recall downloaded copies.</p><button class="button button-full" data-close-modal>Done</button></div></div>`;
   }
@@ -1185,6 +1193,7 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     else if (name === 'calendar') { showView('calendar');renderCalendar();void loadPlans(); }
     else if (name === 'library') { renderLibrary();void loadPlans(); showView('library'); if(cloudUser&&!cloudBusy){if(!cloudLoaded)refreshCloudRows();if(!publicationLoaded)refreshPublications();} }
     else if (name === 'profile') { renderProfile(); showView('profile'); }
+    else if (name === 'swmm' && window.EvokeSwmm) { window.EvokeSwmm.mountHub($('#view-swmm'),canonicalEvent('swmm-2027'));showView('swmm'); }
     else if (name === 'pilot') { showView('pilot');window.EvokePilot.render($('#view-pilot'),cloudClient,cloudUser); }
     else if (name === 'story') { renderStoryCreator(); showView('story'); }
     else if (name === 'discover') { if(organizerPortal()){location.assign(baseHref());return;}renderDiscover(); showView('discover'); }
@@ -1503,6 +1512,8 @@ ${VISUAL_PORTABLE_CSS}</style></head><body class="studio-reading"><header class=
     if((cloudRecovery&&cloudUser)||publicParams.has('account')||organizerPortal()){renderProfile();showView('profile');}
     else if(publicParams.has('pilot')){navigate('pilot');}
     else if(publicParams.has('experience')){await openAudienceExperience(publicParams.get('experience'),{direct:true});}
+    else if(publicParams.get('event')==='swmm-2027'){openEvent('swmm-2027');}
+    else if(publicParams.get('swmm')==='1'&&!publicParams.has('event')&&window.EvokeSwmm){navigate('swmm');}
     else if(/^organizer-[0-9a-f-]{36}$/i.test(publicParams.get('event')||'')){try{const e=normalizeOrganizer(await window.EvokeOrganizers.eventById(publicParams.get('event').slice(10)));if(!e)throw Error('Unavailable');events.push(e);openEvent(e.id);}catch{toast('This organizer listing is unavailable.');}}
     $('#refreshEvents').addEventListener('click', refreshEvents);
     const importedRoute=publicParams.get('event')||'';
