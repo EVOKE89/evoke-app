@@ -4154,12 +4154,12 @@
       "category": "Music",
       "date": "2026-12-31",
       "startDate": "2026-12-31",
-      "startTime": "20:00",
-      "startsAt": "2026-12-31T20:00:00-05:00",
+      "startTime": "19:30",
+      "startsAt": "2026-12-31T19:30:00-05:00",
       "venue": "The Millennium Centre",
       "city": "Winnipeg",
       "address": "389 Main St",
-      "description": "COME ONE ~ COME ALL ~ NYE WRC A New Year. A New Crawl. A More Intimate Experience After selling out multiple years in a row, NYE:WRC is BACK! This year we're switching things up with a more intimate, dual-venue experience with even more limited capacity and a more reasonable price point. If you've missed out before, don't sleep on this one! MILLENNIUM CENTRE | 8PM–2AM We're kicking things off with immersive 360° sound and lighting, DJs from 8PM, and LC service until 2AM. Get ready for a night of music, dancing and good vibes as we count down to 2027 in one of the oldest structures in Winnipeg! NOTHEME GALLERY | 9PM–6AM We're taking the party to McDermot Avenue with a second venue, featuring PLUG + PLAY DJ SLOTS for aspiring artists! WIN A DJ SET AT BASS & UNITY FESTIVAL 2027! - 15-minute DJ slots- First to apply, first to fill- Valid NYE:WRC pass required- Judges on-site to select the winner!Whether you're coming to dance, discover new talent, jump behind the decks or celebrate with your rave family, there's something for everyone!Two venues. One massive night. One unforgettable way to ring in 2027! ---EVENT DETAILS WHEN: December 31, 2026 | 8PM – January 1, 2027 | 6AM WHERE: Winni",
+      "description": "​🚨 MAJOR VENUE UPGRADE: ALL 10+ HOURS UNDER ONE ROOF + 60% SOLD OUT! 🚨.Plot twist for NYE! NoTheme Gallery had to cancel on us, which turned out to be a blessing in disguise — we are upgrading the ENTIRE 10+ hour marathon into The Millennium Centre from 7:30 PM – 6 AM! 🔥.Bigger Cap. Zero Walking. One Massive Antique Exchange District Venue All Night Long 🏛️✨.Two years in a row we’ve hit capacity, and we’re on track to do it again ⚡.TICKET HOLDERS & REFUNDS (We’ve got you covered):• Dual-Venue Pass Holders: You’re automatically upgraded/good to go for the full 7:30 PM – 6 AM run, plus you’ll receive a drink voucher for the inconvenience 🍻 (non-alcoholic beverages available for 17 and under)• Need a full refund? If the venue change doesn’t work for you, just reach out and we’ll ensure you get your refund ❤️‍🩹.FINAL TIER 5 PASS STARTS TOMORROW DEC 29TH 6 PM ONWARDS 📢• All-Night Pass (7:30 PM – 6 AM): $39 rn (bumps to $44 tomorrow and $60 at the door) LIMITED CAPACITY!.📍 The Millennium Centre (389 Main St, Winnipeg MB) • CASH ONLY DOOR & BAR — NO ATM ON SITE!! 🪙• 7:30 PM – 2 AM: 18+ LC services + FREE self-serve pulled pork station, while supplies last 🥓• 2 AM – 6 AM: Late-night underg",
       "tags": [
         "Music",
         "community_and_culture",
@@ -12095,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-29T02:08:56Z",
+  "lastSuccess": "2026-12-29T07:41:43Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12104,11 +12104,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-29T02:08:56Z",
-      "lastAttempt": "2026-12-29T02:08:56Z",
+      "lastSuccess": "2026-12-29T07:41:43Z",
+      "lastAttempt": "2026-12-29T07:41:43Z",
       "status": "ok",
       "records": 87,
-      "rawRecords": 130,
+      "rawRecords": 129,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -12117,7 +12117,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-29T02:08:56Z",
+  "lastAttempt": "2026-12-29T07:41:43Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12132,10 +12132,10 @@
       "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-01-21/mbmusic-113648-2027-01-21",
+  "artworkSearchCursor": "2027-01-22/mbmusic-113304-2027-01-22",
   "qualityReviewV899": {
     "version": "8.9.9",
-    "asOf": "2026-12-28",
+    "asOf": "2026-12-29",
     "total": 403,
     "counts": {
       "far_future_date": 1,
