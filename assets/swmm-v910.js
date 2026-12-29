@@ -1,4 +1,4 @@
-/* EVOKE V9.1.6: event experience adapter. No new database writes or auth rules. */
+/* EVOKE V9.2.0: event experience adapter. No new database writes or auth rules. */
 (()=>{'use strict';
   const config=globalThis.EVOKE_SWMM_CONFIG;
   if(!config||config.eventId!=='swmm-2027')return;
