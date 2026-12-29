@@ -4234,8 +4234,8 @@
       "description": "Hailing from Winnipeg, Manitoba, Hearts on Fire is a powerhouse six-piece country and country-rock band celebrated for bringing the golden era of 1990s country back to the stage.Originally formed in 1992, the group quickly became one of the province's most popular country acts. Throughout the '90s, they earned provincial radio rotation for their original recordings, graced the stages of Dauphin Countryfest, and opened for major touring artists including Lisa Brokop, Joan Kennedy, and the Kentucky Headhunters. Their high-energy shows and soaring vocal harmonies earned them multiple honours from the Manitoba Association of Country Arts (MACA), including Best New Band, Entertainer of the Year, and three consecutive wins for Female Vocalist of the Year.After a 25-year hiatus, all original members reunited for a sold-out comeback show at Winnipeg's Royal George Hotel in 2023. Since returning to the spotlight, Hearts on Fire has packed dance floors across Manitoba—from South Beach Casino to the Red River Exhibition—earning multiple Manitoba Country Music Association (MCMA) Fan's Choice nominations while delivering classic hits from icons like Patti Loveless, Clint Black, Jo Dee Messina, ",
       "tags": [
         "Music",
-        "music",
-        "food_and_beverage"
+        "food_and_beverage",
+        "music"
       ],
       "artists": [],
       "source": "Showpass",
@@ -12095,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-29T13:24:16Z",
+  "lastSuccess": "2026-12-29T19:17:38Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12104,11 +12104,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-29T13:24:16Z",
-      "lastAttempt": "2026-12-29T13:24:16Z",
+      "lastSuccess": "2026-12-29T19:17:38Z",
+      "lastAttempt": "2026-12-29T19:17:38Z",
       "status": "ok",
-      "records": 87,
-      "rawRecords": 129,
+      "records": 67,
+      "rawRecords": 134,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -12117,7 +12117,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-29T13:24:16Z",
+  "lastAttempt": "2026-12-29T19:17:38Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12132,7 +12132,7 @@
       "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-01-23/mbmusic-113309-2027-01-23",
+  "artworkSearchCursor": "2027-01-23/mbmusic-113680-2027-01-23",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-29",
