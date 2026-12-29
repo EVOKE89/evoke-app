@@ -1,4 +1,4 @@
-/* EVOKE V9.2.0 - SWMM event experience. Preserves existing Feeling Engine and authorization contracts. */
+/* EVOKE V9.2.1 - SWMM event experience. Preserves existing Feeling Engine and authorization contracts. */
 (() => {
   'use strict';
 
@@ -362,6 +362,7 @@
     document.body.classList.toggle('studio-reading',name==='preview');
     $$('.view').forEach(view => view.classList.toggle('active', view.id === `view-${name}`));
     $$('.nav-item').forEach(item => {const active=item.dataset.nav === name || (name === 'swmm' && item.dataset.nav === 'discover') || (name === 'preview' && item.dataset.nav === 'library');item.classList.toggle('active',active);if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');});
+    window.EvokeUX921?.decorateView(name);
     $('#appMain').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
@@ -479,6 +480,7 @@
     $('#eventGrid').hidden = filtered.length === 0;
     $('#discoverStories').innerHTML = renderStoryHighlights();
     window.EvokeSwmm?.mountDiscover($('#view-discover'),canonicalEvent('swmm-2027'));
+    window.EvokeUX921?.discover($('#view-discover'),Boolean(searchQuery.trim()));
   }
 
   function renderStoryHighlights() {
@@ -505,6 +507,7 @@
       ${experiencePanel(event)}
       ${feelingPanel(event)}`;
     window.EvokeSwmm?.mountEvent($('#view-event'),event);
+    window.EvokeUX921?.eventDetail($('#view-event'));
     drawExperience(event);void loadPlans();void loadCheck(event);void loadFeelingDetail(event);if(!event.manual&&!event.isDemo)void window.EvokeEditions?.mountEvent($('#view-event'),cloudClient,event.id);if(cloudUid&&!event.manual&&!event.isDemo){const uid=cloudUid;void window.EvokeImpact?.mountConsent($('#view-event'),cloudClient,event.id,uid,()=>cloudUid===uid&&currentView==='event'&&selectedEventId===event.id);}
   }
 
@@ -644,7 +647,9 @@
     closeModal();startStory(id,null,event);
   }
 
+  let uxStoryMode="quick";
   function startStory(eventId = selectedEventId, existing = null, personalEvent = null) {
+    uxStoryMode=existing?"advanced":"quick";
     clearCompose();
     selectedEventId = eventId;
     storyPhotos = existing?.photos ? [...existing.photos] : [];
@@ -658,6 +663,7 @@
     selectedDesignPage="cover";normalizeDesign(storyDraft);
     storyDraft.eventSnapshot = personalEvent || existing?.eventSnapshot || eventSnapshot(storyEvent(storyDraft));
     if(personalEvent)storyDraft.title=personalEvent.title;
+    else if(!existing)storyDraft.title=storyEvent(storyDraft)?.title?.slice(0,70)||"";
     renderStoryCreator();
     showView('story');
   }
@@ -739,6 +745,7 @@
     renderStoryClips();renderChapters();renderPageDesigner();
     wireStoryInputs();
     window.EvokeSwmm?.mountStory($('#view-story'),event);
+    window.EvokeUX921?.story($('#view-story'),{mode:uxStoryMode,onMode:m=>{uxStoryMode=m;}});
   }
 
   function wireStoryInputs() {
@@ -873,6 +880,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
       <div class="section-heading"><div><h2>Stories</h2><p class="muted small">${stories.length} saved on this device</p></div><button class="button button-small" data-action="create-menu">＋ New story</button></div>
       ${stories.length ? `<div class="library-grid">${stories.map(story=>`<article class="library-card" data-edit-story="${story.id}" tabindex="0" role="button"><div class="story-cover ${collection(story.template).base==='luxury'?'luxury-cover':'art-cover'} collection-${collectionId(story.template)}" style="background-image:linear-gradient(0deg,rgba(0,0,0,.25),transparent),url('${(story.coverPhoto===-1?'':story.photos?.[story.coverPhoto||0])||''}')"><span>${escapeHtml(collection(story.template).mast)}</span><strong>${escapeHtml(story.title||'Untitled story')}</strong></div><h3>${escapeHtml(story.title||'Untitled story')}</h3><p>Device draft · ${escapeHtml(storyCollectionName(story))}</p></article>`).join('')}</div>` : `<div class="empty-state"><div class="empty-icon">✳</div><h3>Your first story is waiting.</h3><p>Choose an event, add your photographs and create a publication that feels like you.</p><button class="button" data-action="create-menu">Create your first story</button></div>`}
       <section class="content-section"><div class="section-heading"><div><h2>Local reviews & drafts</h2><p class="muted small">${reviews.length} saved on this device</p></div></div>${reviews.length ? `<div class="review-list">${reviews.map(review=>reviewCard({...review,photos:(review.photos||[]).filter(portableImage)})+`<div class="action-row"><button class="button button-outline button-small" data-action="v84-edit-local" data-review-id="${escapeHtml(review.id)}">Edit local review</button><button class="text-button" data-action="v84-delete-local" data-review-id="${escapeHtml(review.id)}">Delete local copy</button></div>`).join('')}</div>` : `<div class="review-empty"><p>Your private review drafts and local copies will appear here.</p></div>`}</section>${cloudUser?`<section class="content-section"><h2>My shared reviews</h2><p class="form-hint">Public feedback is shared across devices. Local drafts and photos stay on this device.</p><div id="v84OwnReviews" aria-live="polite">Loading…</div></section>`:''}`;
+    window.EvokeUX921?.library($('#view-library'));
     void loadOwnReviews();void window.EvokeEditions?.mountLibrary($('#view-library'),cloudClient,cloudUser);
   }
 
@@ -1043,7 +1051,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
   async function shareLink(token,native=false){
     try{const url=linkFor(token);if(native&&navigator.share){await navigator.share({title:'EVOKE living magazine',url});return;}if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(url);toast('Sharing link copied.');return;}catch{}}window.prompt('Copy your magazine link:',url);}catch(e){if(e.name!=='AbortError')toast('Copy the link from the address bar.');}
   }
-  function publicHeader(label){return `<header class="pub-reader-header print-hide"><a href="${escapeHtml(baseHref())}" class="brand pub-link"><span class="brand-mark">e</span> EVOKE</a><span>${escapeHtml(label)}</span><a class="pub-link" href="${escapeHtml(galleryHref())}">Community ↗</a><a class="pub-link org-header-link" href="${escapeHtml(organizerHref())}">Organizers ↗</a></header>`;}
+  function publicHeader(label){return `<header class="pub-reader-header print-hide"><a href="${escapeHtml(baseHref())}" class="brand pub-link" aria-label="Back to EVOKE Discover"><span class="brand-mark">e</span> EVOKE</a><span>${escapeHtml(label)}</span><a class="pub-link" href="${escapeHtml(galleryHref())}">Community</a><a class="pub-link org-header-link" href="${escapeHtml(organizerHref())}">Organizers ↗</a></header>`;}
   function publicMessage(title,message){$('#view-public').innerHTML=publicHeader('LIVING MAGAZINES')+`<div class="pub-empty"><p class="eyebrow">EVOKE · LIVING MAGAZINES</p><h1>${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p><a class="button pub-link" href="${escapeHtml(galleryHref())}">Explore public editions</a></div>`;}
   async function bootPublic(){
     cloudStarting=false;document.body.classList.add('evoke-public-route');showView('public');$('#appMain').blur();
@@ -1080,16 +1088,17 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
       const partner=window.EvokePartners;
       if(partner?.invitationActive()){window.EvokeOnboarding.renderPortal($('#view-profile'),cloudClient,null,partner.invitationMarkup({user:cloudUser,available:!!cloudClient,error:cloudError,base:location.href}),true);return;}
       if(partner&&publicParams.get('partner')==='setup'&&!cloudUser&&cloudClient){window.EvokeOnboarding.renderPortal($('#view-profile'),cloudClient,null,partner.setupMarkup(location.href,cloudError),true);return;}
-      let auth=cloudAuthPanel();if(!cloudUser&&cloudClient){auth=auth.replace('EVOKE CLOUD · PRIVATE LIBRARY','INVITED ORGANIZER · SECURE SIGN-IN').replace('Your stories, wherever you go.','Sign in to your organizer account.').replace('Sign in to save a magazine and its original short videos to your private account, then open it on another device.','Use the business email agreed with EVOKE. Choose your own password using account setup.').replace('<button class="text-button" type="button" data-action="cloud-reset">Forgot password?</button>',`<a class="text-button" href="${escapeHtml(new URL('?organizer=1&partner=setup',baseHref()).href)}">Set up account / Forgot password?</a>`);}else if(cloudUser&&!cloudRecovery){auth=auth.replace('Your EVOKE account','Signed in to EVOKE').replace('Cloud magazines are private. Your local account library is separate from guest mode and other signed-in accounts.','Use your dedicated organizer workspace below. Your unified workspace includes connected source listings, public feedback and separately authorized management tools.').replace('</section>', '<p><a class="button button-outline" href="?swmm=1#swmmFeedback">SWMM conference tools →</a></p></section>');}window.EvokeOnboarding.renderPortal($('#view-profile'),cloudClient,cloudUser,auth,cloudRecovery);return;}
+      let auth=cloudAuthPanel();if(!cloudUser&&cloudClient){auth=auth.replace('EVOKE CLOUD · PRIVATE LIBRARY','INVITED ORGANIZER · SECURE SIGN-IN').replace('Your stories, wherever you go.','Sign in to your organizer account.').replace('Sign in to save a magazine and its original short videos to your private account, then open it on another device.','Use the business email agreed with EVOKE. Choose your own password using account setup.').replace('<button class="text-button" type="button" data-action="cloud-reset">Forgot password?</button>',`<a class="text-button" href="${escapeHtml(new URL('?organizer=1&partner=setup',baseHref()).href)}">Set up account / Forgot password?</a>`);}else if(cloudUser&&!cloudRecovery){auth=auth.replace('Your EVOKE account','Signed in to EVOKE').replace('Cloud magazines are private. Your local account library is separate from guest mode and other signed-in accounts.','Use your dedicated organizer workspace below. Your unified workspace includes connected source listings, public feedback and separately authorized management tools.').replace('</section>', '<p><a class="button button-outline" href="?swmm=1#swmmOrganizer">SWMM conference tools →</a></p></section>');}window.EvokeOnboarding.renderPortal($('#view-profile'),cloudClient,cloudUser,auth,cloudRecovery);return;}
     const stories = read(STORAGE.stories); const reviews = read(STORAGE.reviews);
     $('#view-profile').innerHTML = `<div class="screen-header"><div><p class="eyebrow">YOUR EVOKE SPACE</p><h1>Profile</h1><p>Your account and creative activity.</p></div></div><div class="profile-panel"><div class="profile-avatar">${escapeHtml(cloudUser?.email?.slice(0,1).toUpperCase()||'M')}</div><h2>${cloudUser?'EVOKE member':'EVOKE guest'}</h2><p class="muted small">${cloudUser?'Account-scoped local library':'Guest mode · saved in this browser'}</p><div class="profile-stats"><div class="profile-stat"><strong>${reviews.length}</strong><span>Reviews</span></div><div class="profile-stat"><strong>${stories.length}</strong><span>Device stories</span></div></div></div>${cloudAuthPanel()}<section class="cloud-panel v897-account-card" data-v897-account><p class="eyebrow">FOR ORGANIZERS</p><h2>Your organization</h2><a class="button" href="?organizer=1">Organizer Dashboard →</a></section><section class="cloud-panel"><p class="eyebrow">EVOKE COMMUNITY</p><h2>Your creator identity</h2><p>Explore magazines, manage your author profile, reading list and recent activity.</p><a class="button button-outline pub-link" href="${escapeHtml(communitySpaceHref())}">My community space ↗</a></section><section class="cloud-panel"><p class="eyebrow">ORGANIZERS & BUSINESS</p><h2>Organizer tools</h2><p>Browse reviewed organizations, event listings and creator opportunities.</p><a class="button button-outline pub-link" href="${escapeHtml(organizerHref())}">Explore organizers ↗</a><div class="v87-profile-links"><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'impact'}))}">Organizer Pro reports ↗</a><a class="button button-outline pub-link" href="${escapeHtml(organizerHref({tab:'impact-permissions'}))}">My impact permissions ↗</a></div></section><div class="form-card" style="margin-top:18px"><h2>Your data</h2><p class="form-hint">Private review drafts, review photos and unsynced plans remain local. Public review text, ratings and feelings are shared only after explicit consent. Magazines and media are uploaded to your private account only when explicitly saved. Portable HTML and PDF export still work. Cloud accounts and local browser data are not an encrypted vault. Publishing an online edition is separate from saving your private cloud draft. Manage online editions in My Stories.</p></div>${readinessPanel()}<section class="cloud-panel"><p class="eyebrow">WINNIPEG EARLY ACCESS</p><h2>Help shape EVOKE.</h2><p>Read the pilot notice and send private feedback.</p><button class="button button-outline" data-nav="pilot">Pilot welcome & feedback</button></section>`;
     if(audienceReturnId&&!organizerPortal())$('#view-profile').insertAdjacentHTML('afterbegin','<div class="v90-return"><p>Sign in to return to your event experience. Your private guest draft is not transferred.</p><button class="button button-outline button-small" data-action="v90-return">Back to experience</button></div>');
     window.EvokeOnboarding?.paintNavigation();
+    window.EvokeUX921?.profile($('#view-profile'));
   }
 
   // V8.3: scoped storage diagnostics and operator-only workflow. No local role is authoritative.
   const mib=n=>(Math.max(0,Number(n)||0)/1048576).toFixed(2)+' MiB';
-  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.2.0 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
+  function readinessPanel(){return `<section class="cloud-panel v83-panel"><p class="eyebrow">EVOKE V9.2.1 · ACCOUNT & DEVICE</p><h2>Keep your creative space healthy.</h2><p>Check storage before adding more media, and learn how to protect your drafts.</p><div class="cloud-actions"><button class="button button-outline" data-action="v83-guide">Getting started & privacy</button><button class="button button-outline" data-action="v83-storage">Check storage</button></div><div id="v83Storage" aria-live="polite"></div><p class="form-hint">Cloud usage is an estimate based on stored objects, not a billing meter. No files are automatically deleted.</p></section>`;}
   function openReadinessGuide(){
     $('#modalRoot').innerHTML=`<div class="modal-backdrop" data-close-modal><div class="modal v83-guide" role="dialog" aria-modal="true" aria-labelledby="v83GuideTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">START HERE</p><h2 id="v83GuideTitle">Your first living magazine.</h2><ol class="v83-guide-list"><li><strong>Discover</strong><p>Choose an event from the directory, or create a personal magazine independently.</p></li><li><strong>Create</strong><p>Add up to eight photos and three short clips. Compose automatically, then refine your design and writing.</p></li><li><strong>Save privately</strong><p>Save a device draft and, when signed in, choose Save to cloud to keep a private copy. Device drafts and reviews are not automatically synced.</p></li><li><strong>Publish deliberately</strong><p>Unlisted means anyone with the link can read; public editions appear in the community. Get consent to share other people's images and only use media you have permission to publish.</p></li><li><strong>Protect your memories</strong><p>Export an HTML magazine as an independent copy. Keep original media files. On shared devices, sign out and do not leave private copies in a browser other people can access.</p></li></ol><p class="form-hint">AI writing is optional: selected text goes to Groq only with consent. Reports are reviewed by the operator. Unpublishing cannot recall downloaded copies.</p><button class="button button-full" data-close-modal>Done</button></div></div>`;
   }
@@ -1140,7 +1149,7 @@ ${SWMM_PORTABLE_CSS}</style></head><body class="studio-reading"><header class="p
     finally{if(uid===cloudUid&&seq===opsSeq)opsBusy=false;if(current()){if(success){const resultLabel=({approve:'Approved',reject:'Rejected',dismiss:'Report dismissed',remove_comment:'Comment removed',suspend:'Edition suspended'})[action]||'Decision recorded';const msg=`${resultLabel}: ${row.title||row.name||'reported edition'}.`;opsMessage(inline,msg,'success');toast(msg);await openOps({message:msg,openKinds,drafts});}else{$$('.v83-review[data-review-key]').forEach(x=>opsCardButtons(x));$$('[data-action=v83-ops]').forEach(b=>b.disabled=false);}}}
   }
   function openCreateMenu() {
-    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">What would you like to create?</h2><p>Choose a quick review, a magazine linked to an event, or your own personal experience.</p><div class="modal-actions"><button class="button button-full" data-action="choose-create-review">✎ &nbsp; Write a review</button><button class="button button-outline button-full" data-action="choose-create-story">▤ &nbsp; Create a story from an event</button><button class="button button-outline button-full" data-action="create-personal">✳ &nbsp; Create a personal magazine</button></div></div></div>`;
+    $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-close-modal><div class="modal" role="dialog" aria-modal="true" aria-labelledby="createMenuTitle"><button class="modal-close" data-close-modal aria-label="Close">×</button><p class="eyebrow">MAKE SOMETHING</p><h2 id="createMenuTitle">Make a magazine</h2><p>Start with a few words and optional photos. Advanced Studio is always available.</p><div class="modal-actions"><button class="button button-full" data-action="create-personal">Create from my own memory</button><button class="button button-outline button-full" data-action="choose-create-story">Create from an event</button><button class="button button-outline button-full" data-action="choose-create-review">Write an event review</button></div></div></div>`;
   }
 
   function renderEventPicker(){const list=$('#v83PickerList'),q=($('#v83PickerSearch')?.value||'').trim().toLowerCase();if(!list)return;const results=visibleEvents().filter(e=>($('#modalRoot').dataset.next!=='review'||reviewEnded(e))&&[e.title,e.venue,e.city,e.category,e.date].join(' ').toLowerCase().includes(q));

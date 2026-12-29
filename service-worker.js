@@ -1,4 +1,4 @@
-const CACHE_NAME = 'evoke-shell-v9.2.0-swmm-pilot1';
+const CACHE_NAME = 'evoke-shell-v9.2.1-unified-ux1';
 const BASE_URL = new URL('./', self.location.href);
 const APP_SHELL = [
   '',
@@ -6,7 +6,9 @@ const APP_SHELL = [
   'styles.css',
   'styles.css?v=9.0.4-layout1-focus1',
   'app.js',
-  'app.js?v=9.2.0',
+  'app.js?v=9.2.1',
+  'assets/ux-v921.js?v=9.2.1',
+  'assets/ux-v921.css?v=9.2.1',
   'assets/swmm-v910.css?v=9.2.0',
   'assets/swmm-v910-config.js?v=9.2.0',
   'assets/swmm-v910.js?v=9.2.0',
@@ -15,7 +17,7 @@ const APP_SHELL = [
   'assets/schedule-v914.js?v=9.2.0',
   'assets/conference-v915.js?v=9.2.0',
   'assets/collective-v916.js?v=9.2.0',
-  'assets/pilot-v920.js?v=9.2.0',
+  'assets/pilot-v920.js?v=9.2.1',
   'assets/visual-v82.js',
   'assets/calendar-v85.js',
   'assets/qr-v86.js',
@@ -30,7 +32,7 @@ const APP_SHELL = [
   'assets/source-v894.js',
   'assets/source-v894.js?v=9.0.4',
   'assets/onboarding-v891.js',
-  'assets/onboarding-v891.js?v=9.0.4',
+  'assets/onboarding-v891.js?v=9.2.1',
   'assets/pilot-v88-config.js',
   'assets/pilot-v88.js',
   'assets/cloud-config.js',
@@ -38,7 +40,7 @@ const APP_SHELL = [
   'assets/publishing-v71.js',
   'assets/community-v72.js',
   'assets/organizers-v73.js',
-  'assets/organizers-v73.js?v=9.0.4',
+  'assets/organizers-v73.js?v=9.2.1',
   'assets/compose-v80.js',
   'assets/ai-v81.js',
   'assets/ai-v81-config.js',
