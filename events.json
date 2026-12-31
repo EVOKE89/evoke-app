@@ -3970,7 +3970,7 @@
       "venue": "3130 Victoria Avenue",
       "city": "Brandon",
       "address": "3130 Victoria Ave",
-      "description": "It’s a F**king Catalina Wine Mixer. NYE. HOUSTONS. DEC 31. Brandon’s Biggest Party. DOORS AT 9PM - LIMITED VIP SKIP THE LINE TICKETS AVAILABLE5$ Entry Limited VIP (Skip the line entry) DJ RUIZ & RICH LEO 9PM - 3AM Extra Lights, Extra Bass Rented 😎",
+      "description": "It’s a F**king Catalina Wine Mixer. NYE. HOUSTONS. DEC 31. Brandon’s Biggest Party. DOORS AT 9PM - LIMITED VIP SKIP THE LINE TICKETS AVAILABLE5$ Entry Limited VIP (Skip the line entry) DJ RUIZ 9PM - 3AM Extra Lights, Extra Bass Rented 😎",
       "tags": [
         "Music",
         "music"
@@ -12095,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-30T19:14:28Z",
+  "lastSuccess": "2026-12-31T01:24:21Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12104,11 +12104,11 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-30T19:14:28Z",
-      "lastAttempt": "2026-12-30T19:14:28Z",
+      "lastSuccess": "2026-12-31T01:24:21Z",
+      "lastAttempt": "2026-12-31T01:24:21Z",
       "status": "ok",
       "records": 67,
-      "rawRecords": 134,
+      "rawRecords": 135,
       "pages": 15,
       "cappedSearches": [],
       "artworkSearch": {
@@ -12117,7 +12117,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-30T19:14:28Z",
+  "lastAttempt": "2026-12-31T01:24:21Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12132,7 +12132,7 @@
       "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-02-13/mbmusic-113229-2027-02-13",
+  "artworkSearchCursor": "2027-02-18/mbmusic-113230-2027-02-18",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-30",
