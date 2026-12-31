@@ -3910,8 +3910,8 @@
     {
       "id": "showpass-1586178",
       "showpassId": "1586178",
-      "title": "BOLLYWOOD NYE PARTY | 500+ PEOPLE BIGGEST VENUE OF WINNIPEG",
-      "shortTitle": "BOLLYWOOD NYE PARTY | 500+ PEOPLE BIGGEST VENUE OF WINNIPEG",
+      "title": "BOLLYWOOD NYE PARTY | BIGGEST VENUE OF WINNIPEG",
+      "shortTitle": "BOLLYWOOD NYE PARTY | BIGGEST VENUE OF WINNIPEG",
       "category": "Music",
       "date": "2026-12-31",
       "startDate": "2026-12-31",
@@ -3920,7 +3920,7 @@
       "venue": "River City Bar & Events Centre",
       "city": "Winnipeg",
       "address": "1395 Ellice Ave",
-      "description": "🌟🎉 FIRST TIME EVER AT NEW VENUE RIVER CITY BAR & EVENT CENTRE! 🎉🌟Kick off the New Year with a bang at the BIGGEST Bollywood DJ Night at RIVER CITY BAR & EVENT CENTRE! 🎶💥 Join us for an unforgettable night of electrifying music, vibrant energy, and endless dancing! 🕺💃Music By- DJ Nish | DJ Maneiac Prepare for a confetti shower as the clock strikes midnight on New Year's Eve! Kindly be advised that Bollywood NYE party, featuring predominantly Bollywood music. Should you anticipate a different musical genre, we recommend managing your expectations accordingly.DRESS CODE - Dress To Impress - Fashion Forward- Smart - Western - Club Wear.🗓 Date: 31 Dec, 2026🕒 Time: 10pm- 3am📍 Location: RIVER CITY BAR & EVENT CENTRE ( 1395 Ellice Avenue #300, Winnipeg, MB, R3G 0G3)Be part of this historic celebration and let’s ring in 2027 together in style! 🥳✨ Don’t miss out on the party of the year!Tag your friends and get ready to dance the night away! 🥂🎊 Want to save money on ticket fee please call us at 2507028169#DesiPartyWinnipeg #NewYear2027DesiParty #BollywoodDJNight #DjNishParty #PartyTime #BollywoodPartyWinnipeg #DesiParty #Countdown #ConfettiShower",
+      "description": "🌟🎉 FIRST TIME EVER AT NEW VENUE RIVER CITY SPORTS BAR & EVENT CENTRE! 🎉🌟Kick off the New Year with a bang at the BIGGEST Bollywood DJ Night at RIVER CITY SPORTS BAR & EVENT CENTRE! 🎶💥 Join us for an unforgettable night of electrifying music, vibrant energy, and endless dancing! 🕺💃Music By- DJ Nish | DJ Maneiac Prepare for a confetti shower as the clock strikes midnight on New Year's Eve! Kindly be advised that Bollywood NYE party, featuring predominantly Bollywood music. Should you anticipate a different musical genre, we recommend managing your expectations accordingly.DRESS CODE - Dress To Impress - Fashion Forward- Smart - Western - Club Wear.🗓 Date: 31 Dec, 2026🕒 Time: 10pm- 3am📍 Location: RIVER CITY SPORTS BAR & EVENT CENTRE ( 1395 Ellice Avenue #300, Winnipeg, MB, R3G 0G3)Be part of this historic celebration and let’s ring in 2027 together in style! 🥳✨ Don’t miss out on the party of the year!Tag your friends and get ready to dance the night away! 🥂🎊 Want to save money on ticket fee please call us at 2507028169#DesiPartyWinnipeg #NewYear2027DesiParty #BollywoodDJNight #DjNishParty #PartyTime #BollywoodPartyWinnipeg #DesiParty #Countdown #ConfettiShower",
       "tags": [
         "Music",
         "music"
@@ -12095,7 +12095,7 @@
   "discovered": 209,
   "failures": 1,
   "duplicates": 1,
-  "lastSuccess": "2026-12-31T07:35:49Z",
+  "lastSuccess": "2026-12-31T13:19:19Z",
   "sourceStatus": {
     "Manitoba Music": {
       "lastSuccess": "2026-12-14T14:19:25Z",
@@ -12104,10 +12104,10 @@
       "detail": "Access denied previously; paused until authorized retry is enabled"
     },
     "Showpass": {
-      "lastSuccess": "2026-12-31T07:35:49Z",
-      "lastAttempt": "2026-12-31T07:35:49Z",
+      "lastSuccess": "2026-12-31T13:19:19Z",
+      "lastAttempt": "2026-12-31T13:19:19Z",
       "status": "ok",
-      "records": 67,
+      "records": 68,
       "rawRecords": 135,
       "pages": 15,
       "cappedSearches": [],
@@ -12117,7 +12117,7 @@
       }
     }
   },
-  "lastAttempt": "2026-12-31T07:35:49Z",
+  "lastAttempt": "2026-12-31T13:19:19Z",
   "syncVersion": "5.1",
   "syncStats": {
     "matched": 0,
@@ -12132,7 +12132,7 @@
       "Showpass": 108
     }
   },
-  "artworkSearchCursor": "2027-02-20/mbmusic-113683-2027-02-20",
+  "artworkSearchCursor": "2027-02-26/mbmusic-113450-2027-02-26",
   "qualityReviewV899": {
     "version": "8.9.9",
     "asOf": "2026-12-31",
